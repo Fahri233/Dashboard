@@ -16,9 +16,9 @@ interface RiskDonutChartProps {
 }
 
 const RISK_COLORS: Record<TingkatRisikoType, string> = {
-  Tinggi: '#DC2626',
-  Sedang: '#F59E0B',
-  Rendah: '#16A34A'
+  Tinggi: '#E5484D',
+  Sedang: '#F5A524',
+  Rendah: '#3FB68B'
 };
 
 export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
@@ -34,11 +34,11 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
   const total = data.reduce((acc, cur) => acc + cur.jumlah, 0);
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-xs border border-gray-100 dark:border-gray-700 flex flex-col justify-between">
+    <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-base font-bold text-gray-900 dark:text-white">Tingkat Risiko</h3>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <h3 className="text-sm sm:text-base font-bold text-theme-text">Tingkat Risiko</h3>
+          <p className="text-xs text-theme-textMuted">
             Proporsi risiko Tinggi, Sedang, Rendah (Klik irisan untuk filter)
           </p>
         </div>
@@ -54,7 +54,7 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
               cx="50%"
               cy="50%"
               innerRadius={55}
-              outerRadius={85}
+              outerRadius={82}
               paddingAngle={3}
               onClick={handlePieClick}
               className="cursor-pointer"
@@ -69,7 +69,7 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
                   <text
                     x={x}
                     y={y}
-                    fill="#475569"
+                    fill="var(--color-text-muted)"
                     textAnchor={x > Number(cx) ? 'start' : 'end'}
                     dominantBaseline="central"
                     className="text-[11px] font-semibold"
@@ -95,16 +95,16 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
                 if (active && payload && payload.length) {
                   const d = payload[0].payload;
                   return (
-                    <div className="bg-white dark:bg-gray-800 p-2.5 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 text-xs">
+                    <div className="bg-theme-surface p-2.5 rounded-lg shadow-md border border-theme-border text-xs text-theme-text">
                       <div className="font-bold flex items-center gap-1.5" style={{ color: RISK_COLORS[d.tingkatRisiko as TingkatRisikoType] }}>
                         <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: RISK_COLORS[d.tingkatRisiko as TingkatRisikoType] }} />
                         {d.tingkatRisiko}
                       </div>
-                      <div className="text-gray-600 dark:text-gray-400 mt-1">
-                        Jumlah: <span className="font-semibold text-gray-900 dark:text-white">{d.jumlah}</span>
+                      <div className="text-theme-textMuted mt-1">
+                        Jumlah: <span className="font-semibold text-theme-text">{d.jumlah}</span>
                       </div>
-                      <div className="text-gray-600 dark:text-gray-400">
-                        Persentase: <span className="font-semibold text-gray-900 dark:text-white">{d.persentaseLabel}</span>
+                      <div className="text-theme-textMuted">
+                        Persentase: <span className="font-semibold text-theme-text">{d.persentaseLabel}</span>
                       </div>
                     </div>
                   );
@@ -118,8 +118,8 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
               formatter={value => {
                 const item = data.find(d => d.tingkatRisiko === value);
                 return (
-                  <span className="text-xs text-gray-700 dark:text-gray-300 font-medium">
-                    {value}: <strong>{item?.jumlah || 0}</strong> ({item?.persentaseLabel || '0%'})
+                  <span className="text-xs text-theme-text font-medium">
+                    {value}: <strong className="text-theme-text">{item?.jumlah || 0}</strong> ({item?.persentaseLabel || '0%'})
                   </span>
                 );
               }}
@@ -129,8 +129,8 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
 
         {/* Center label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pb-9">
-          <span className="text-2xl font-black text-gray-900 dark:text-white">{total}</span>
-          <span className="text-[10px] text-gray-400 font-medium uppercase tracking-wider">Total</span>
+          <span className="text-2xl font-bold text-theme-text">{total}</span>
+          <span className="text-[10px] text-theme-textSubtle font-medium uppercase tracking-wider">Total</span>
         </div>
       </div>
     </div>

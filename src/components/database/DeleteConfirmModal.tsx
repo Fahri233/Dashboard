@@ -22,16 +22,16 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Konfirmasi Hapus Temuan" maxWidth="md">
       <div className="space-y-4">
-        <div className="flex items-center gap-3 p-3 bg-red-50 dark:bg-red-950/40 rounded-xl text-red-800 dark:text-red-300 border border-red-200 dark:border-red-900/40">
-          <AlertTriangle className="w-6 h-6 text-red-600 shrink-0" />
-          <p className="text-sm">
+        <div className="flex items-center gap-3 p-3 bg-[#E5484D]/10 rounded-lg text-[#C5282D] dark:text-[#FF8A8E] border border-[#E5484D]/25">
+          <AlertTriangle className="w-5 h-5 text-[#E5484D] shrink-0" />
+          <p className="text-xs sm:text-sm">
             Apakah Anda yakin ingin menghapus temuan <strong>No. {finding.no}</strong> (
             <em>{finding.potensiBahaya}</em>)? Tindakan ini tidak dapat dibatalkan.
           </p>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2">
-          <Button variant="outline" onClick={onClose}>
+        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-theme-border">
+          <Button variant="secondary" onClick={onClose}>
             Batal
           </Button>
           <Button
@@ -48,4 +48,3 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
     </Modal>
   );
 };
-

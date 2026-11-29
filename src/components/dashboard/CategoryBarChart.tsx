@@ -19,11 +19,11 @@ interface CategoryBarChartProps {
 }
 
 const CATEGORY_COLORS: Record<KategoriType, string> = {
-  Ergonomi: '#6366F1',   // Indigo
-  Biologis: '#0D9488',   // Teal
-  Fisik: '#F97316',      // Orange
-  Psikososial: '#8B5CF6',// Purple
-  Kimia: '#06B6D4'       // Cyan
+  Ergonomi: '#EC7FA3',    // pink-500
+  Biologis: '#8AAE5F',    // matcha-500
+  Fisik: '#5B7A3E',       // matcha-700
+  Psikososial: '#F5A3BE', // pink-400
+  Kimia: '#B9A4E0'        // soft lavender
 };
 
 export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) => {
@@ -37,13 +37,13 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-xs border border-gray-100 dark:border-gray-700 flex flex-col justify-between">
+    <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-base font-bold text-gray-900 dark:text-white">
+          <h3 className="text-sm sm:text-base font-bold text-theme-text">
             Potensi Bahaya Berdasarkan Kategori
           </h3>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-xs text-theme-textMuted">
             Distribusi 5 kategori bahaya K3 (Klik batang untuk filter)
           </p>
         </div>
@@ -52,16 +52,16 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
       <div className="w-full h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 20, right: 10, left: -20, bottom: 10 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" opacity={0.6} />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" opacity={0.5} />
             <XAxis
               dataKey="kategori"
-              tick={{ fontSize: 11, fill: '#64748B' }}
-              axisLine={{ stroke: '#CBD5E1' }}
+              tick={{ fontSize: 11, fill: 'var(--color-text-muted)' }}
+              axisLine={{ stroke: 'var(--color-border)' }}
               tickLine={false}
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fontSize: 11, fill: '#64748B' }}
+              tick={{ fontSize: 11, fill: 'var(--color-text-muted)' }}
               axisLine={false}
               tickLine={false}
             />
@@ -70,13 +70,16 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
                 if (active && payload && payload.length) {
                   const d = payload[0].payload;
                   return (
-                    <div className="bg-white dark:bg-gray-800 p-2.5 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 text-xs">
-                      <div className="font-bold text-gray-800 dark:text-gray-200">{d.kategori}</div>
-                      <div className="text-gray-600 dark:text-gray-400 mt-1">
-                        Jumlah: <span className="font-semibold text-gray-900 dark:text-white">{d.jumlah}</span>
+                    <div className="bg-theme-surface p-2.5 rounded-lg shadow-md border border-theme-border text-xs text-theme-text">
+                      <div className="font-bold flex items-center gap-1.5" style={{ color: CATEGORY_COLORS[d.kategori as KategoriType] }}>
+                        <span className="w-2 h-2 rounded-xs" style={{ backgroundColor: CATEGORY_COLORS[d.kategori as KategoriType] }} />
+                        {d.kategori}
                       </div>
-                      <div className="text-gray-600 dark:text-gray-400">
-                        Persentase: <span className="font-semibold text-gray-900 dark:text-white">{d.persentaseLabel}</span>
+                      <div className="text-theme-textMuted mt-1">
+                        Jumlah: <span className="font-semibold text-theme-text">{d.jumlah}</span>
+                      </div>
+                      <div className="text-theme-textMuted">
+                        Persentase: <span className="font-semibold text-theme-text">{d.persentaseLabel}</span>
                       </div>
                     </div>
                   );
@@ -86,18 +89,18 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
             />
             <Bar
               dataKey="jumlah"
-              radius={[6, 6, 0, 0]}
+              radius={[4, 4, 0, 0]}
               onClick={handleBarClick}
               className="cursor-pointer"
             >
-              <LabelList dataKey="jumlah" position="top" fill="#475569" fontSize={12} fontWeight={600} />
+              <LabelList dataKey="jumlah" position="top" fill="var(--color-text)" fontSize={11} fontWeight={600} />
               {data.map(entry => {
                 const isSelected = filter.kategori.includes(entry.kategori);
                 return (
                   <Cell
                     key={`cell-${entry.kategori}`}
-                    fill={CATEGORY_COLORS[entry.kategori] || '#354F52'}
-                    opacity={isSelected ? 1 : 0.35}
+                    fill={CATEGORY_COLORS[entry.kategori]}
+                    opacity={isSelected ? 1 : 0.3}
                   />
                 );
               })}
@@ -106,15 +109,15 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
         </ResponsiveContainer>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700/60 mt-2">
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs text-theme-textMuted border-t border-theme-border mt-2">
         {data.map(d => (
           <div key={d.kategori} className="flex items-center gap-1.5">
             <span
-              className="w-2.5 h-2.5 rounded-sm"
+              className="w-2 h-2 rounded-xs"
               style={{ backgroundColor: CATEGORY_COLORS[d.kategori] }}
             />
             <span>
-              {d.kategori}: <strong>{d.jumlah}</strong>
+              {d.kategori}: <strong className="text-theme-text">{d.jumlah}</strong>
             </span>
           </div>
         ))}
@@ -122,4 +125,3 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
     </div>
   );
 };
-

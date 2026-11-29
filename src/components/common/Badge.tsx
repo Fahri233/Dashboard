@@ -8,60 +8,59 @@ interface BadgeProps {
 }
 
 export const Badge: React.FC<BadgeProps> = ({ type, value, size = 'md' }) => {
-  const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs font-medium';
+  const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs font-medium';
 
-  let colorClasses = 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 border-gray-200 dark:border-gray-700';
+  let colorClasses = 'bg-matcha-50 text-matcha-900 dark:bg-theme-surface2 dark:text-matcha-50 border-matcha-200 dark:border-theme-border';
 
   if (type === 'risiko') {
     switch (value) {
       case 'Tinggi':
-        colorClasses = 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300 border-red-200 dark:border-red-800/60';
+        colorClasses = 'bg-[#E5484D]/10 text-[#C5282D] dark:bg-[#E5484D]/20 dark:text-[#FF8A8E] border border-[#E5484D]/30';
         break;
       case 'Sedang':
-        colorClasses = 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/60';
+        colorClasses = 'bg-[#F5A524]/15 text-[#9E6200] dark:bg-[#F5A524]/20 dark:text-[#FFC875] border border-[#F5A524]/35';
         break;
       case 'Rendah':
-        colorClasses = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
+        colorClasses = 'bg-[#3FB68B]/15 text-[#1B664B] dark:bg-[#3FB68B]/20 dark:text-[#6FE6BB] border border-[#3FB68B]/35';
         break;
     }
   } else if (type === 'status') {
     switch (value) {
       case 'Selesai':
-        colorClasses = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
+        colorClasses = 'bg-[#3FB68B]/15 text-[#1B664B] dark:bg-[#3FB68B]/20 dark:text-[#6FE6BB] border border-[#3FB68B]/35';
         break;
       case 'Proses':
-        colorClasses = 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-800/60';
+        colorClasses = 'bg-[#6C8CF5]/15 text-[#2A4EB8] dark:bg-[#6C8CF5]/20 dark:text-[#9BB7FF] border border-[#6C8CF5]/35';
         break;
       case 'Belum':
-        colorClasses = 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/60';
+        colorClasses = 'bg-[#E5484D]/10 text-[#C5282D] dark:bg-[#E5484D]/20 dark:text-[#FF8A8E] border border-[#E5484D]/30';
         break;
     }
   } else if (type === 'kategori') {
     switch (value) {
       case 'Ergonomi':
-        colorClasses = 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60';
+        colorClasses = 'bg-[#EC7FA3]/15 text-[#A53A62] dark:bg-[#EC7FA3]/20 dark:text-[#F8AEC5] border border-[#EC7FA3]/30';
         break;
       case 'Biologis':
-        colorClasses = 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border-teal-200 dark:border-teal-800/60';
+        colorClasses = 'bg-[#8AAE5F]/20 text-[#3B5424] dark:bg-[#8AAE5F]/20 dark:text-[#C3E49B] border border-[#8AAE5F]/35';
         break;
       case 'Fisik':
-        colorClasses = 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300 border-orange-200 dark:border-orange-800/60';
+        colorClasses = 'bg-[#5B7A3E]/15 text-[#2E401E] dark:bg-[#5B7A3E]/25 dark:text-[#B6D69B] border border-[#5B7A3E]/40';
         break;
       case 'Psikososial':
-        colorClasses = 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-800/60';
+        colorClasses = 'bg-[#F5A3BE]/20 text-[#9B2F53] dark:bg-[#F5A3BE]/20 dark:text-[#FBC1D4] border border-[#F5A3BE]/35';
         break;
       case 'Kimia':
-        colorClasses = 'bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800/60';
+        colorClasses = 'bg-[#B9A4E0]/20 text-[#543E82] dark:bg-[#B9A4E0]/20 dark:text-[#D8CEF2] border border-[#B9A4E0]/35';
         break;
     }
   }
 
   return (
     <span
-      className={`inline-flex items-center justify-center font-medium rounded-full border shadow-xs transition-colors ${sizeClasses} ${colorClasses}`}
+      className={`inline-flex items-center justify-center font-medium rounded-lg transition-colors leading-none tracking-tight ${sizeClasses} ${colorClasses}`}
     >
       {value}
     </span>
   );
 };
-

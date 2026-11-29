@@ -28,15 +28,17 @@ export const FilterSection: React.FC = () => {
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   return (
-    <div className="bg-[#EAF0EC] dark:bg-gray-800/80 rounded-2xl p-5 border border-emerald-100 dark:border-gray-700 shadow-xs transition-colors no-print">
+    <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle transition-colors no-print">
       {/* Header bar of filter */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-emerald-200/60 dark:border-gray-700">
-        <div className="flex items-center gap-2 text-[#354F52] dark:text-emerald-300">
-          <Filter className="w-5 h-5 text-[#6B8E6B]" />
-          <h2 className="text-sm font-bold uppercase tracking-wider">FILTER DATA (SLICER)</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-theme-border">
+        <div className="flex items-center gap-2 text-theme-text">
+          <Filter className="w-4 h-4 text-matcha-500" />
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider">
+            Filter Data (Slicer)
+          </h2>
           {isFilterActive && (
-            <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#6B8E6B] text-white">
-              Filter Aktif
+            <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-matcha-500 text-[#172019]">
+              Aktif
             </span>
           )}
         </div>
@@ -44,9 +46,9 @@ export const FilterSection: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowDatePicker(prev => !prev)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 border border-gray-200 dark:border-gray-600 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-pinkAccent-200/20 border border-theme-border transition-colors cursor-pointer focus:ring-2 focus:ring-[#F5A3BE]"
           >
-            <Calendar className="w-3.5 h-3.5 text-gray-500" />
+            <Calendar className="w-3.5 h-3.5 text-theme-textMuted" />
             <span>Rentang Tanggal</span>
             {showDatePicker ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
@@ -54,33 +56,33 @@ export const FilterSection: React.FC = () => {
           <button
             onClick={resetFilter}
             disabled={!isFilterActive}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400 border border-gray-200 dark:border-gray-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-[#E5484D]/15 hover:text-[#C5282D] dark:hover:text-[#FF8A8E] border border-theme-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer focus:ring-2 focus:ring-[#F5A3BE]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset Filter</span>
+            <span>Reset</span>
           </button>
         </div>
       </div>
 
-      {/* Optional Date Picker Accordion */}
+      {/* Date Picker Accordion */}
       {showDatePicker && (
-        <div className="mb-4 p-3 bg-white dark:bg-gray-700/60 rounded-xl border border-emerald-100 dark:border-gray-600 flex flex-wrap items-center gap-4 text-xs">
+        <div className="mb-4 p-3 bg-theme-surface2/60 rounded-lg border border-theme-border flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <label className="font-semibold text-gray-600 dark:text-gray-300">Dari:</label>
+            <label className="font-medium text-theme-textMuted">Dari:</label>
             <input
               type="date"
               value={filter.startDate || ''}
               onChange={e => setStartDate(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200"
+              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:outline-none"
             />
           </div>
           <div className="flex items-center gap-2">
-            <label className="font-semibold text-gray-600 dark:text-gray-300">Sampai:</label>
+            <label className="font-medium text-theme-textMuted">Sampai:</label>
             <input
               type="date"
               value={filter.endDate || ''}
               onChange={e => setEndDate(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200"
+              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:outline-none"
             />
           </div>
           {(filter.startDate || filter.endDate) && (
@@ -89,7 +91,7 @@ export const FilterSection: React.FC = () => {
                 setStartDate(undefined);
                 setEndDate(undefined);
               }}
-              className="text-xs text-red-600 dark:text-red-400 hover:underline cursor-pointer"
+              className="text-xs text-[#E5484D] hover:underline cursor-pointer font-medium"
             >
               Hapus Filter Tanggal
             </button>
@@ -98,10 +100,10 @@ export const FilterSection: React.FC = () => {
       )}
 
       {/* 4 Multi-Select Chip Groups */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* Grup 1: Lokasi */}
-        <div className="bg-white/80 dark:bg-gray-700/50 p-3 rounded-xl border border-emerald-100/80 dark:border-gray-600/60">
-          <div className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+        <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
+          <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
             Lokasi ({filter.lokasi.length}/{VALID_LOKASI.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -111,10 +113,10 @@ export const FilterSection: React.FC = () => {
                 <button
                   key={loc}
                   onClick={() => toggleLokasi(loc)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer border ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#354F52] text-white border-[#354F52] dark:bg-[#6B8E6B] dark:border-[#6B8E6B] shadow-xs'
-                      : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-gray-300 opacity-60'
+                      ? 'bg-matcha-500 text-[#172019] border-matcha-500 font-semibold shadow-subtle'
+                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
                   }`}
                 >
                   {loc}
@@ -125,8 +127,8 @@ export const FilterSection: React.FC = () => {
         </div>
 
         {/* Grup 2: Kategori */}
-        <div className="bg-white/80 dark:bg-gray-700/50 p-3 rounded-xl border border-emerald-100/80 dark:border-gray-600/60">
-          <div className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+        <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
+          <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
             Kategori ({filter.kategori.length}/{VALID_KATEGORI.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -136,10 +138,10 @@ export const FilterSection: React.FC = () => {
                 <button
                   key={kat}
                   onClick={() => toggleKategori(kat)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer border ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#354F52] text-white border-[#354F52] dark:bg-[#6B8E6B] dark:border-[#6B8E6B] shadow-xs'
-                      : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-gray-300 opacity-60'
+                      ? 'bg-matcha-500 text-[#172019] border-matcha-500 font-semibold shadow-subtle'
+                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
                   }`}
                 >
                   {kat}
@@ -150,26 +152,26 @@ export const FilterSection: React.FC = () => {
         </div>
 
         {/* Grup 3: Tingkat Risiko */}
-        <div className="bg-white/80 dark:bg-gray-700/50 p-3 rounded-xl border border-emerald-100/80 dark:border-gray-600/60">
-          <div className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+        <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
+          <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
             Tingkat Risiko ({filter.tingkatRisiko.length}/{VALID_TINGKAT_RISIKO.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
             {VALID_TINGKAT_RISIKO.map((risk: TingkatRisikoType) => {
               const active = filter.tingkatRisiko.includes(risk);
-              let activeColor = 'bg-gray-800 text-white border-gray-800';
-              if (risk === 'Tinggi') activeColor = 'bg-red-600 text-white border-red-600';
-              if (risk === 'Sedang') activeColor = 'bg-amber-500 text-white border-amber-500';
-              if (risk === 'Rendah') activeColor = 'bg-emerald-600 text-white border-emerald-600';
+              let activeBadge = 'bg-[#172019] text-white border-transparent';
+              if (risk === 'Tinggi') activeBadge = 'bg-[#E5484D] text-white border-transparent';
+              if (risk === 'Sedang') activeBadge = 'bg-[#F5A524] text-[#172019] border-transparent font-semibold';
+              if (risk === 'Rendah') activeBadge = 'bg-[#3FB68B] text-white border-transparent';
 
               return (
                 <button
                   key={risk}
                   onClick={() => toggleTingkatRisiko(risk)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer border ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? `${activeColor} shadow-xs font-semibold`
-                      : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-gray-300 opacity-60'
+                      ? `${activeBadge} shadow-subtle`
+                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
                   }`}
                 >
                   {risk}
@@ -180,26 +182,26 @@ export const FilterSection: React.FC = () => {
         </div>
 
         {/* Grup 4: Status */}
-        <div className="bg-white/80 dark:bg-gray-700/50 p-3 rounded-xl border border-emerald-100/80 dark:border-gray-600/60">
-          <div className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+        <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
+          <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
             Status ({filter.status.length}/{VALID_STATUS.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
             {VALID_STATUS.map((st: StatusType) => {
               const active = filter.status.includes(st);
-              let activeColor = 'bg-gray-800 text-white border-gray-800';
-              if (st === 'Selesai') activeColor = 'bg-emerald-600 text-white border-emerald-600';
-              if (st === 'Proses') activeColor = 'bg-blue-600 text-white border-blue-600';
-              if (st === 'Belum') activeColor = 'bg-rose-600 text-white border-rose-600';
+              let activeBadge = 'bg-[#172019] text-white border-transparent';
+              if (st === 'Selesai') activeBadge = 'bg-[#3FB68B] text-white border-transparent';
+              if (st === 'Proses') activeBadge = 'bg-[#6C8CF5] text-white border-transparent';
+              if (st === 'Belum') activeBadge = 'bg-[#E5484D] text-white border-transparent';
 
               return (
                 <button
                   key={st}
                   onClick={() => toggleStatus(st)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer border ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? `${activeColor} shadow-xs font-semibold`
-                      : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-gray-600 hover:border-gray-300 opacity-60'
+                      ? `${activeBadge} shadow-subtle`
+                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
                   }`}
                 >
                   {st}
@@ -212,4 +214,3 @@ export const FilterSection: React.FC = () => {
     </div>
   );
 };
-

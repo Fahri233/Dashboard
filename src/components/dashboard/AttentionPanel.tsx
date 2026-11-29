@@ -17,17 +17,17 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
   }
 
   return (
-    <div className="bg-red-50/70 dark:bg-red-950/30 rounded-2xl p-5 border border-red-200 dark:border-red-900/50 shadow-xs mb-6">
+    <div className="bg-[#E5484D]/[0.06] dark:bg-[#E5484D]/[0.12] rounded-xl p-4 sm:p-5 border border-[#E5484D]/25 dark:border-[#E5484D]/30 shadow-subtle mb-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 text-red-800 dark:text-red-300">
-          <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
-          <h3 className="text-sm font-bold uppercase tracking-wider">
-            PERLU PERHATIAN ({urgentFindings.length} Temuan Risiko Tinggi Belum Selesai)
+        <div className="flex items-center gap-2 text-[#C5282D] dark:text-[#FF8A8E]">
+          <AlertTriangle className="w-4 h-4 shrink-0 text-[#E5484D]" />
+          <h3 className="text-xs sm:text-sm font-bold tracking-tight uppercase">
+            Perlu Perhatian ({urgentFindings.length} Temuan Risiko Tinggi Belum Selesai)
           </h3>
         </div>
         <Link
           to="/database"
-          className="text-xs font-semibold text-red-700 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300 flex items-center gap-1 hover:underline"
+          className="text-xs font-semibold text-[#C5282D] dark:text-[#FF8A8E] hover:underline flex items-center gap-1"
         >
           <span>Kelola di Database</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -38,11 +38,11 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
         {urgentFindings.map(f => (
           <div
             key={f.id}
-            className="bg-white dark:bg-gray-800 p-3.5 rounded-xl border border-red-100 dark:border-red-900/40 shadow-2xs hover:shadow-xs transition-shadow"
+            className="bg-theme-surface p-3.5 rounded-lg border border-theme-border hover:border-[#F5A3BE] transition-colors"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="text-xs font-bold text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-red-500" />
+              <span className="text-xs font-medium text-theme-textMuted flex items-center gap-1">
+                <Clock className="w-3 h-3 text-[#E5484D]" />
                 {f.tanggal}
               </span>
               <div className="flex items-center gap-1.5">
@@ -51,13 +51,13 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
               </div>
             </div>
 
-            <div className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-1 mb-1">
+            <div className="text-xs sm:text-sm font-semibold text-theme-text line-clamp-1 mb-1">
               {f.potensiBahaya}
             </div>
 
-            <div className="text-xs text-gray-600 dark:text-gray-300 flex items-center justify-between">
+            <div className="text-[11px] text-theme-textMuted flex items-center justify-between">
               <span>{f.lokasi}</span>
-              <span className="text-gray-400">({f.aktivitas})</span>
+              <span className="text-theme-textSubtle">({f.aktivitas})</span>
             </div>
           </div>
         ))}
@@ -65,4 +65,3 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
     </div>
   );
 };
-

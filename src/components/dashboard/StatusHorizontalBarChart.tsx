@@ -19,9 +19,9 @@ interface StatusHorizontalBarChartProps {
 }
 
 const STATUS_COLORS: Record<StatusType, string> = {
-  Selesai: '#16A34A', // Emerald
-  Proses: '#2563EB',  // Blue
-  Belum: '#E11D48'    // Rose/Red
+  Selesai: '#3FB68B', // matcha/green
+  Proses: '#6C8CF5',  // soft blue
+  Belum: '#E5484D'    // rose/red
 };
 
 export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> = ({ findings }) => {
@@ -53,11 +53,11 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-xs border border-gray-100 dark:border-gray-700 flex flex-col justify-between">
+    <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-base font-bold text-gray-900 dark:text-white">Status Tindak Lanjut</h3>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <h3 className="text-sm sm:text-base font-bold text-theme-text">Status Tindak Lanjut</h3>
+          <p className="text-xs text-theme-textMuted">
             Progres penyelesaian temuan (Klik batang untuk filter)
           </p>
         </div>
@@ -70,18 +70,18 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
             layout="vertical"
             margin={{ top: 15, right: 35, left: 10, bottom: 10 }}
           >
-            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E2E8F0" opacity={0.6} />
+            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--color-border)" opacity={0.5} />
             <XAxis
               type="number"
               allowDecimals={false}
-              tick={{ fontSize: 11, fill: '#64748B' }}
-              axisLine={{ stroke: '#CBD5E1' }}
+              tick={{ fontSize: 11, fill: 'var(--color-text-muted)' }}
+              axisLine={{ stroke: 'var(--color-border)' }}
               tickLine={false}
             />
             <YAxis
               type="category"
               dataKey="status"
-              tick={{ fontSize: 12, fill: '#475569', fontWeight: 600 }}
+              tick={{ fontSize: 12, fill: 'var(--color-text)', fontWeight: 600 }}
               axisLine={false}
               tickLine={false}
             />
@@ -90,16 +90,16 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
                 if (active && payload && payload.length) {
                   const d = payload[0].payload;
                   return (
-                    <div className="bg-white dark:bg-gray-800 p-2.5 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 text-xs">
+                    <div className="bg-theme-surface p-2.5 rounded-lg shadow-md border border-theme-border text-xs text-theme-text">
                       <div className="font-bold flex items-center gap-1.5" style={{ color: STATUS_COLORS[d.status as StatusType] }}>
                         <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: STATUS_COLORS[d.status as StatusType] }} />
                         {d.status}
                       </div>
-                      <div className="text-gray-600 dark:text-gray-400 mt-1">
-                        Jumlah: <span className="font-semibold text-gray-900 dark:text-white">{d.jumlah}</span>
+                      <div className="text-theme-textMuted mt-1">
+                        Jumlah: <span className="font-semibold text-theme-text">{d.jumlah}</span>
                       </div>
-                      <div className="text-gray-600 dark:text-gray-400">
-                        Persentase: <span className="font-semibold text-gray-900 dark:text-white">{d.persentaseLabel}</span>
+                      <div className="text-theme-textMuted">
+                        Persentase: <span className="font-semibold text-theme-text">{d.persentaseLabel}</span>
                       </div>
                     </div>
                   );
@@ -109,11 +109,11 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
             />
             <Bar
               dataKey="jumlah"
-              radius={[0, 6, 6, 0]}
+              radius={[0, 4, 4, 0]}
               onClick={handleBarClick}
               className="cursor-pointer"
             >
-              <LabelList dataKey="jumlah" position="right" fill="#475569" fontSize={12} fontWeight={600} />
+              <LabelList dataKey="jumlah" position="right" fill="var(--color-text)" fontSize={11} fontWeight={600} />
               {data.map(entry => {
                 const isSelected = filter.status.includes(entry.status);
                 return (
@@ -129,15 +129,15 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
         </ResponsiveContainer>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700/60 mt-2">
+      <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs text-theme-textMuted border-t border-theme-border mt-2">
         {data.map(d => (
           <div key={d.status} className="flex items-center gap-1.5">
             <span
-              className="w-2.5 h-2.5 rounded-sm"
+              className="w-2 h-2 rounded-xs"
               style={{ backgroundColor: STATUS_COLORS[d.status] }}
             />
             <span>
-              {d.status}: <strong>{d.jumlah}</strong> ({d.persentaseLabel})
+              {d.status}: <strong className="text-theme-text">{d.jumlah}</strong> ({d.persentaseLabel})
             </span>
           </div>
         ))}
@@ -145,4 +145,3 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
     </div>
   );
 };
-

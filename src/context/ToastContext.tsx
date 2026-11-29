@@ -39,28 +39,28 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const getToastIcon = (type: ToastType) => {
     switch (type) {
       case 'success':
-        return <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />;
+        return <CheckCircle2 className="w-5 h-5 text-[#3FB68B] shrink-0" />;
       case 'error':
-        return <AlertCircle className="w-5 h-5 text-red-500 shrink-0" />;
+        return <AlertCircle className="w-5 h-5 text-[#E5484D] shrink-0" />;
       case 'warning':
-        return <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />;
+        return <AlertTriangle className="w-5 h-5 text-[#F5A524] shrink-0" />;
       case 'info':
       default:
-        return <Info className="w-5 h-5 text-blue-500 shrink-0" />;
+        return <Info className="w-5 h-5 text-[#6C8CF5] shrink-0" />;
     }
   };
 
   const getToastStyles = (type: ToastType) => {
     switch (type) {
       case 'success':
-        return 'border-emerald-200 dark:border-emerald-800/60 bg-white dark:bg-gray-800 text-emerald-950 dark:text-emerald-100';
+        return 'border-[#3FB68B]/40 bg-theme-surface text-theme-text';
       case 'error':
-        return 'border-red-200 dark:border-red-800/60 bg-white dark:bg-gray-800 text-red-950 dark:text-red-100';
+        return 'border-[#E5484D]/40 bg-theme-surface text-theme-text';
       case 'warning':
-        return 'border-amber-200 dark:border-amber-800/60 bg-white dark:bg-gray-800 text-amber-950 dark:text-amber-100';
+        return 'border-[#F5A524]/40 bg-theme-surface text-theme-text';
       case 'info':
       default:
-        return 'border-blue-200 dark:border-blue-800/60 bg-white dark:bg-gray-800 text-blue-950 dark:text-blue-100';
+        return 'border-[#6C8CF5]/40 bg-theme-surface text-theme-text';
     }
   };
 
@@ -76,7 +76,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map(toast => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-2xl border shadow-lg backdrop-blur-md transition-all duration-300 transform translate-y-0 opacity-100 ${getToastStyles(
+            className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-lg transition-all duration-300 transform translate-y-0 opacity-100 ${getToastStyles(
               toast.type
             )}`}
           >
@@ -86,7 +86,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="p-1 -mr-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg transition-colors cursor-pointer"
+              className="p-1 -mr-1 text-theme-textMuted hover:text-theme-text hover:bg-pinkAccent-200/25 rounded-md transition-colors cursor-pointer"
               aria-label="Tutup notifikasi"
             >
               <X className="w-4 h-4" />
@@ -105,4 +105,3 @@ export const useToast = (): ToastContextType => {
   }
   return context;
 };
-

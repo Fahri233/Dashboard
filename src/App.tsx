@@ -22,9 +22,9 @@ const KualitasDataPage = lazy(() =>
 );
 
 const PageLoadingFallback: React.FC = () => (
-  <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 space-y-3.5">
-    <div className="w-9 h-9 border-3 border-[#354F52] dark:border-[#6B8E6B] border-t-transparent rounded-full animate-spin" />
-    <p className="text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400 animate-pulse">
+  <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 space-y-3">
+    <div className="w-8 h-8 border-2 border-matcha-500 border-t-transparent rounded-full animate-spin" />
+    <p className="text-xs font-medium text-theme-textMuted">
       Memuat halaman...
     </p>
   </div>
@@ -39,17 +39,17 @@ export const App: React.FC = () => {
         <FilterProvider>
           <K3DataProvider>
             <BrowserRouter>
-              <div className="min-h-screen flex flex-col bg-[#F7F9F5] dark:bg-gray-900 transition-colors">
+              <div className="min-h-screen flex flex-col bg-theme-base text-theme-text transition-colors">
                 {/* Header Banner */}
                 <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
 
-                {/* Main Content Area with Sidebar */}
-                <div className="flex flex-1">
+                {/* Main Content Area with Sidebar - aligned on the same 7xl grid */}
+                <div className="flex-1 flex w-full max-w-7xl mx-auto">
                   {/* Sidebar Navigation */}
                   <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
                   {/* Page Content */}
-                  <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-all">
+                  <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 transition-all">
                     <Suspense fallback={<PageLoadingFallback />}>
                       <Routes>
                         <Route path="/" element={<DashboardPage />} />

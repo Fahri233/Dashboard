@@ -29,24 +29,24 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   const getIcon = () => {
     switch (variant) {
       case 'danger':
-        return <AlertTriangle className="w-6 h-6 text-red-600 dark:text-red-400" />;
+        return <AlertTriangle className="w-5 h-5 text-[#E5484D]" />;
       case 'warning':
-        return <AlertTriangle className="w-6 h-6 text-amber-600 dark:text-amber-400" />;
+        return <AlertTriangle className="w-5 h-5 text-[#F5A524]" />;
       case 'primary':
       default:
-        return <HelpCircle className="w-6 h-6 text-[#354F52] dark:text-[#6B8E6B]" />;
+        return <HelpCircle className="w-5 h-5 text-matcha-700 dark:text-matcha-400" />;
     }
   };
 
   const getIconBg = () => {
     switch (variant) {
       case 'danger':
-        return 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800/40';
+        return 'bg-[#E5484D]/10 border-[#E5484D]/30';
       case 'warning':
-        return 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/40';
+        return 'bg-[#F5A524]/15 border-[#F5A524]/35';
       case 'primary':
       default:
-        return 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/40';
+        return 'bg-matcha-50 dark:bg-theme-surface2 border-matcha-200 dark:border-theme-border';
     }
   };
 
@@ -65,18 +65,18 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="md">
       <div className="space-y-4">
         <div className="flex items-start gap-3.5">
-          <div className={`p-2.5 rounded-xl border shrink-0 ${getIconBg()}`}>
+          <div className={`p-2 rounded-lg border shrink-0 ${getIconBg()}`}>
             {getIcon()}
           </div>
-          <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line pt-0.5">
+          <div className="text-xs sm:text-sm text-theme-textMuted leading-relaxed whitespace-pre-line pt-0.5">
             {message}
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-theme-border">
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={onClose}
             disabled={isLoading}
           >
@@ -95,4 +95,3 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
     </Modal>
   );
 };
-

@@ -2,9 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Matcha Palette */
+  --matcha-50: #F3F7EC;
+  --matcha-200: #D4E3BC;
+  --matcha-400: #A3C07A;
+  --matcha-500: #8AAE5F;
+  --matcha-700: #5B7A3E;
+  --matcha-900: #2B3A22;
+
+  /* Pink Accent Palette */
+  --pink-200: #FBD0DE;
+  --pink-400: #F5A3BE;
+  --pink-500: #EC7FA3;
+  --pink-700: #C2527B;
+
+  /* Semantic Colors */
+  --risk-high: #E5484D;
+  --risk-medium: #F5A524;
+  --risk-low: #3FB68B;
+  --status-pending: #E5484D;
+  --status-process: #6C8CF5;
+  --status-done: #3FB68B;
+
+  /* LIGHT THEME: Cream Base & Clean White Surface */
+  --color-base: #FFF9F5;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F3F7EC;
+  --color-border: #D4E3BC;
+  --color-border-subtle: #E8F0DC;
+  --color-text: #2B3A22;
+  --color-text-muted: #5B7A3E;
+  --color-text-subtle: #7A9B5C;
+
+  /* Button Tokens */
+  --color-primary: #8AAE5F;
+  --color-primary-hover: #7D9F54;
+  --color-primary-text: #172019;
+  --color-focus-ring: #F5A3BE;
+}
+
+.dark {
+  /* DARK THEME: Forest Night Base & Calming Deep Surfaces */
+  --color-base: #172019;
+  --color-surface: #1F2A21;
+  --color-surface-2: #283529;
+  --color-border: #2D3D30;
+  --color-border-subtle: #243126;
+  --color-text: #F3F7EC;
+  --color-text-muted: #A3C07A;
+  --color-text-subtle: #7A9B5C;
+
+  /* Button Tokens */
+  --color-primary: #8AAE5F;
+  --color-primary-hover: #98BD6C;
+  --color-primary-text: #172019;
+  --color-focus-ring: #F5A3BE;
+}
+
 @layer base {
+  html {
+    color-scheme: light dark;
+  }
   body {
-    @apply font-sans antialiased text-gray-800 bg-[#F7F9F5];
+    background-color: var(--color-base);
+    color: var(--color-text);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -19,15 +85,24 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: var(--color-border);
+  border-radius: 4px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
 }
 
-/* Print styling */
+/* Focus styles using Pink Accent (Anti-slop clean ring) */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 2px rgba(245, 163, 190, 0.4);
+}
+
+/* Print / PDF Styling */
 @media print {
   aside,
   nav,
@@ -38,25 +113,28 @@
   }
 
   body {
-    background: white !important;
-    color: black !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
     font-size: 10pt;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   main {
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
+    max-width: 100% !important;
   }
 
-  .card, .shadow-sm, .shadow-md, .shadow-lg {
+  .card, .shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-subtle {
     box-shadow: none !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #D4E3BC !important;
     break-inside: avoid;
+    background: #FFFFFF !important;
   }
 
   .page-break {
     page-break-before: always;
   }
 }
-

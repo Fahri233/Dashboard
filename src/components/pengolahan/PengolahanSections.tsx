@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  calculateKPI,
   calculateStatusSummary,
   calculateCategoryBreakdown,
   calculateRiskBreakdown,
@@ -9,14 +8,13 @@ import {
   calculateCrosstabLocationStatus
 } from '../../lib/k3-calculations';
 import { K3Finding } from '../../types/k3';
-import { Activity } from 'lucide-react';
+import { Activity, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
 
 interface PengolahanSectionsProps {
   findings: K3Finding[];
 }
 
 export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings }) => {
-  const kpi = calculateKPI(findings);
   const status = calculateStatusSummary(findings);
   const categories = calculateCategoryBreakdown(findings);
   const risks = calculateRiskBreakdown(findings);
@@ -27,13 +25,16 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
   const totalCatCount = categories.reduce((acc, c) => acc + c.jumlah, 0);
   const totalRiskCount = risks.reduce((acc, r) => acc + r.jumlah, 0);
 
-  // Helper for heatmap cell color
+  // Efektivitas penyelesaian tindak lanjut
+  const completionRate = status.total > 0 ? ((status.selesai / status.total) * 100).toFixed(1) : '0';
+
+  // Heatmap scale: transparent -> matcha-500 (anti-slop, not neon green)
   const getHeatmapBg = (val: number, max: number) => {
-    if (val === 0) return 'bg-gray-50/40 dark:bg-gray-800/20 text-gray-400';
+    if (val === 0) return 'bg-transparent text-theme-textSubtle';
     const ratio = max > 0 ? val / max : 0;
-    if (ratio >= 0.7) return 'bg-emerald-200 dark:bg-emerald-900/60 font-bold text-emerald-950 dark:text-emerald-100';
-    if (ratio >= 0.4) return 'bg-emerald-100 dark:bg-emerald-900/40 font-semibold text-emerald-900 dark:text-emerald-200';
-    return 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300';
+    if (ratio >= 0.7) return 'bg-[#8AAE5F] text-[#172019] font-bold';
+    if (ratio >= 0.4) return 'bg-[#8AAE5F]/60 text-theme-text font-semibold';
+    return 'bg-[#8AAE5F]/20 text-theme-text font-medium';
   };
 
   const maxCatRisk = Math.max(
@@ -46,47 +47,62 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
 
   return (
     <div className="space-y-6">
-      {/* 1. RINGKASAN DATA */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-700">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4 flex items-center gap-2">
-          <Activity className="w-4 h-4 text-[#6B8E6B]" />
-          RINGKASAN DATA
-        </h3>
+      {/* 1. STATUS PENYELESAIAN TINDAK LANJUT (Different from Dashboard's 4 Risk Cards to prevent duplicate info) */}
+      <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 className="text-xs sm:text-sm font-bold text-theme-text uppercase tracking-wider flex items-center gap-2">
+            <Activity className="w-4 h-4 text-matcha-500" />
+            <span>Status Efektivitas Tindak Lanjut</span>
+          </h3>
+          <span className="text-xs text-theme-textMuted font-medium">
+            Tingkat Penyelesaian: <strong className="text-matcha-700 dark:text-matcha-400 font-bold">{completionRate}%</strong>
+          </span>
+        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          <div className="p-3.5 bg-gray-50 dark:bg-gray-700/50 rounded-xl text-center border border-gray-100 dark:border-gray-600">
-            <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 block uppercase">Total Temuan</span>
-            <span className="text-2xl font-extrabold text-gray-900 dark:text-white mt-1 block">{kpi.totalTemuan}</span>
+        {/* Progress bar */}
+        <div className="w-full bg-theme-surface2 rounded-full h-2 mb-4 overflow-hidden flex">
+          <div
+            className="bg-[#3FB68B] h-full transition-all duration-300"
+            style={{ width: `${status.total > 0 ? (status.selesai / status.total) * 100 : 0}%` }}
+            title={`Selesai: ${status.selesai}`}
+          />
+          <div
+            className="bg-[#6C8CF5] h-full transition-all duration-300"
+            style={{ width: `${status.total > 0 ? (status.proses / status.total) * 100 : 0}%` }}
+            title={`Proses: ${status.proses}`}
+          />
+          <div
+            className="bg-[#E5484D] h-full transition-all duration-300"
+            style={{ width: `${status.total > 0 ? (status.belum / status.total) * 100 : 0}%` }}
+            title={`Belum: ${status.belum}`}
+          />
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="p-3 bg-theme-surface2/60 rounded-lg border border-theme-border text-center">
+            <span className="text-[11px] font-medium text-theme-textMuted block">Total Terdata</span>
+            <span className="text-xl sm:text-2xl font-bold text-theme-text mt-0.5 block">{status.total}</span>
           </div>
 
-          <div className="p-3.5 bg-red-50 dark:bg-red-950/40 rounded-xl text-center border border-red-100 dark:border-red-900/40">
-            <span className="text-[11px] font-semibold text-red-600 dark:text-red-400 block uppercase">Risiko Tinggi</span>
-            <span className="text-2xl font-extrabold text-red-700 dark:text-red-300 mt-1 block">{kpi.risikoTinggi}</span>
+          <div className="p-3 bg-[#3FB68B]/10 rounded-lg border border-[#3FB68B]/25 text-center">
+            <span className="text-[11px] font-medium text-[#1B664B] dark:text-[#6FE6BB] flex items-center justify-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-[#3FB68B]" /> Selesai
+            </span>
+            <span className="text-xl sm:text-2xl font-bold text-[#1B664B] dark:text-[#6FE6BB] mt-0.5 block">{status.selesai}</span>
           </div>
 
-          <div className="p-3.5 bg-amber-50 dark:bg-amber-950/40 rounded-xl text-center border border-amber-100 dark:border-amber-900/40">
-            <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 block uppercase">Risiko Sedang</span>
-            <span className="text-2xl font-extrabold text-amber-700 dark:text-amber-300 mt-1 block">{kpi.risikoSedang}</span>
+          <div className="p-3 bg-[#6C8CF5]/10 rounded-lg border border-[#6C8CF5]/25 text-center">
+            <span className="text-[11px] font-medium text-[#2A4EB8] dark:text-[#9BB7FF] flex items-center justify-center gap-1">
+              <Clock className="w-3 h-3 text-[#6C8CF5]" /> Dalam Proses
+            </span>
+            <span className="text-xl sm:text-2xl font-bold text-[#2A4EB8] dark:text-[#9BB7FF] mt-0.5 block">{status.proses}</span>
           </div>
 
-          <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl text-center border border-emerald-100 dark:border-emerald-900/40">
-            <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 block uppercase">Risiko Rendah</span>
-            <span className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1 block">{kpi.risikoRendah}</span>
-          </div>
-
-          <div className="p-3.5 bg-teal-50 dark:bg-teal-950/40 rounded-xl text-center border border-teal-100 dark:border-teal-900/40">
-            <span className="text-[11px] font-semibold text-teal-600 dark:text-teal-400 block uppercase">Selesai</span>
-            <span className="text-2xl font-extrabold text-teal-700 dark:text-teal-300 mt-1 block">{status.selesai}</span>
-          </div>
-
-          <div className="p-3.5 bg-blue-50 dark:bg-blue-950/40 rounded-xl text-center border border-blue-100 dark:border-blue-900/40">
-            <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 block uppercase">Proses</span>
-            <span className="text-2xl font-extrabold text-blue-700 dark:text-blue-300 mt-1 block">{status.proses}</span>
-          </div>
-
-          <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 rounded-xl text-center border border-rose-100 dark:border-rose-900/40 col-span-2 sm:col-span-1">
-            <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 block uppercase">Belum</span>
-            <span className="text-2xl font-extrabold text-rose-700 dark:text-rose-300 mt-1 block">{status.belum}</span>
+          <div className="p-3 bg-[#E5484D]/10 rounded-lg border border-[#E5484D]/25 text-center">
+            <span className="text-[11px] font-medium text-[#C5282D] dark:text-[#FF8A8E] flex items-center justify-center gap-1">
+              <AlertCircle className="w-3 h-3 text-[#E5484D]" /> Belum Ditangani
+            </span>
+            <span className="text-xl sm:text-2xl font-bold text-[#C5282D] dark:text-[#FF8A8E] mt-0.5 block">{status.belum}</span>
           </div>
         </div>
       </div>
@@ -94,41 +110,41 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
       {/* 2. REKAP KATEGORI & REKAP TINGKAT RISIKO */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Rekap Berdasarkan Kategori */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-700">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3 flex items-center justify-between">
-            <span>REKAP BERDASARKAN KATEGORI</span>
-            <span className="text-xs text-gray-500 font-normal">Normalisasi Ergonomi</span>
+        <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
+          <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3 flex items-center justify-between">
+            <span>Rekap Berdasarkan Kategori</span>
+            <span className="text-xs text-theme-textMuted font-normal">Normalisasi Ergonomi</span>
           </h3>
 
-          <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-700">
+          <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#EAF0EC]/70 dark:bg-gray-700/60 text-gray-700 dark:text-gray-300 font-semibold uppercase text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
+              <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
                   <th className="py-2.5 px-4">Kategori</th>
                   <th className="py-2.5 px-4 text-center">Jumlah</th>
                   <th className="py-2.5 px-4 text-right">Persentase</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+              <tbody className="divide-y divide-theme-border">
                 {categories.map(c => (
-                  <tr key={c.kategori} className="hover:bg-gray-50 dark:hover:bg-gray-700/40">
-                    <td className="py-2.5 px-4 font-medium text-gray-900 dark:text-white">
+                  <tr key={c.kategori} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                    <td className="py-2.5 px-4 font-medium text-theme-text">
                       {c.kategori}
                     </td>
-                    <td className="py-2.5 px-4 text-center font-semibold text-gray-800 dark:text-gray-200">
+                    <td className="py-2.5 px-4 text-center font-semibold text-theme-text">
                       {c.jumlah}
                     </td>
-                    <td className="py-2.5 px-4 text-right font-medium text-gray-600 dark:text-gray-400">
+                    <td className="py-2.5 px-4 text-right font-medium text-theme-textMuted">
                       {c.persentaseLabel}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-gray-50 dark:bg-gray-700/80 font-bold border-t-2 border-gray-200 dark:border-gray-600">
+              <tfoot className="bg-theme-surface2/60 font-bold border-t border-theme-border">
                 <tr>
-                  <td className="py-2.5 px-4 text-gray-900 dark:text-white">Total</td>
-                  <td className="py-2.5 px-4 text-center text-gray-900 dark:text-white">{totalCatCount}</td>
-                  <td className="py-2.5 px-4 text-right text-gray-900 dark:text-white">
+                  <td className="py-2.5 px-4 text-theme-text">Total</td>
+                  <td className="py-2.5 px-4 text-center text-theme-text">{totalCatCount}</td>
+                  <td className="py-2.5 px-4 text-right text-theme-text">
                     {totalCatCount > 0 ? '100%' : '0%'}
                   </td>
                 </tr>
@@ -138,50 +154,50 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         </div>
 
         {/* Rekap Tingkat Risiko */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-700">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3 flex items-center justify-between">
-            <span>REKAP TINGKAT RISIKO</span>
-            <span className="text-xs text-gray-500 font-normal">Tinggi, Sedang, Rendah</span>
+        <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
+          <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3 flex items-center justify-between">
+            <span>Rekap Tingkat Risiko</span>
+            <span className="text-xs text-theme-textMuted font-normal">Tinggi, Sedang, Rendah</span>
           </h3>
 
-          <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-700">
+          <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#EAF0EC]/70 dark:bg-gray-700/60 text-gray-700 dark:text-gray-300 font-semibold uppercase text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
+              <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
                   <th className="py-2.5 px-4">Tingkat Risiko</th>
                   <th className="py-2.5 px-4 text-center">Jumlah</th>
                   <th className="py-2.5 px-4 text-right">Persentase</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+              <tbody className="divide-y divide-theme-border">
                 {risks.map(r => (
-                  <tr key={r.tingkatRisiko} className="hover:bg-gray-50 dark:hover:bg-gray-700/40">
-                    <td className="py-2.5 px-4 font-medium text-gray-900 dark:text-white flex items-center gap-2">
+                  <tr key={r.tingkatRisiko} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                    <td className="py-2.5 px-4 font-medium text-theme-text flex items-center gap-2">
                       <span
-                        className={`w-2.5 h-2.5 rounded-full ${
+                        className={`w-2 h-2 rounded-full ${
                           r.tingkatRisiko === 'Tinggi'
-                            ? 'bg-red-500'
+                            ? 'bg-[#E5484D]'
                             : r.tingkatRisiko === 'Sedang'
-                            ? 'bg-amber-500'
-                            : 'bg-emerald-500'
+                            ? 'bg-[#F5A524]'
+                            : 'bg-[#3FB68B]'
                         }`}
                       />
                       {r.tingkatRisiko}
                     </td>
-                    <td className="py-2.5 px-4 text-center font-semibold text-gray-800 dark:text-gray-200">
+                    <td className="py-2.5 px-4 text-center font-semibold text-theme-text">
                       {r.jumlah}
                     </td>
-                    <td className="py-2.5 px-4 text-right font-medium text-gray-600 dark:text-gray-400">
+                    <td className="py-2.5 px-4 text-right font-medium text-theme-textMuted">
                       {r.persentaseLabel}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-gray-50 dark:bg-gray-700/80 font-bold border-t-2 border-gray-200 dark:border-gray-600">
+              <tfoot className="bg-theme-surface2/60 font-bold border-t border-theme-border">
                 <tr>
-                  <td className="py-2.5 px-4 text-gray-900 dark:text-white">Total</td>
-                  <td className="py-2.5 px-4 text-center text-gray-900 dark:text-white">{totalRiskCount}</td>
-                  <td className="py-2.5 px-4 text-right text-gray-900 dark:text-white">
+                  <td className="py-2.5 px-4 text-theme-text">Total</td>
+                  <td className="py-2.5 px-4 text-center text-theme-text">{totalRiskCount}</td>
+                  <td className="py-2.5 px-4 text-right text-theme-text">
                     {totalRiskCount > 0 ? '100%' : '0%'}
                   </td>
                 </tr>
@@ -192,112 +208,116 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
       </div>
 
       {/* 3. ANALISIS KOMBINASI */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-700">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-4">
-          ANALISIS KOMBINASI
+      <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
+        <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-4">
+          Analisis Kombinasi Temuan
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 bg-red-50/70 dark:bg-red-950/30 rounded-xl border border-red-200 dark:border-red-900/50">
-            <span className="text-xs font-semibold text-red-800 dark:text-red-300 block">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="p-3.5 bg-[#E5484D]/[0.06] rounded-lg border border-[#E5484D]/25">
+            <span className="text-xs font-semibold text-[#C5282D] dark:text-[#FF8A8E] block">
               Biologis + Risiko Tinggi
             </span>
             <div className="flex items-baseline justify-between mt-2">
-              <span className="text-3xl font-extrabold text-red-700 dark:text-red-300">
+              <span className="text-2xl font-bold text-[#C5282D] dark:text-[#FF8A8E]">
                 {comb.biologisTinggi}
               </span>
-              <span className="text-xs text-red-600/80 font-medium">Prioritas K3</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">Prioritas K3</span>
             </div>
           </div>
 
-          <div className="p-4 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-900/50">
-            <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 block">
+          <div className="p-3.5 bg-[#F5A524]/[0.08] rounded-lg border border-[#F5A524]/30">
+            <span className="text-xs font-semibold text-[#9E6200] dark:text-[#FFC875] block">
               Ergonomi + Risiko Sedang
             </span>
             <div className="flex items-baseline justify-between mt-2">
-              <span className="text-3xl font-extrabold text-amber-700 dark:text-amber-300">
+              <span className="text-2xl font-bold text-[#9E6200] dark:text-[#FFC875]">
                 {comb.ergonomiSedang}
               </span>
-              <span className="text-xs text-amber-600/80 font-medium">Ergonomis Kerja</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">Ergonomi Kerja</span>
             </div>
           </div>
 
-          <div className="p-4 bg-blue-50/70 dark:bg-blue-950/30 rounded-xl border border-blue-200 dark:border-blue-900/50">
-            <span className="text-xs font-semibold text-blue-800 dark:text-blue-300 block">
+          <div className="p-3.5 bg-[#6C8CF5]/[0.08] rounded-lg border border-[#6C8CF5]/30">
+            <span className="text-xs font-semibold text-[#2A4EB8] dark:text-[#9BB7FF] block">
               Ruang Pelayanan + Proses
             </span>
             <div className="flex items-baseline justify-between mt-2">
-              <span className="text-3xl font-extrabold text-blue-700 dark:text-blue-300">
+              <span className="text-2xl font-bold text-[#2A4EB8] dark:text-[#9BB7FF]">
                 {comb.ruangPelayananProses}
               </span>
-              <span className="text-xs text-blue-600/80 font-medium">Dalam Pengerjaan</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">Pengerjaan</span>
             </div>
           </div>
 
-          <div className="p-4 bg-purple-50/70 dark:bg-purple-950/30 rounded-xl border border-purple-200 dark:border-purple-900/50">
-            <span className="text-xs font-semibold text-purple-800 dark:text-purple-300 block">
+          <div className="p-3.5 bg-[#B9A4E0]/[0.10] rounded-lg border border-[#B9A4E0]/35">
+            <span className="text-xs font-semibold text-[#543E82] dark:text-[#D8CEF2] block">
               Area Tunggu + Risiko Tinggi
             </span>
             <div className="flex items-baseline justify-between mt-2">
-              <span className="text-3xl font-extrabold text-purple-700 dark:text-purple-300">
+              <span className="text-2xl font-bold text-[#543E82] dark:text-[#D8CEF2]">
                 {comb.areaTungguTinggi}
               </span>
-              <span className="text-xs text-purple-600/80 font-medium">Area Publik</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">Area Publik</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 4. CROSSTAB DENGAN HEATMAP */}
+      {/* 4. CROSSTAB DENGAN HEATMAP (Transparan -> Matcha-500, Totals in Matcha-700 low opacity) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Crosstab 1: Kategori x Risiko */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-700">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3">
+        <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
+          <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3">
             Tabel Silang: Kategori × Tingkat Risiko
           </h3>
 
-          <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-700">
+          <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-xs sm:text-sm text-center">
-              <thead className="bg-[#EAF0EC]/70 dark:bg-gray-700/60 text-gray-700 dark:text-gray-300 font-semibold uppercase text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
+              <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
                   <th className="py-2.5 px-3 text-left">Kategori</th>
                   {crossCatRisk.cols.map(c => (
-                    <th key={c} className="py-2.5 px-3">
-                      {c}
-                    </th>
+                    <th key={c} className="py-2.5 px-3">{c}</th>
                   ))}
-                  <th className="py-2.5 px-3 bg-gray-100/60 dark:bg-gray-600/40">Total</th>
+                  {/* Total column in matcha-700 low opacity */}
+                  <th className="py-2.5 px-3 bg-[#5B7A3E]/15 text-theme-text">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+              <tbody className="divide-y divide-theme-border">
                 {crossCatRisk.rows.map(r => (
-                  <tr key={r}>
-                    <td className="py-2.5 px-3 text-left font-medium text-gray-900 dark:text-white">
+                  <tr key={r} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                    <td className="py-2 px-3 text-left font-medium text-theme-text">
                       {r}
                     </td>
                     {crossCatRisk.cols.map(c => {
                       const val = crossCatRisk.data[r][c];
                       return (
-                        <td key={c} className={`py-2.5 px-3 transition-colors ${getHeatmapBg(val, maxCatRisk)}`}>
+                        <td
+                          key={c}
+                          className={`py-2 px-3 ${getHeatmapBg(val, maxCatRisk)}`}
+                        >
                           {val}
                         </td>
                       );
                     })}
-                    <td className="py-2.5 px-3 font-bold bg-gray-50/60 dark:bg-gray-700/40 text-gray-900 dark:text-white">
+                    {/* Row total in matcha-700 low opacity */}
+                    <td className="py-2 px-3 font-semibold bg-[#5B7A3E]/15 text-theme-text">
                       {crossCatRisk.rowTotals[r]}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-gray-50 dark:bg-gray-700/80 font-bold border-t-2 border-gray-200 dark:border-gray-600">
+              {/* Table footer / Column totals in matcha-700 low opacity */}
+              <tfoot className="border-t border-theme-border font-bold bg-[#5B7A3E]/15 text-theme-text">
                 <tr>
-                  <td className="py-2.5 px-3 text-left text-gray-900 dark:text-white">Total</td>
+                  <td className="py-2.5 px-3 text-left">Total</td>
                   {crossCatRisk.cols.map(c => (
-                    <td key={c} className="py-2.5 px-3 text-gray-900 dark:text-white">
+                    <td key={c} className="py-2.5 px-3">
                       {crossCatRisk.colTotals[c]}
                     </td>
                   ))}
-                  <td className="py-2.5 px-3 text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-600">
+                  <td className="py-2.5 px-3 bg-[#5B7A3E]/25 text-theme-text">
                     {crossCatRisk.grandTotal}
                   </td>
                 </tr>
@@ -307,53 +327,57 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         </div>
 
         {/* Crosstab 2: Lokasi x Status */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-700">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3">
-            Tabel Silang: Lokasi × Status
+        <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
+          <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3">
+            Tabel Silang: Lokasi × Status Tindak Lanjut
           </h3>
 
-          <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-700">
+          <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-xs sm:text-sm text-center">
-              <thead className="bg-[#EAF0EC]/70 dark:bg-gray-700/60 text-gray-700 dark:text-gray-300 font-semibold uppercase text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
+              <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
                   <th className="py-2.5 px-3 text-left">Lokasi</th>
                   {crossLocStatus.cols.map(c => (
-                    <th key={c} className="py-2.5 px-3">
-                      {c}
-                    </th>
+                    <th key={c} className="py-2.5 px-3">{c}</th>
                   ))}
-                  <th className="py-2.5 px-3 bg-gray-100/60 dark:bg-gray-600/40">Total</th>
+                  {/* Total column in matcha-700 low opacity */}
+                  <th className="py-2.5 px-3 bg-[#5B7A3E]/15 text-theme-text">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+              <tbody className="divide-y divide-theme-border">
                 {crossLocStatus.rows.map(r => (
-                  <tr key={r}>
-                    <td className="py-2.5 px-3 text-left font-medium text-gray-900 dark:text-white">
+                  <tr key={r} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                    <td className="py-2 px-3 text-left font-medium text-theme-text">
                       {r}
                     </td>
                     {crossLocStatus.cols.map(c => {
                       const val = crossLocStatus.data[r][c];
                       return (
-                        <td key={c} className={`py-2.5 px-3 transition-colors ${getHeatmapBg(val, maxLocStatus)}`}>
+                        <td
+                          key={c}
+                          className={`py-2 px-3 ${getHeatmapBg(val, maxLocStatus)}`}
+                        >
                           {val}
                         </td>
                       );
                     })}
-                    <td className="py-2.5 px-3 font-bold bg-gray-50/60 dark:bg-gray-700/40 text-gray-900 dark:text-white">
+                    {/* Row total in matcha-700 low opacity */}
+                    <td className="py-2 px-3 font-semibold bg-[#5B7A3E]/15 text-theme-text">
                       {crossLocStatus.rowTotals[r]}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-gray-50 dark:bg-gray-700/80 font-bold border-t-2 border-gray-200 dark:border-gray-600">
+              {/* Table footer / Column totals in matcha-700 low opacity */}
+              <tfoot className="border-t border-theme-border font-bold bg-[#5B7A3E]/15 text-theme-text">
                 <tr>
-                  <td className="py-2.5 px-3 text-left text-gray-900 dark:text-white">Total</td>
+                  <td className="py-2.5 px-3 text-left">Total</td>
                   {crossLocStatus.cols.map(c => (
-                    <td key={c} className="py-2.5 px-3 text-gray-900 dark:text-white">
+                    <td key={c} className="py-2.5 px-3">
                       {crossLocStatus.colTotals[c]}
                     </td>
                   ))}
-                  <td className="py-2.5 px-3 text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-600">
+                  <td className="py-2.5 px-3 bg-[#5B7A3E]/25 text-theme-text">
                     {crossLocStatus.grandTotal}
                   </td>
                 </tr>

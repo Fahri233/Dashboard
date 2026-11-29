@@ -15,7 +15,7 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-all focus:outline-hidden focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#F5A3BE] focus:ring-offset-1 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer';
 
   const sizeClasses = {
     sm: 'text-xs px-2.5 py-1.5 gap-1.5',
@@ -24,11 +24,13 @@ export const Button: React.FC<ButtonProps> = ({
   }[size];
 
   const variantClasses = {
-    primary: 'bg-[#354F52] text-white hover:bg-[#283c3e] focus:ring-[#354F52] dark:bg-[#6B8E6B] dark:hover:bg-[#587758] shadow-xs',
-    secondary: 'bg-[#EAF0EC] text-[#354F52] hover:bg-[#dbe6df] focus:ring-[#6B8E6B] dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700',
-    outline: 'border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 focus:ring-gray-400',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-xs',
-    ghost: 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:ring-gray-300'
+    // Primary: solid matcha-500, dark text, no gradient
+    primary: 'bg-[#8AAE5F] text-[#172019] hover:bg-[#7D9F54] dark:bg-[#8AAE5F] dark:hover:bg-[#97BD68] dark:text-[#172019] font-semibold border border-transparent shadow-subtle',
+    // Secondary: outline tipis netral, hover latar pink-200 (opacity rendah)
+    secondary: 'border border-matcha-200 dark:border-theme-border bg-theme-surface text-theme-text hover:bg-[#FBD0DE]/25 dark:hover:bg-[#FBD0DE]/10 hover:border-[#F5A3BE]/50',
+    outline: 'border border-matcha-200 dark:border-theme-border bg-transparent text-theme-text hover:bg-matcha-50 dark:hover:bg-theme-surface2',
+    danger: 'bg-[#E5484D] text-white hover:bg-[#D43D42] dark:bg-[#E5484D] dark:hover:bg-[#C5282D] font-medium border border-transparent shadow-subtle',
+    ghost: 'text-theme-text hover:bg-matcha-50 dark:hover:bg-theme-surface2 border border-transparent'
   }[variant];
 
   return (
@@ -42,4 +44,3 @@ export const Button: React.FC<ButtonProps> = ({
     </button>
   );
 };
-

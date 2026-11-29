@@ -120,6 +120,9 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
     }
   };
 
+  const inputClass =
+    'w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:border-[#F5A3BE] focus:outline-none transition-colors';
+
   return (
     <Modal
       isOpen={isOpen}
@@ -129,52 +132,52 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {futureDateWarning && (
-          <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl flex items-center gap-2.5 text-xs text-amber-800 dark:text-amber-300">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="p-3 bg-[#F5A524]/15 border border-[#F5A524]/30 rounded-lg flex items-center gap-2.5 text-xs text-[#9E6200] dark:text-[#FFC875]">
+            <AlertTriangle className="w-4 h-4 text-[#F5A524] shrink-0" />
             <span>
               <strong>Perhatian:</strong> Tanggal yang Anda pilih berada di masa depan. Anda tetap dapat menyimpannya jika ini memang data terencana.
             </span>
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {/* No (Read-only) */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
               Nomor Temuan
             </label>
             <input
               type="number"
               value={no}
               readOnly
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50 text-gray-500 font-semibold cursor-not-allowed"
+              className="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface2 text-theme-textSubtle font-semibold cursor-not-allowed"
             />
           </div>
 
           {/* Tanggal */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Tanggal Temuan <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Tanggal Temuan <span className="text-[#E5484D]">*</span>
             </label>
             <input
               type="date"
               value={tanggalIso}
               onChange={e => setTanggalIso(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
               required
             />
-            {errors.tanggal && <p className="text-red-500 text-xs mt-1">{errors.tanggal}</p>}
+            {errors.tanggal && <p className="text-[#E5484D] text-xs mt-1">{errors.tanggal}</p>}
           </div>
 
           {/* Lokasi Dropdown */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Lokasi <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Lokasi <span className="text-[#E5484D]">*</span>
             </label>
             <select
               value={lokasi}
               onChange={e => setLokasi(e.target.value as LokasiType)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
             >
               {VALID_LOKASI.map(loc => (
                 <option key={loc} value={loc}>
@@ -186,45 +189,45 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
 
           {/* Aktivitas */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Aktivitas <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Aktivitas <span className="text-[#E5484D]">*</span>
             </label>
             <input
               type="text"
               value={aktivitas}
               onChange={e => setAktivitas(e.target.value)}
               placeholder="Contoh: Pendaftaran pasien"
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
               required
             />
-            {errors.aktivitas && <p className="text-red-500 text-xs mt-1">{errors.aktivitas}</p>}
+            {errors.aktivitas && <p className="text-[#E5484D] text-xs mt-1">{errors.aktivitas}</p>}
           </div>
 
           {/* Potensi Bahaya */}
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Potensi Bahaya <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Potensi Bahaya <span className="text-[#E5484D]">*</span>
             </label>
             <input
               type="text"
               value={potensiBahaya}
               onChange={e => setPotensiBahaya(e.target.value)}
               placeholder="Contoh: Postur duduk tidak ergonomis"
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
               required
             />
-            {errors.potensiBahaya && <p className="text-red-500 text-xs mt-1">{errors.potensiBahaya}</p>}
+            {errors.potensiBahaya && <p className="text-[#E5484D] text-xs mt-1">{errors.potensiBahaya}</p>}
           </div>
 
           {/* Kategori Dropdown */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Kategori <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Kategori <span className="text-[#E5484D]">*</span>
             </label>
             <select
               value={kategori}
               onChange={e => setKategori(e.target.value as KategoriType)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
             >
               {VALID_KATEGORI.map(kat => (
                 <option key={kat} value={kat}>
@@ -236,47 +239,31 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
 
           {/* Tingkat Risiko Dropdown */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Tingkat Risiko <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Tingkat Risiko <span className="text-[#E5484D]">*</span>
             </label>
             <select
               value={tingkatRisiko}
               onChange={e => setTingkatRisiko(e.target.value as TingkatRisikoType)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
             >
-              {VALID_TINGKAT_RISIKO.map(r => (
-                <option key={r} value={r}>
-                  {r}
+              {VALID_TINGKAT_RISIKO.map(risk => (
+                <option key={risk} value={risk}>
+                  {risk}
                 </option>
               ))}
             </select>
           </div>
 
-          {/* Pengendalian */}
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Pengendalian <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={pengendalian}
-              onChange={e => setPengendalian(e.target.value)}
-              placeholder="Contoh: Atur posisi kursi dan monitor"
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
-              required
-            />
-            {errors.pengendalian && <p className="text-red-500 text-xs mt-1">{errors.pengendalian}</p>}
-          </div>
-
           {/* Status Dropdown */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Status Tindak Lanjut <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Status <span className="text-[#E5484D]">*</span>
             </label>
             <select
               value={status}
               onChange={e => setStatus(e.target.value as StatusType)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              className={inputClass}
             >
               {VALID_STATUS.map(st => (
                 <option key={st} value={st}>
@@ -286,30 +273,56 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
             </select>
           </div>
 
+          {/* Pengendalian */}
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Tindakan Pengendalian <span className="text-[#E5484D]">*</span>
+            </label>
+            <textarea
+              rows={2}
+              value={pengendalian}
+              onChange={e => setPengendalian(e.target.value)}
+              placeholder="Contoh: Atur posisi kursi dan monitor kerja"
+              className={inputClass}
+              required
+            />
+            {errors.pengendalian && <p className="text-[#E5484D] text-xs mt-1">{errors.pengendalian}</p>}
+          </div>
+
           {/* Keterangan */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-              Keterangan
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold text-theme-textMuted mb-1">
+              Keterangan Tambahan
             </label>
             <input
               type="text"
               value={keterangan}
               onChange={e => setKeterangan(e.target.value)}
-              placeholder="Default: -"
-              className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#354F52]"
+              placeholder="Keterangan opsional"
+              className={inputClass}
             />
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
-          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
+        {/* Modal Action Buttons */}
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-theme-border">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={onClose}
+            disabled={isSubmitting}
+          >
             Batal
           </Button>
-          <Button type="submit" variant="primary" disabled={isSubmitting}>
+          <Button
+            type="submit"
+            variant="primary"
+            disabled={isSubmitting}
+          >
             {isSubmitting ? (
               <span className="flex items-center gap-2">
-                <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                Menyimpan...
+                <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                <span>Menyimpan...</span>
               </span>
             ) : initialData ? (
               'Simpan Perubahan'
@@ -322,4 +335,3 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
     </Modal>
   );
 };
-

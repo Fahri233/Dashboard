@@ -100,11 +100,11 @@ export const DataTable: React.FC = () => {
             f.tingkatRisiko.toLowerCase().includes(q) ||
             f.pengendalian.toLowerCase().includes(q) ||
             f.status.toLowerCase().includes(q) ||
-            f.keterangan.toLowerCase().includes(q);
+            (f.keterangan && f.keterangan.toLowerCase().includes(q));
           if (!match) return false;
         }
 
-        // Dropdown filters
+        // Column dropdown filters
         if (selectedLokasi !== 'ALL' && f.lokasi !== selectedLokasi) return false;
         if (selectedKategori !== 'ALL' && f.kategori !== selectedKategori) return false;
         if (selectedRisiko !== 'ALL' && f.tingkatRisiko !== selectedRisiko) return false;
@@ -113,35 +113,30 @@ export const DataTable: React.FC = () => {
         return true;
       })
       .sort((a, b) => {
-        let valA: any = a[sortField];
-        let valB: any = b[sortField];
+        let valA = a[sortField];
+        let valB = b[sortField];
+
+        // Specific sorting logic for numbers vs strings
+        if (sortField === 'no') {
+          return sortOrder === 'asc' ? (valA as number) - (valB as number) : (valB as number) - (valA as number);
+        }
 
         if (sortField === 'tanggal') {
+          // Compare ISO dates for accuracy
           valA = a.tanggalIso;
           valB = b.tanggalIso;
         }
 
-        if (typeof valA === 'string') {
-          const comp = valA.localeCompare(String(valB));
-          return sortOrder === 'asc' ? comp : -comp;
-        }
+        const strA = String(valA || '').toLowerCase();
+        const strB = String(valB || '').toLowerCase();
 
-        if (valA < valB) return sortOrder === 'asc' ? -1 : 1;
-        if (valA > valB) return sortOrder === 'asc' ? 1 : -1;
+        if (strA < strB) return sortOrder === 'asc' ? -1 : 1;
+        if (strA > strB) return sortOrder === 'asc' ? 1 : -1;
         return 0;
       });
-  }, [
-    findings,
-    searchTerm,
-    selectedLokasi,
-    selectedKategori,
-    selectedRisiko,
-    selectedStatus,
-    sortField,
-    sortOrder
-  ]);
+  }, [findings, searchTerm, selectedLokasi, selectedKategori, selectedRisiko, selectedStatus, sortField, sortOrder]);
 
-  // Pagination calculation
+  // Paginated slice
   const totalItems = processedData.length;
   const totalPages = Math.ceil(totalItems / pageSize) || 1;
   const paginatedData = useMemo(() => {
@@ -149,26 +144,51 @@ export const DataTable: React.FC = () => {
     return processedData.slice(start, start + pageSize);
   }, [processedData, currentPage, pageSize]);
 
-  // Next sequential number for add modal
+  // Determine next finding number
   const nextNo = useMemo(() => {
-    return findings.reduce((max, f) => (f.no > max ? f.no : max), 0) + 1;
+    if (findings.length === 0) return 1;
+    return Math.max(...findings.map(f => f.no)) + 1;
   }, [findings]);
 
-  // Import handler
+  // Handlers
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      await refetch();
+      showToast('Data database berhasil disegarkan!', 'info');
+    } catch (err: any) {
+      showToast(err?.message || 'Gagal menyegarkan data', 'error');
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  const handleResetConfirm = async () => {
+    setIsResetting(true);
+    try {
+      await resetToSeed();
+      showToast('Database berhasil direset ke 22 data master Excel asli!', 'success');
+      setIsResetModalOpen(false);
+    } catch (err: any) {
+      showToast(err?.message || 'Gagal mereset database', 'error');
+    } finally {
+      setIsResetting(false);
+    }
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     try {
-      const parsed = await parseUploadedExcel(file);
-      if (parsed.length === 0) {
-        showToast('Tidak ada baris data valid yang ditemukan pada file Excel.', 'warning');
+      const parsedFindings = await parseUploadedExcel(file);
+      if (parsedFindings.length === 0) {
+        showToast('Tidak ada data yang valid ditemukan di file Excel tersebut.', 'warning');
         return;
       }
-      setImportPending(parsed);
+      setImportPending(parsedFindings);
     } catch (err: any) {
-      console.error(err);
-      showToast('Gagal membaca file Excel. Pastikan format tabel memiliki kolom yang sesuai.', 'error');
+      showToast(err?.message || 'Gagal memproses file Excel.', 'error');
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
@@ -179,44 +199,24 @@ export const DataTable: React.FC = () => {
     setIsImporting(true);
     try {
       await importFindings(importPending, mode);
-      showToast(`Berhasil mengimpor ${importPending.length} data temuan (${mode === 'replace' ? 'Gantikan' : 'Tambahkan'})!`, 'success');
+      showToast(
+        mode === 'replace'
+          ? `Berhasil mengganti data dengan ${importPending.length} temuan baru dari Excel!`
+          : `Berhasil menambahkan ${importPending.length} temuan baru ke database!`,
+        'success'
+      );
       setImportPending(null);
     } catch (err: any) {
-      showToast(err?.message || 'Gagal mengimpor data ke database', 'error');
+      showToast(err?.message || 'Gagal mengimpor data ke database.', 'error');
     } finally {
       setIsImporting(false);
     }
   };
 
-  const handleRefresh = async () => {
-    setIsRefreshing(true);
-    try {
-      await refetch();
-      showToast('Data database berhasil disinkronkan!', 'success');
-    } catch (err: any) {
-      showToast('Gagal menyinkronkan data database.', 'error');
-    } finally {
-      setIsRefreshing(false);
-    }
-  };
-
-  const handleResetConfirm = async () => {
-    setIsResetting(true);
-    try {
-      await resetToSeed();
-      showToast('Database berhasil direset ke 22 temuan Excel asli!', 'success');
-      setIsResetModalOpen(false);
-    } catch (err: any) {
-      showToast(err?.message || 'Gagal mereset database', 'error');
-    } finally {
-      setIsResetting(false);
-    }
-  };
-
   const handleExportExcel = () => {
     try {
-      exportToExcel(processedData, `K3_Database_Export_${new Date().toISOString().split('T')[0]}.xlsx`);
-      showToast(`Berhasil mengekspor ${processedData.length} data ke Excel!`, 'success');
+      exportToExcel(processedData, `Data_Temuan_K3_${new Date().toISOString().split('T')[0]}`);
+      showToast(`Berhasil mengekspor ${processedData.length} baris data ke Excel!`, 'success');
     } catch (err) {
       showToast('Gagal mengekspor data ke Excel.', 'error');
     }
@@ -224,8 +224,8 @@ export const DataTable: React.FC = () => {
 
   const handleExportCSV = () => {
     try {
-      exportToCSV(processedData, `K3_Database_Export_${new Date().toISOString().split('T')[0]}.csv`);
-      showToast(`Berhasil mengekspor ${processedData.length} data ke CSV!`, 'success');
+      exportToCSV(processedData, `Data_Temuan_K3_${new Date().toISOString().split('T')[0]}`);
+      showToast(`Berhasil mengekspor ${processedData.length} baris data ke CSV!`, 'success');
     } catch (err) {
       showToast('Gagal mengekspor data ke CSV.', 'error');
     }
@@ -233,14 +233,17 @@ export const DataTable: React.FC = () => {
 
   const renderSortIcon = (field: SortField) => {
     if (sortField !== field) {
-      return <ArrowUpDown className="w-3.5 h-3.5 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />;
+      return <ArrowUpDown className="w-3.5 h-3.5 text-theme-textSubtle opacity-0 group-hover:opacity-100 transition-opacity" />;
     }
     return sortOrder === 'asc' ? (
-      <ArrowUp className="w-3.5 h-3.5 text-[#354F52] dark:text-[#6B8E6B]" />
+      <ArrowUp className="w-3.5 h-3.5 text-matcha-700 dark:text-matcha-400" />
     ) : (
-      <ArrowDown className="w-3.5 h-3.5 text-[#354F52] dark:text-[#6B8E6B]" />
+      <ArrowDown className="w-3.5 h-3.5 text-matcha-700 dark:text-matcha-400" />
     );
   };
+
+  const selectFilterClass =
+    'px-2.5 py-1.5 text-xs rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:border-[#F5A3BE] focus:outline-none transition-colors cursor-pointer';
 
   return (
     <div className="space-y-4">
@@ -254,10 +257,10 @@ export const DataTable: React.FC = () => {
       />
 
       {/* Top Action Toolbar */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-5 shadow-xs border border-gray-100 dark:border-gray-700 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-wrap items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[240px] max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-theme-textMuted" />
           <input
             type="text"
             placeholder="Cari temuan (aktivitas, bahaya, dll.)..."
@@ -266,7 +269,7 @@ export const DataTable: React.FC = () => {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-700/50 text-gray-900 dark:text-white focus:bg-white focus:ring-2 focus:ring-[#354F52] dark:focus:ring-[#6B8E6B]"
+            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:border-[#F5A3BE] focus:outline-none transition-colors"
           />
         </div>
 
@@ -285,9 +288,9 @@ export const DataTable: React.FC = () => {
           </Button>
 
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
-            icon={<Upload className="w-4 h-4 text-emerald-600" />}
+            icon={<Upload className="w-4 h-4 text-[#3FB68B]" />}
             onClick={() => fileInputRef.current?.click()}
             title="Import data dari file .xlsx"
           >
@@ -295,9 +298,9 @@ export const DataTable: React.FC = () => {
           </Button>
 
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
-            icon={<FileSpreadsheet className="w-4 h-4 text-emerald-700" />}
+            icon={<FileSpreadsheet className="w-4 h-4 text-matcha-700 dark:text-matcha-400" />}
             onClick={handleExportExcel}
             title="Export data yang sedang ditampilkan ke Excel"
           >
@@ -305,9 +308,9 @@ export const DataTable: React.FC = () => {
           </Button>
 
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
-            icon={<FileText className="w-4 h-4 text-blue-600" />}
+            icon={<FileText className="w-4 h-4 text-[#6C8CF5]" />}
             onClick={handleExportCSV}
             title="Export data yang sedang ditampilkan ke CSV"
           >
@@ -315,9 +318,9 @@ export const DataTable: React.FC = () => {
           </Button>
 
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
-            icon={<RefreshCw className={`w-3.5 h-3.5 text-gray-600 dark:text-gray-300 ${isRefreshing ? 'animate-spin' : ''}`} />}
+            icon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />}
             onClick={handleRefresh}
             disabled={isRefreshing}
             title="Sinkronkan / Segarkan data dari database"
@@ -328,7 +331,7 @@ export const DataTable: React.FC = () => {
           <Button
             variant="ghost"
             size="sm"
-            icon={<RotateCcw className="w-3.5 h-3.5 text-gray-500" />}
+            icon={<RotateCcw className="w-3.5 h-3.5 text-theme-textMuted" />}
             onClick={() => setIsResetModalOpen(true)}
             title="Reset ke Data Excel Asli"
           >
@@ -338,9 +341,9 @@ export const DataTable: React.FC = () => {
       </div>
 
       {/* Column Filter Bar */}
-      <div className="bg-[#EAF0EC]/60 dark:bg-gray-800/60 p-3 rounded-xl border border-gray-100 dark:border-gray-700 flex flex-wrap items-center gap-3 text-xs">
-        <div className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300 font-semibold">
-          <Filter className="w-3.5 h-3.5" />
+      <div className="bg-theme-surface2/60 p-3 rounded-lg border border-theme-border flex flex-wrap items-center gap-3 text-xs">
+        <div className="flex items-center gap-1.5 text-theme-text font-semibold">
+          <Filter className="w-3.5 h-3.5 text-matcha-500" />
           <span>Filter Kolom:</span>
         </div>
 
@@ -351,7 +354,7 @@ export const DataTable: React.FC = () => {
             setSelectedLokasi(e.target.value);
             setCurrentPage(1);
           }}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className={selectFilterClass}
         >
           <option value="ALL">Semua Lokasi</option>
           <option value="Area Tunggu">Area Tunggu</option>
@@ -366,7 +369,7 @@ export const DataTable: React.FC = () => {
             setSelectedKategori(e.target.value);
             setCurrentPage(1);
           }}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className={selectFilterClass}
         >
           <option value="ALL">Semua Kategori</option>
           <option value="Ergonomi">Ergonomi</option>
@@ -383,7 +386,7 @@ export const DataTable: React.FC = () => {
             setSelectedRisiko(e.target.value);
             setCurrentPage(1);
           }}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className={selectFilterClass}
         >
           <option value="ALL">Semua Tingkat Risiko</option>
           <option value="Tinggi">Tinggi</option>
@@ -398,7 +401,7 @@ export const DataTable: React.FC = () => {
             setSelectedStatus(e.target.value);
             setCurrentPage(1);
           }}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className={selectFilterClass}
         >
           <option value="ALL">Semua Status</option>
           <option value="Belum">Belum</option>
@@ -414,7 +417,7 @@ export const DataTable: React.FC = () => {
               setSelectedRisiko('ALL');
               setSelectedStatus('ALL');
             }}
-            className="text-xs text-red-600 dark:text-red-400 hover:underline font-medium cursor-pointer"
+            className="text-xs text-[#E5484D] hover:underline font-medium cursor-pointer"
           >
             Hapus Filter
           </button>
@@ -422,14 +425,14 @@ export const DataTable: React.FC = () => {
       </div>
 
       {/* 10-Column Data Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xs border border-gray-100 dark:border-gray-700 overflow-hidden">
+      <div className="bg-theme-surface rounded-xl shadow-subtle border border-theme-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-[#EAF0EC]/80 dark:bg-gray-700/80 text-gray-700 dark:text-gray-300 font-semibold uppercase text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700 select-none">
+            <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border select-none">
               <tr>
                 <th
                   onClick={() => handleSort('no')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>No</span>
@@ -439,7 +442,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('tanggal')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group whitespace-nowrap"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Tanggal</span>
@@ -449,7 +452,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('lokasi')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Lokasi</span>
@@ -459,7 +462,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('aktivitas')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Aktivitas</span>
@@ -469,7 +472,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('potensiBahaya')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group min-w-[160px]"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group min-w-[160px]"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Potensi Bahaya</span>
@@ -479,7 +482,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('kategori')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Kategori</span>
@@ -489,17 +492,17 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('tingkatRisiko')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span>Tingkat Risiko</span>
+                    <span>Risiko</span>
                     {renderSortIcon('tingkatRisiko')}
                   </div>
                 </th>
 
                 <th
                   onClick={() => handleSort('pengendalian')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group min-w-[160px]"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group min-w-[180px]"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Pengendalian</span>
@@ -509,7 +512,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('status')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Status</span>
@@ -519,7 +522,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('keterangan')}
-                  className="py-3 px-3.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-gray-600/60 group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Keterangan</span>
@@ -527,23 +530,23 @@ export const DataTable: React.FC = () => {
                   </div>
                 </th>
 
-                <th className="py-3 px-3.5 text-center">Aksi</th>
+                <th className="py-2.5 px-3.5 text-center">Aksi</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+            <tbody className="divide-y divide-theme-border">
               {isLoading ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-gray-400">
+                  <td colSpan={11} className="py-12 text-center text-theme-textMuted">
                     <div className="flex items-center justify-center gap-2">
-                      <div className="w-4 h-4 border-2 border-[#354F52] border-t-transparent rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-matcha-500 border-t-transparent rounded-full animate-spin" />
                       <span>Memuat data dari database...</span>
                     </div>
                   </td>
                 </tr>
               ) : paginatedData.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-gray-400">
+                  <td colSpan={11} className="py-12 text-center text-theme-textMuted">
                     Tidak ada data temuan yang cocok.
                   </td>
                 </tr>
@@ -551,56 +554,56 @@ export const DataTable: React.FC = () => {
                 paginatedData.map(f => (
                   <tr
                     key={f.id}
-                    className="hover:bg-gray-50/80 dark:hover:bg-gray-700/40 transition-colors"
+                    className="hover:bg-[#EC7FA3]/[0.06] transition-colors"
                   >
-                    <td className="py-3 px-3.5 font-bold text-gray-900 dark:text-white">
+                    <td className="py-2.5 px-3.5 font-bold text-theme-text">
                       {f.no}
                     </td>
 
-                    <td className="py-3 px-3.5 font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 font-medium text-theme-text whitespace-nowrap">
                       {f.tanggal}
                     </td>
 
-                    <td className="py-3 px-3.5 text-gray-700 dark:text-gray-300 whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 text-theme-text whitespace-nowrap">
                       {f.lokasi}
                     </td>
 
-                    <td className="py-3 px-3.5 text-gray-700 dark:text-gray-300">
+                    <td className="py-2.5 px-3.5 text-theme-textMuted">
                       {f.aktivitas}
                     </td>
 
-                    <td className="py-3 px-3.5 font-medium text-gray-900 dark:text-white">
+                    <td className="py-2.5 px-3.5 font-medium text-theme-text">
                       {f.potensiBahaya}
                     </td>
 
-                    <td className="py-3 px-3.5 whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 whitespace-nowrap">
                       <Badge type="kategori" value={f.kategori} size="sm" />
                     </td>
 
-                    <td className="py-3 px-3.5 whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 whitespace-nowrap">
                       <Badge type="risiko" value={f.tingkatRisiko} size="sm" />
                     </td>
 
-                    <td className="py-3 px-3.5 text-gray-700 dark:text-gray-300">
+                    <td className="py-2.5 px-3.5 text-theme-textMuted">
                       {f.pengendalian}
                     </td>
 
-                    <td className="py-3 px-3.5 whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 whitespace-nowrap">
                       <Badge type="status" value={f.status} size="sm" />
                     </td>
 
-                    <td className="py-3 px-3.5 text-gray-500 dark:text-gray-400 text-xs">
+                    <td className="py-2.5 px-3.5 text-theme-textSubtle text-xs">
                       {f.keterangan}
                     </td>
 
-                    <td className="py-3 px-3.5 text-center whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 text-center whitespace-nowrap">
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => {
                             setEditingFinding(f);
                             setIsFormOpen(true);
                           }}
-                          className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-theme-textMuted hover:text-matcha-700 dark:hover:text-matcha-400 hover:bg-matcha-50 dark:hover:bg-theme-surface2 rounded-lg transition-colors cursor-pointer"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -611,7 +614,7 @@ export const DataTable: React.FC = () => {
                             setDeletingFinding(f);
                             setIsDeleteOpen(true);
                           }}
-                          className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-theme-textMuted hover:text-[#E5484D] hover:bg-[#E5484D]/10 rounded-lg transition-colors cursor-pointer"
                           title="Hapus"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -626,7 +629,7 @@ export const DataTable: React.FC = () => {
         </div>
 
         {/* Pagination Bar */}
-        <div className="p-4 bg-gray-50/70 dark:bg-gray-700/50 border-t border-gray-100 dark:border-gray-700 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600 dark:text-gray-300">
+        <div className="p-3.5 bg-theme-surface2/50 border-t border-theme-border flex flex-wrap items-center justify-between gap-3 text-xs text-theme-textMuted">
           <div className="flex items-center gap-2">
             <span>Baris per halaman:</span>
             <select
@@ -635,14 +638,14 @@ export const DataTable: React.FC = () => {
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="px-2 py-1 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200"
+              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:outline-none"
             >
               <option value={10}>10</option>
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>
             </select>
-            <span className="text-gray-400">|</span>
+            <span className="text-theme-textSubtle">|</span>
             <span>
               Menampilkan {totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0}–
               {Math.min(currentPage * pageSize, totalItems)} dari {totalItems} temuan
@@ -653,20 +656,20 @@ export const DataTable: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+              className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-pinkAccent-200/25 transition-colors cursor-pointer"
               aria-label="Halaman Sebelumnya"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <span className="px-2 font-medium">
+            <span className="px-2 font-medium text-theme-text">
               Hal {currentPage} dari {totalPages}
             </span>
 
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+              className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-pinkAccent-200/25 transition-colors cursor-pointer"
               aria-label="Halaman Selanjutnya"
             >
               <ChevronRight className="w-4 h-4" />

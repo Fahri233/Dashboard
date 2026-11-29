@@ -9,12 +9,12 @@ export const PengolahanPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-xs border border-gray-100 dark:border-gray-700 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white uppercase tracking-tight">
-            PENGOLAHAN DATA MONITORING POTENSI BAHAYA K3
+          <h2 className="text-base sm:text-lg font-bold text-theme-text tracking-tight">
+            Pengolahan Data Monitoring Potensi Bahaya K3
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-theme-textMuted mt-0.5">
             Perhitungan analitik otomatis, tabel silang (crosstab) dengan heatmap, dan rekapitulasi data.
           </p>
         </div>
@@ -28,4 +28,3 @@ export const PengolahanPage: React.FC = () => {
     </div>
   );
 };
-
