@@ -11,8 +11,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('k3_theme');
-    if (saved === 'dark' || saved === 'light') return saved;
+    // Check URL param first if present (useful for direct previewing / testing)
+    if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryTheme = urlParams.get('theme');
+      if (queryTheme === 'dark' || queryTheme === 'light') return queryTheme;
+
+      const saved = localStorage.getItem('k3_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    }
     return 'light'; // Default light mode as specified
   });
 
@@ -44,4 +51,3 @@ export const useTheme = (): ThemeContextType => {
   }
   return context;
 };
-
