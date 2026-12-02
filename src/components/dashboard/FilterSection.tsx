@@ -32,12 +32,12 @@ export const FilterSection: React.FC = () => {
       {/* Header bar of filter */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-theme-border">
         <div className="flex items-center gap-2 text-theme-text">
-          <Filter className="w-4 h-4 text-matcha-500" />
+          <Filter className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
           <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider">
             Filter Data (Slicer)
           </h2>
           {isFilterActive && (
-            <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-matcha-500 text-[#172019]">
+            <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-[#E27396] text-[#1B2A22]">
               Aktif
             </span>
           )}
@@ -46,7 +46,7 @@ export const FilterSection: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowDatePicker(prev => !prev)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-pinkAccent-200/20 border border-theme-border transition-colors cursor-pointer focus:ring-2 focus:ring-[#F5A3BE]"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-theme-surface2/80 border border-theme-border transition-colors cursor-pointer focus:ring-2 focus:ring-[#E27396]"
           >
             <Calendar className="w-3.5 h-3.5 text-theme-textMuted" />
             <span>Rentang Tanggal</span>
@@ -56,7 +56,7 @@ export const FilterSection: React.FC = () => {
           <button
             onClick={resetFilter}
             disabled={!isFilterActive}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-[#E5484D]/15 hover:text-[#C5282D] dark:hover:text-[#FF8A8E] border border-theme-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer focus:ring-2 focus:ring-[#F5A3BE]"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-[#E5484D]/15 hover:text-[#C5282D] dark:hover:text-[#FF8A8E] border border-theme-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer focus:ring-2 focus:ring-[#E27396]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -73,7 +73,7 @@ export const FilterSection: React.FC = () => {
               type="date"
               value={filter.startDate || ''}
               onChange={e => setStartDate(e.target.value)}
-              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:outline-none"
+              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#E27396] focus:outline-none"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export const FilterSection: React.FC = () => {
               type="date"
               value={filter.endDate || ''}
               onChange={e => setEndDate(e.target.value)}
-              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:outline-none"
+              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#E27396] focus:outline-none"
             />
           </div>
           {(filter.startDate || filter.endDate) && (
@@ -115,8 +115,8 @@ export const FilterSection: React.FC = () => {
                   onClick={() => toggleLokasi(loc)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-matcha-500 text-[#172019] border-matcha-500 font-semibold shadow-subtle'
-                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
+                      ? 'bg-[#337357] text-white border-[#337357] font-semibold'
+                      : 'bg-theme-surface text-[#337357] dark:text-white border-[#6D9F71] hover:bg-[#6D9F71]/15'
                   }`}
                 >
                   {loc}
@@ -140,8 +140,8 @@ export const FilterSection: React.FC = () => {
                   onClick={() => toggleKategori(kat)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-matcha-500 text-[#172019] border-matcha-500 font-semibold shadow-subtle'
-                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
+                      ? 'bg-[#337357] text-white border-[#337357] font-semibold'
+                      : 'bg-theme-surface text-[#337357] dark:text-white border-[#6D9F71] hover:bg-[#6D9F71]/15'
                   }`}
                 >
                   {kat}
@@ -159,9 +159,9 @@ export const FilterSection: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             {VALID_TINGKAT_RISIKO.map((risk: TingkatRisikoType) => {
               const active = filter.tingkatRisiko.includes(risk);
-              let activeBadge = 'bg-[#172019] text-white border-transparent';
+              let activeBadge = 'bg-[#1B2A22] text-white border-transparent';
               if (risk === 'Tinggi') activeBadge = 'bg-[#E5484D] text-white border-transparent';
-              if (risk === 'Sedang') activeBadge = 'bg-[#F5A524] text-[#172019] border-transparent font-semibold';
+              if (risk === 'Sedang') activeBadge = 'bg-[#F5A524] text-[#1B2A22] border-transparent font-semibold';
               if (risk === 'Rendah') activeBadge = 'bg-[#3FB68B] text-white border-transparent';
 
               return (
@@ -170,8 +170,8 @@ export const FilterSection: React.FC = () => {
                   onClick={() => toggleTingkatRisiko(risk)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? `${activeBadge} shadow-subtle`
-                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
+                      ? `${activeBadge}`
+                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-[#6D9F71]'
                   }`}
                 >
                   {risk}
@@ -189,7 +189,7 @@ export const FilterSection: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             {VALID_STATUS.map((st: StatusType) => {
               const active = filter.status.includes(st);
-              let activeBadge = 'bg-[#172019] text-white border-transparent';
+              let activeBadge = 'bg-[#1B2A22] text-white border-transparent';
               if (st === 'Selesai') activeBadge = 'bg-[#3FB68B] text-white border-transparent';
               if (st === 'Proses') activeBadge = 'bg-[#6C8CF5] text-white border-transparent';
               if (st === 'Belum') activeBadge = 'bg-[#E5484D] text-white border-transparent';
@@ -200,8 +200,8 @@ export const FilterSection: React.FC = () => {
                   onClick={() => toggleStatus(st)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? `${activeBadge} shadow-subtle`
-                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-matcha-400'
+                      ? `${activeBadge}`
+                      : 'bg-theme-surface text-theme-textMuted border-theme-border hover:border-[#6D9F71]'
                   }`}
                 >
                   {st}

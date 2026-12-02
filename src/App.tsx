@@ -23,7 +23,7 @@ const KualitasDataPage = lazy(() =>
 
 const PageLoadingFallback: React.FC = () => (
   <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 space-y-3">
-    <div className="w-8 h-8 border-2 border-matcha-500 border-t-transparent rounded-full animate-spin" />
+    <div className="w-8 h-8 border-2 border-[#337357] dark:border-[#6D9F71] border-t-transparent rounded-full animate-spin" />
     <p className="text-xs font-medium text-theme-textMuted">
       Memuat halaman...
     </p>

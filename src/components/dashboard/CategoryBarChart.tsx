@@ -19,11 +19,11 @@ interface CategoryBarChartProps {
 }
 
 const CATEGORY_COLORS: Record<KategoriType, string> = {
-  Ergonomi: '#EC7FA3',    // pink-500
-  Biologis: '#8AAE5F',    // matcha-500
-  Fisik: '#5B7A3E',       // matcha-700
-  Psikososial: '#F5A3BE', // pink-400
-  Kimia: '#B9A4E0'        // soft lavender
+  Ergonomi: '#E27396',    // Accent pink
+  Biologis: '#6D9F71',    // Secondary green
+  Fisik: '#337357',       // Primary green
+  Psikososial: '#EA9AB2', // Soft accent pink
+  Kimia: '#9CA3AF'        // Soft neutral gray
 };
 
 export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) => {
@@ -71,7 +71,7 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
                   const d = payload[0].payload;
                   return (
                     <div className="bg-theme-surface p-2.5 rounded-lg shadow-md border border-theme-border text-xs text-theme-text">
-                      <div className="font-bold flex items-center gap-1.5" style={{ color: CATEGORY_COLORS[d.kategori as KategoriType] }}>
+                      <div className="font-bold flex items-center gap-1.5 text-theme-text">
                         <span className="w-2 h-2 rounded-xs" style={{ backgroundColor: CATEGORY_COLORS[d.kategori as KategoriType] }} />
                         {d.kategori}
                       </div>

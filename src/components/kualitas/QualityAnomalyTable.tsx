@@ -48,8 +48,8 @@ export const QualityAnomalyTable: React.FC = () => {
         );
       case 'info':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[#B9A4E0]/20 text-[#543E82] dark:text-[#D8CEF2] border border-[#B9A4E0]/35">
-            <Info className="w-3.5 h-3.5 text-[#6C5BA7] dark:text-[#B9A4E0]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[#6C8CF5]/15 text-[#2A4EB8] dark:bg-[#6C8CF5]/20 dark:text-[#9BB7FF] border border-[#6C8CF5]/35">
+            <Info className="w-3.5 h-3.5 text-[#6C8CF5]" />
             Normalisasi / Info
           </span>
         );
@@ -70,8 +70,8 @@ export const QualityAnomalyTable: React.FC = () => {
             <div className="text-2xl font-bold text-theme-text mt-1">{totalAnomalies} Catatan</div>
           </div>
           <div className="flex items-center gap-1.5 text-theme-textMuted">
-            <span className="w-1.5 h-1.5 rounded-full bg-pinkAccent-400" />
-            <ShieldAlert className="w-5 h-5 text-matcha-500" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E27396]" />
+            <ShieldAlert className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
           </div>
         </div>
 
@@ -89,11 +89,11 @@ export const QualityAnomalyTable: React.FC = () => {
         <div className="bg-theme-surface p-4 sm:p-5 rounded-xl border border-theme-border shadow-subtle flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-theme-textMuted block">Dinormalisasi Otomatis</span>
-            <div className="text-2xl font-bold text-matcha-700 dark:text-matcha-400 mt-1">{infoCount} Dibenahi</div>
+            <div className="text-2xl font-bold text-[#337357] dark:text-[#6D9F71] mt-1">{infoCount} Dibenahi</div>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-matcha-500" />
-            <Sparkles className="w-5 h-5 text-matcha-500" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6D9F71]" />
+            <Sparkles className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@ export const QualityAnomalyTable: React.FC = () => {
       {/* Rules Explanatory Banner */}
       <div className="bg-theme-surface2/60 p-4 sm:p-5 rounded-xl border border-theme-border text-xs sm:text-sm text-theme-text">
         <h4 className="font-bold text-theme-text uppercase tracking-wider mb-2 flex items-center gap-2">
-          <Info className="w-4 h-4 text-matcha-500" />
+          <Info className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
           <span>Aturan Audit & Integritas Kualitas Data</span>
         </h4>
         <ul className="list-disc list-inside space-y-1 text-theme-textMuted">
@@ -155,7 +155,7 @@ export const QualityAnomalyTable: React.FC = () => {
                 </tr>
               ) : (
                 anomalies.map(anom => (
-                  <tr key={anom.id} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                  <tr key={anom.id} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-3 px-4 whitespace-nowrap">
                       {getSeverityBadge(anom.severity)}
                     </td>
@@ -172,16 +172,16 @@ export const QualityAnomalyTable: React.FC = () => {
                       {anom.message}
                     </td>
 
-                    {/* Nilai Asli: latar rose sangat lembut */}
+                    {/* Nilai Asli: soft accent tint */}
                     <td className="py-3 px-4">
-                      <span className="font-mono text-xs text-[#C2527B] dark:text-[#F5A3BE] bg-[#FBD0DE]/35 dark:bg-[#C2527B]/15 px-2 py-1 rounded-md inline-block">
+                      <span className="font-mono text-xs text-[#1B2A22] dark:text-white bg-[#EA9AB2]/30 dark:bg-[#E27396]/25 px-2 py-1 rounded-md inline-block">
                         {anom.originalValue}
                       </span>
                     </td>
 
-                    {/* Nilai Saat Ini: latar matcha sangat lembut */}
+                    {/* Nilai Saat Ini: secondary green tint */}
                     <td className="py-3 px-4">
-                      <span className="font-mono text-xs text-[#5B7A3E] dark:text-[#A3C07A] bg-[#D4E3BC]/40 dark:bg-[#5B7A3E]/20 px-2 py-1 rounded-md font-semibold inline-block">
+                      <span className="font-mono text-xs text-[#337357] dark:text-white bg-[#6D9F71]/20 dark:bg-[#337357]/40 px-2 py-1 rounded-md font-semibold inline-block">
                         {anom.currentValue}
                       </span>
                     </td>
@@ -190,7 +190,7 @@ export const QualityAnomalyTable: React.FC = () => {
                       <Button
                         size="sm"
                         variant="secondary"
-                        icon={<Wrench className="w-3.5 h-3.5 text-matcha-700 dark:text-matcha-400" />}
+                        icon={<Wrench className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />}
                         onClick={() => handleFix(anom)}
                       >
                         Perbaiki

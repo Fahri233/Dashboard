@@ -46,7 +46,7 @@ export const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto no-print">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#172019]/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#1B2A22]/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -61,7 +61,7 @@ export const Modal: React.FC<ModalProps> = ({
           <h3 className="text-base sm:text-lg font-bold text-theme-text">{title}</h3>
           <button
             onClick={onClose}
-            className="text-theme-textMuted hover:text-theme-text hover:bg-pinkAccent-200/30 rounded-lg p-1.5 transition-colors cursor-pointer"
+            className="text-theme-textMuted hover:text-theme-text hover:bg-[#EA9AB2]/20 rounded-lg p-1.5 transition-colors cursor-pointer"
             aria-label="Tutup"
           >
             <X className="w-5 h-5" />

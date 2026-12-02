@@ -249,14 +249,14 @@ export const DataTable: React.FC = () => {
       return <ArrowUpDown className="w-3.5 h-3.5 text-theme-textSubtle opacity-0 group-hover:opacity-100 transition-opacity" />;
     }
     return sortOrder === 'asc' ? (
-      <ArrowUp className="w-3.5 h-3.5 text-matcha-700 dark:text-matcha-400" />
+      <ArrowUp className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />
     ) : (
-      <ArrowDown className="w-3.5 h-3.5 text-matcha-700 dark:text-matcha-400" />
+      <ArrowDown className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />
     );
   };
 
   const selectFilterClass =
-    'px-2.5 py-1.5 text-xs rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:border-[#F5A3BE] focus:outline-none transition-colors cursor-pointer';
+    'px-2.5 py-1.5 text-xs rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#E27396] focus:border-[#E27396] focus:outline-none transition-colors cursor-pointer';
 
   return (
     <div className="space-y-4">
@@ -282,14 +282,14 @@ export const DataTable: React.FC = () => {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:border-[#F5A3BE] focus:outline-none transition-colors"
+            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#E27396] focus:border-[#E27396] focus:outline-none transition-colors"
           />
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
           <Button
-            variant="primary"
+            variant="accent"
             size="sm"
             icon={<Plus className="w-4 h-4" />}
             onClick={() => {
@@ -313,7 +313,7 @@ export const DataTable: React.FC = () => {
           <Button
             variant="secondary"
             size="sm"
-            icon={<FileSpreadsheet className={`w-4 h-4 text-matcha-700 dark:text-matcha-400 ${isExportingExcel ? 'animate-pulse' : ''}`} />}
+            icon={<FileSpreadsheet className={`w-4 h-4 text-[#337357] dark:text-[#6D9F71] ${isExportingExcel ? 'animate-pulse' : ''}`} />}
             onClick={handleExportExcel}
             disabled={isExportingExcel}
             title="Export seluruh data terbaru dari database ke Excel (Data_Temuan_K3.xlsx)"
@@ -357,7 +357,7 @@ export const DataTable: React.FC = () => {
       {/* Column Filter Bar */}
       <div className="bg-theme-surface2/60 p-3 rounded-lg border border-theme-border flex flex-wrap items-center gap-3 text-xs">
         <div className="flex items-center gap-1.5 text-theme-text font-semibold">
-          <Filter className="w-3.5 h-3.5 text-matcha-500" />
+          <Filter className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />
           <span>Filter Kolom:</span>
         </div>
 
@@ -446,7 +446,7 @@ export const DataTable: React.FC = () => {
               <tr>
                 <th
                   onClick={() => handleSort('no')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>No</span>
@@ -456,7 +456,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('tanggal')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group whitespace-nowrap"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Tanggal</span>
@@ -466,7 +466,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('lokasi')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Lokasi</span>
@@ -476,7 +476,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('aktivitas')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Aktivitas</span>
@@ -486,7 +486,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('potensiBahaya')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group min-w-[160px]"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group min-w-[160px]"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Potensi Bahaya</span>
@@ -496,7 +496,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('kategori')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Kategori</span>
@@ -506,7 +506,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('tingkatRisiko')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Risiko</span>
@@ -516,7 +516,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('pengendalian')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group min-w-[180px]"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group min-w-[180px]"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Pengendalian</span>
@@ -526,7 +526,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('status')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Status</span>
@@ -536,7 +536,7 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('keterangan')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#EC7FA3]/[0.08] group"
+                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Keterangan</span>
@@ -553,7 +553,7 @@ export const DataTable: React.FC = () => {
                 <tr>
                   <td colSpan={11} className="py-12 text-center text-theme-textMuted">
                     <div className="flex items-center justify-center gap-2">
-                      <div className="w-5 h-5 border-2 border-matcha-500 border-t-transparent rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-[#337357] dark:border-[#6D9F71] border-t-transparent rounded-full animate-spin" />
                       <span>Memuat data dari database...</span>
                     </div>
                   </td>
@@ -568,7 +568,7 @@ export const DataTable: React.FC = () => {
                 paginatedData.map(f => (
                   <tr
                     key={f.id}
-                    className="hover:bg-[#EC7FA3]/[0.06] transition-colors"
+                    className="hover:bg-[#E27396]/[0.06] transition-colors"
                   >
                     <td className="py-2.5 px-3.5 font-bold text-theme-text">
                       {f.no}
@@ -617,7 +617,7 @@ export const DataTable: React.FC = () => {
                             setEditingFinding(f);
                             setIsFormOpen(true);
                           }}
-                          className="p-1.5 text-theme-textMuted hover:text-matcha-700 dark:hover:text-matcha-400 hover:bg-matcha-50 dark:hover:bg-theme-surface2 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#6D9F71] hover:bg-[#6D9F71]/15 rounded-lg transition-colors cursor-pointer"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -652,7 +652,7 @@ export const DataTable: React.FC = () => {
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:outline-none"
+              className="px-2 py-1 rounded-md border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#E27396] focus:outline-none"
             >
               <option value={10}>10</option>
               <option value={25}>25</option>
@@ -670,7 +670,7 @@ export const DataTable: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-pinkAccent-200/25 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#EA9AB2]/20 transition-colors cursor-pointer"
               aria-label="Halaman Sebelumnya"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -683,7 +683,7 @@ export const DataTable: React.FC = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-pinkAccent-200/25 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#EA9AB2]/20 transition-colors cursor-pointer"
               aria-label="Halaman Selanjutnya"
             >
               <ChevronRight className="w-4 h-4" />

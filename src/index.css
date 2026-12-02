@@ -3,21 +3,14 @@
 @tailwind utilities;
 
 :root {
-  /* Matcha Palette */
-  --matcha-50: #F3F7EC;
-  --matcha-200: #D4E3BC;
-  --matcha-400: #A3C07A;
-  --matcha-500: #8AAE5F;
-  --matcha-700: #5B7A3E;
-  --matcha-900: #2B3A22;
+  /* Strict Palette Tokens */
+  --palette-primary: #337357;
+  --palette-secondary: #6D9F71;
+  --palette-accent: #E27396;
+  --palette-soft-accent: #EA9AB2;
+  --palette-panel-highlight: #FFDBE5;
 
-  /* Pink Accent Palette */
-  --pink-200: #FBD0DE;
-  --pink-400: #F5A3BE;
-  --pink-500: #EC7FA3;
-  --pink-700: #C2527B;
-
-  /* Semantic Colors */
+  /* Semantic Data Colors (Never replaced by decorative palette) */
   --risk-high: #E5484D;
   --risk-medium: #F5A524;
   --risk-low: #3FB68B;
@@ -25,39 +18,41 @@
   --status-process: #6C8CF5;
   --status-done: #3FB68B;
 
-  /* LIGHT THEME: Cream Base & Clean White Surface */
-  --color-base: #FFF9F5;
+  /* LIGHT THEME: #FFFFFF page base, #337357 primary text, #EA9AB2 subtle borders */
+  --color-base: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-2: #F3F7EC;
-  --color-border: #D4E3BC;
-  --color-border-subtle: #E8F0DC;
-  --color-text: #2B3A22;
-  --color-text-muted: #5B7A3E;
-  --color-text-subtle: #7A9B5C;
+  --color-surface-2: #F6F8F7;
+  --color-border: #EA9AB2;
+  --color-border-subtle: rgba(234, 154, 178, 0.45);
+  --color-text: #337357;
+  --color-text-muted: #6D9F71;
+  --color-text-subtle: #6D9F71;
 
-  /* Button Tokens */
-  --color-primary: #8AAE5F;
-  --color-primary-hover: #7D9F54;
-  --color-primary-text: #172019;
-  --color-focus-ring: #F5A3BE;
+  /* Action Tokens */
+  --color-primary: #337357;
+  --color-secondary: #6D9F71;
+  --color-accent: #E27396;
+  --color-soft-accent: #EA9AB2;
+  --color-focus-ring: #E27396;
 }
 
 .dark {
-  /* DARK THEME: Forest Night Base & Calming Deep Surfaces */
-  --color-base: #172019;
-  --color-surface: #1F2A21;
-  --color-surface-2: #283529;
-  --color-border: #2D3D30;
-  --color-border-subtle: #243126;
-  --color-text: #F3F7EC;
-  --color-text-muted: #A3C07A;
-  --color-text-subtle: #7A9B5C;
+  /* DARK THEME: #1B2A22 page base, clean neutral-dark forest surfaces */
+  --color-base: #1B2A22;
+  --color-surface: #22342B;
+  --color-surface-2: #293E33;
+  --color-border: rgba(234, 154, 178, 0.35);
+  --color-border-subtle: rgba(234, 154, 178, 0.2);
+  --color-text: #FFFFFF;
+  --color-text-muted: #6D9F71;
+  --color-text-subtle: #9CA3AF;
 
-  /* Button Tokens */
-  --color-primary: #8AAE5F;
-  --color-primary-hover: #98BD6C;
-  --color-primary-text: #172019;
-  --color-focus-ring: #F5A3BE;
+  /* Action Tokens */
+  --color-primary: #337357;
+  --color-secondary: #6D9F71;
+  --color-accent: #E27396;
+  --color-soft-accent: #EA9AB2;
+  --color-focus-ring: #E27396;
 }
 
 @layer base {
@@ -90,16 +85,16 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+  background: var(--color-accent);
 }
 
-/* Focus styles using Pink Accent (Anti-slop clean ring) */
+/* Clean solid focus border without colored glow */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: none;
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 0px;
   border-color: var(--color-focus-ring);
-  box-shadow: 0 0 0 2px rgba(245, 163, 190, 0.4);
 }
 
 /* Print / PDF Styling */
@@ -129,7 +124,7 @@ textarea:focus-visible {
 
   .card, .shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-subtle {
     box-shadow: none !important;
-    border: 1px solid #D4E3BC !important;
+    border: 1px solid #EA9AB2 !important;
     break-inside: avoid;
     background: #FFFFFF !important;
   }

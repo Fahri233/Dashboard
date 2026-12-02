@@ -13,7 +13,7 @@ export const K3Logo: React.FC<K3LogoProps> = ({ className = 'w-9 h-9 sm:w-10 sm:
     <svg
       viewBox="0 0 100 100"
       xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 text-[#0F6E3D] dark:text-[#4F9E67] ${className}`}
+      className={`shrink-0 text-[#337357] dark:text-[#6D9F71] ${className}`}
       role="img"
       aria-label="Logo K3 Puskesmas Tegalrejo"
     >

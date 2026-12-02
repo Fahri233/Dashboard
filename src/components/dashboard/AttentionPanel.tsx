@@ -17,17 +17,17 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
   }
 
   return (
-    <div className="bg-[#E5484D]/[0.06] dark:bg-[#E5484D]/[0.12] rounded-xl p-4 sm:p-5 border border-[#E5484D]/25 dark:border-[#E5484D]/30 shadow-subtle mb-6">
+    <div className="bg-[#FFDBE5] dark:bg-[#2E1E24] rounded-xl p-4 sm:p-5 border border-[#E27396] shadow-subtle mb-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 text-[#C5282D] dark:text-[#FF8A8E]">
-          <AlertTriangle className="w-4 h-4 shrink-0 text-[#E5484D]" />
+        <div className="flex items-center gap-2 text-[#A61B20] dark:text-[#FF8A8E]">
+          <AlertTriangle className="w-4 h-4 shrink-0 text-[#A61B20] dark:text-[#FF8A8E]" />
           <h3 className="text-xs sm:text-sm font-bold tracking-tight uppercase">
             Perlu Perhatian ({urgentFindings.length} Temuan Risiko Tinggi Belum Selesai)
           </h3>
         </div>
         <Link
           to="/database"
-          className="text-xs font-semibold text-[#C5282D] dark:text-[#FF8A8E] hover:underline flex items-center gap-1"
+          className="text-xs font-semibold text-[#A61B20] dark:text-[#FF8A8E] hover:underline flex items-center gap-1"
         >
           <span>Kelola di Database</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -38,7 +38,7 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
         {urgentFindings.map(f => (
           <div
             key={f.id}
-            className="bg-theme-surface p-3.5 rounded-lg border border-theme-border hover:border-[#F5A3BE] transition-colors"
+            className="bg-theme-surface p-3.5 rounded-lg border border-theme-border hover:border-[#E27396] transition-colors"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="text-xs font-medium text-theme-textMuted flex items-center gap-1">

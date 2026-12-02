@@ -28,13 +28,13 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
   // Efektivitas penyelesaian tindak lanjut
   const completionRate = status.total > 0 ? ((status.selesai / status.total) * 100).toFixed(1) : '0';
 
-  // Heatmap scale: transparent -> matcha-500 (anti-slop, not neon green)
+  // Heatmap scale: transparent -> Secondary #6D9F71 / Primary #337357
   const getHeatmapBg = (val: number, max: number) => {
     if (val === 0) return 'bg-transparent text-theme-textSubtle';
     const ratio = max > 0 ? val / max : 0;
-    if (ratio >= 0.7) return 'bg-[#8AAE5F] text-[#172019] font-bold';
-    if (ratio >= 0.4) return 'bg-[#8AAE5F]/60 text-theme-text font-semibold';
-    return 'bg-[#8AAE5F]/20 text-theme-text font-medium';
+    if (ratio >= 0.7) return 'bg-[#337357] text-white font-bold';
+    if (ratio >= 0.4) return 'bg-[#6D9F71]/55 text-theme-text font-semibold';
+    return 'bg-[#6D9F71]/20 text-theme-text font-medium';
   };
 
   const maxCatRisk = Math.max(
@@ -51,11 +51,11 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
       <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h3 className="text-xs sm:text-sm font-bold text-theme-text uppercase tracking-wider flex items-center gap-2">
-            <Activity className="w-4 h-4 text-matcha-500" />
+            <Activity className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
             <span>Status Efektivitas Tindak Lanjut</span>
           </h3>
           <span className="text-xs text-theme-textMuted font-medium">
-            Tingkat Penyelesaian: <strong className="text-matcha-700 dark:text-matcha-400 font-bold">{completionRate}%</strong>
+            Tingkat Penyelesaian: <strong className="text-[#337357] dark:text-[#6D9F71] font-bold">{completionRate}%</strong>
           </span>
         </div>
 
@@ -127,7 +127,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
               </thead>
               <tbody className="divide-y divide-theme-border">
                 {categories.map(c => (
-                  <tr key={c.kategori} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                  <tr key={c.kategori} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2.5 px-4 font-medium text-theme-text">
                       {c.kategori}
                     </td>
@@ -171,7 +171,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
               </thead>
               <tbody className="divide-y divide-theme-border">
                 {risks.map(r => (
-                  <tr key={r.tingkatRisiko} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                  <tr key={r.tingkatRisiko} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2.5 px-4 font-medium text-theme-text flex items-center gap-2">
                       <span
                         className={`w-2 h-2 rounded-full ${
@@ -250,12 +250,12 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
             </div>
           </div>
 
-          <div className="p-3.5 bg-[#B9A4E0]/[0.10] rounded-lg border border-[#B9A4E0]/35">
-            <span className="text-xs font-semibold text-[#543E82] dark:text-[#D8CEF2] block">
+          <div className="p-3.5 bg-[#E27396]/15 rounded-lg border border-[#E27396]/50">
+            <span className="text-xs font-semibold text-[#1B2A22] dark:text-[#EA9AB2] block">
               Area Tunggu + Risiko Tinggi
             </span>
             <div className="flex items-baseline justify-between mt-2">
-              <span className="text-2xl font-bold text-[#543E82] dark:text-[#D8CEF2]">
+              <span className="text-2xl font-bold text-[#1B2A22] dark:text-[#EA9AB2]">
                 {comb.areaTungguTinggi}
               </span>
               <span className="text-[11px] text-theme-textMuted font-medium">Area Publik</span>
@@ -264,7 +264,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         </div>
       </div>
 
-      {/* 4. CROSSTAB DENGAN HEATMAP (Transparan -> Matcha-500, Totals in Matcha-700 low opacity) */}
+      {/* 4. CROSSTAB DENGAN HEATMAP (Transparan -> Secondary/Primary green, Totals in Primary low opacity) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Crosstab 1: Kategori x Risiko */}
         <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
@@ -280,13 +280,13 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                   {crossCatRisk.cols.map(c => (
                     <th key={c} className="py-2.5 px-3">{c}</th>
                   ))}
-                  {/* Total column in matcha-700 low opacity */}
-                  <th className="py-2.5 px-3 bg-[#5B7A3E]/15 text-theme-text">Total</th>
+                  {/* Total column */}
+                  <th className="py-2.5 px-3 bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-theme-border">
                 {crossCatRisk.rows.map(r => (
-                  <tr key={r} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                  <tr key={r} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2 px-3 text-left font-medium text-theme-text">
                       {r}
                     </td>
@@ -301,15 +301,15 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                         </td>
                       );
                     })}
-                    {/* Row total in matcha-700 low opacity */}
-                    <td className="py-2 px-3 font-semibold bg-[#5B7A3E]/15 text-theme-text">
+                    {/* Row total */}
+                    <td className="py-2 px-3 font-semibold bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">
                       {crossCatRisk.rowTotals[r]}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              {/* Table footer / Column totals in matcha-700 low opacity */}
-              <tfoot className="border-t border-theme-border font-bold bg-[#5B7A3E]/15 text-theme-text">
+              {/* Table footer / Column totals */}
+              <tfoot className="border-t border-theme-border font-bold bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">
                 <tr>
                   <td className="py-2.5 px-3 text-left">Total</td>
                   {crossCatRisk.cols.map(c => (
@@ -317,7 +317,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                       {crossCatRisk.colTotals[c]}
                     </td>
                   ))}
-                  <td className="py-2.5 px-3 bg-[#5B7A3E]/25 text-theme-text">
+                  <td className="py-2.5 px-3 bg-[#337357]/25 dark:bg-[#337357]/45 text-theme-text">
                     {crossCatRisk.grandTotal}
                   </td>
                 </tr>
@@ -340,13 +340,13 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                   {crossLocStatus.cols.map(c => (
                     <th key={c} className="py-2.5 px-3">{c}</th>
                   ))}
-                  {/* Total column in matcha-700 low opacity */}
-                  <th className="py-2.5 px-3 bg-[#5B7A3E]/15 text-theme-text">Total</th>
+                  {/* Total column */}
+                  <th className="py-2.5 px-3 bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-theme-border">
                 {crossLocStatus.rows.map(r => (
-                  <tr key={r} className="hover:bg-[#EC7FA3]/[0.06] transition-colors">
+                  <tr key={r} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2 px-3 text-left font-medium text-theme-text">
                       {r}
                     </td>
@@ -361,15 +361,15 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                         </td>
                       );
                     })}
-                    {/* Row total in matcha-700 low opacity */}
-                    <td className="py-2 px-3 font-semibold bg-[#5B7A3E]/15 text-theme-text">
+                    {/* Row total */}
+                    <td className="py-2 px-3 font-semibold bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">
                       {crossLocStatus.rowTotals[r]}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              {/* Table footer / Column totals in matcha-700 low opacity */}
-              <tfoot className="border-t border-theme-border font-bold bg-[#5B7A3E]/15 text-theme-text">
+              {/* Table footer / Column totals */}
+              <tfoot className="border-t border-theme-border font-bold bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">
                 <tr>
                   <td className="py-2.5 px-3 text-left">Total</td>
                   {crossLocStatus.cols.map(c => (
@@ -377,7 +377,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                       {crossLocStatus.colTotals[c]}
                     </td>
                   ))}
-                  <td className="py-2.5 px-3 bg-[#5B7A3E]/25 text-theme-text">
+                  <td className="py-2.5 px-3 bg-[#337357]/25 dark:bg-[#337357]/45 text-theme-text">
                     {crossLocStatus.grandTotal}
                   </td>
                 </tr>

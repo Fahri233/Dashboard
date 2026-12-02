@@ -121,7 +121,7 @@ export const FindingFormModal: React.FC<FindingFormModalProps> = ({
   };
 
   const inputClass =
-    'w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#F5A3BE] focus:border-[#F5A3BE] focus:outline-none transition-colors';
+    'w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-theme-border bg-theme-surface text-theme-text focus:ring-2 focus:ring-[#E27396] focus:border-[#E27396] focus:outline-none transition-colors';
 
   return (
     <Modal

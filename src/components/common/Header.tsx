@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
           {onToggleSidebar && (
             <button
               onClick={onToggleSidebar}
-              className="lg:hidden p-1.5 -ml-1 text-theme-text hover:bg-pinkAccent-200/25 rounded-lg transition-colors cursor-pointer shrink-0"
+              className="lg:hidden p-1.5 -ml-1 text-[#337357] dark:text-white hover:bg-[#EA9AB2]/20 rounded-lg transition-colors cursor-pointer shrink-0"
               aria-label="Buka Menu"
             >
               <Menu className="w-5 h-5" />
@@ -55,10 +55,10 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             <K3Logo className="w-8 h-8 sm:w-10 sm:h-10" />
 
             <div className="min-w-0">
-              <h1 className="text-xs sm:text-base lg:text-lg font-extrabold tracking-tight uppercase text-theme-text leading-snug sm:leading-tight">
+              <h1 className="text-xs sm:text-base lg:text-lg font-extrabold tracking-tight uppercase text-[#337357] dark:text-white leading-snug sm:leading-tight">
                 K3 SAFETY MONITORING PUSKESMAS TEGALREJO
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#5B7A3E] dark:text-[#A3C07A] font-medium truncate">
+              <p className="text-[11px] sm:text-xs text-[#6D9F71] font-medium truncate">
                 Occupational Safety Risk Dashboard
               </p>
             </div>
@@ -67,9 +67,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
 
         {/* Right: Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 no-print">
-          {/* Reset to Excel Button */}
+          {/* Reset to Excel Button (Accent #E27396) */}
           <Button
-            variant="secondary"
+            variant="accent"
             size="sm"
             onClick={() => setIsResetModalOpen(true)}
             title="Reset ke Data Excel Asli"
@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             <span className="hidden md:inline">Reset ke Excel</span>
           </Button>
 
-          {/* Print / PDF Button */}
+          {/* Print / PDF Button (Primary #337357) */}
           <Button
             variant="primary"
             size="sm"
@@ -93,13 +93,13 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
           <button
             onClick={toggleTheme}
             title={theme === 'dark' ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
-            className="p-2 text-theme-textMuted hover:text-theme-text rounded-lg border border-theme-border hover:bg-pinkAccent-200/25 transition-colors cursor-pointer"
+            className="p-2 text-[#337357] dark:text-white rounded-lg border border-[#6D9F71] hover:bg-[#EA9AB2]/20 transition-colors cursor-pointer"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-300" />
+              <Sun className="w-4 h-4 text-[#E27396]" />
             ) : (
-              <Moon className="w-4 h-4 text-matcha-700" />
+              <Moon className="w-4 h-4 text-[#337357]" />
             )}
           </button>
         </div>

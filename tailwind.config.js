@@ -8,19 +8,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        matcha: {
-          50: '#F3F7EC',
-          200: '#D4E3BC',
-          400: '#A3C07A',
-          500: '#8AAE5F',
-          700: '#5B7A3E',
-          900: '#2B3A22',
-        },
-        pinkAccent: {
-          200: '#FBD0DE',
-          400: '#F5A3BE',
-          500: '#EC7FA3',
-          700: '#C2527B',
+        palette: {
+          primary: '#337357',
+          secondary: '#6D9F71',
+          accent: '#E27396',
+          softAccent: '#EA9AB2',
+          panelHighlight: '#FFDBE5',
+          darkBase: '#1B2A22',
         },
         theme: {
           base: 'var(--color-base)',
@@ -32,8 +26,9 @@ export default {
           textMuted: 'var(--color-text-muted)',
           textSubtle: 'var(--color-text-subtle)',
           primary: 'var(--color-primary)',
-          primaryHover: 'var(--color-primary-hover)',
-          primaryText: 'var(--color-primary-text)',
+          secondary: 'var(--color-secondary)',
+          accent: 'var(--color-accent)',
+          softAccent: 'var(--color-soft-accent)',
           focusRing: 'var(--color-focus-ring)',
         },
         semantic: {

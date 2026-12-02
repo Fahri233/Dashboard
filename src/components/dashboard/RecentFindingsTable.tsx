@@ -17,7 +17,7 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-matcha-500" />
+            <Clock className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
             <h3 className="text-sm sm:text-base font-bold text-theme-text uppercase tracking-wider">
               Temuan Terbaru
             </h3>
@@ -29,7 +29,7 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
 
         <Link
           to="/database"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-theme-surface2 hover:bg-pinkAccent-200/20 text-theme-text border border-theme-border transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-theme-surface2 hover:bg-[#EA9AB2]/15 text-theme-text border border-theme-border transition-colors"
         >
           <span>Lihat semua ({findings.length})</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -59,7 +59,7 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
               recentFindings.map(item => (
                 <tr
                   key={item.id}
-                  className="hover:bg-[#EC7FA3]/[0.06] transition-colors"
+                  className="hover:bg-[#E27396]/[0.06] transition-colors"
                 >
                   <td className="py-2.5 px-4 font-medium text-theme-text whitespace-nowrap">
                     {item.tanggal}

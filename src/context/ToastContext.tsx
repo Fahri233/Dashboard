@@ -86,7 +86,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="p-1 -mr-1 text-theme-textMuted hover:text-theme-text hover:bg-pinkAccent-200/25 rounded-md transition-colors cursor-pointer"
+              className="p-1 -mr-1 text-theme-textMuted hover:text-theme-text hover:bg-[#EA9AB2]/20 rounded-md transition-colors cursor-pointer"
               aria-label="Tutup notifikasi"
             >
               <X className="w-4 h-4" />

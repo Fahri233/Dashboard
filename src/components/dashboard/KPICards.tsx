@@ -17,7 +17,7 @@ export const KPICards: React.FC<KPICardsProps> = ({ findings }) => {
       value: kpi.totalTemuan,
       subtext: 'Seluruh temuan terfilter',
       icon: <ClipboardList className="w-4 h-4 text-theme-textMuted" />,
-      valueColor: 'text-theme-text',
+      valueColor: 'text-[#337357] dark:text-white',
       highlightLabel: 'Aktif'
     },
     {
@@ -59,8 +59,8 @@ export const KPICards: React.FC<KPICardsProps> = ({ findings }) => {
               {card.title}
             </span>
             <div className="flex items-center gap-1.5">
-              {/* Pink accent highlight element per card */}
-              <span className="w-1.5 h-1.5 rounded-full bg-pinkAccent-400" title={card.highlightLabel} />
+              {/* Accent highlight element per card */}
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E27396]" title={card.highlightLabel} />
               {card.icon}
             </div>
           </div>

@@ -39,7 +39,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
             onClick={() => setIsProportional(true)}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               isProportional
-                ? 'bg-matcha-500 text-[#172019] font-semibold shadow-subtle'
+                ? 'bg-[#337357] text-white font-semibold'
                 : 'text-theme-textMuted hover:text-theme-text'
             }`}
           >
@@ -50,7 +50,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
             onClick={() => setIsProportional(false)}
             className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               !isProportional
-                ? 'bg-matcha-500 text-[#172019] font-semibold shadow-subtle'
+                ? 'bg-[#337357] text-white font-semibold'
                 : 'text-theme-textMuted hover:text-theme-text'
             }`}
           >
@@ -89,7 +89,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                       <div className="bg-theme-surface p-2.5 rounded-lg shadow-md border border-theme-border text-xs text-theme-text">
                         <div className="font-bold text-theme-text">{d.label}</div>
                         <div className="text-theme-textMuted mt-1">
-                          Jumlah Temuan: <span className="font-semibold text-matcha-700 dark:text-matcha-400">{d.jumlah}</span>
+                          Jumlah Temuan: <span className="font-semibold text-[#337357] dark:text-[#6D9F71]">{d.jumlah}</span>
                         </div>
                       </div>
                     );
@@ -97,12 +97,12 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                   return null;
                 }}
               />
-              {/* Pure clean line: matcha-400 stroke, pink-500 dots, NO area gradient */}
+              {/* Solid line: Primary #337357 stroke, Accent #E27396 dots, NO area gradient */}
               <Line
                 type="monotone"
                 dataKey="jumlah"
                 name="Temuan"
-                stroke="#A3C07A"
+                stroke="#337357"
                 strokeWidth={2.5}
                 dot={props => {
                   const { cx, cy, payload } = props;
@@ -114,7 +114,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                         cx={cx}
                         cy={cy}
                         r={4}
-                        fill="#EC7FA3"
+                        fill="#E27396"
                         stroke="var(--color-surface)"
                         strokeWidth={2}
                       />
@@ -122,7 +122,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                   }
                   return <circle key={`dot-empty-${payload.key}`} cx={cx} cy={cy} r={0} />;
                 }}
-                activeDot={{ r: 5, fill: '#EC7FA3', stroke: 'var(--color-surface)', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: '#E27396', stroke: 'var(--color-surface)', strokeWidth: 2 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -136,8 +136,8 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
             : '⚠ Sumbu X hanya menampilkan bulan yang memiliki temuan.'}
         </span>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#EC7FA3]" />
-          <span>Titik: Pink-500</span>
+          <span className="w-2 h-2 rounded-full bg-[#E27396]" />
+          <span>Titik: #E27396</span>
         </div>
       </div>
     </div>

@@ -61,7 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {/* Mobile backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#172019]/60 backdrop-blur-xs lg:hidden transition-opacity no-print"
+          className="fixed inset-0 z-40 bg-[#1B2A22]/60 backdrop-blur-xs lg:hidden transition-opacity no-print"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -78,17 +78,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           <div className="flex items-center gap-2.5">
             <K3Logo className="w-8 h-8" />
             <div>
-              <span className="font-extrabold text-xs uppercase text-theme-text block leading-tight">
+              <span className="font-extrabold text-xs uppercase text-[#337357] dark:text-white block leading-tight">
                 K3 SAFETY MONITORING
               </span>
-              <span className="text-[11px] text-[#5B7A3E] dark:text-[#A3C07A] font-medium">
+              <span className="text-[11px] text-[#6D9F71] font-medium">
                 Puskesmas Tegalrejo
               </span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-pinkAccent-200/25 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-[#EA9AB2]/20 transition-colors cursor-pointer"
             aria-label="Tutup menu navigasi"
           >
             <X className="w-4 h-4" />
@@ -105,8 +105,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               className={({ isActive }) =>
                 `flex items-center justify-between px-3 py-2 rounded-lg font-medium text-xs sm:text-sm transition-colors ${
                   isActive
-                    ? 'bg-matcha-500 text-[#172019] font-semibold shadow-subtle'
-                    : 'text-theme-text hover:bg-theme-surface2 hover:text-theme-text'
+                    ? 'bg-[#337357] text-white font-semibold'
+                    : 'text-[#337357] dark:text-white hover:bg-[#6D9F71]/15'
                 }`
               }
             >
@@ -115,7 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 <span>{item.label}</span>
               </div>
               {item.badge !== undefined && (
-                <span className="px-2 py-0.5 text-[11px] font-bold rounded-md bg-[#F5A524]/15 text-[#9E6200] dark:text-[#FFC875] border border-[#F5A524]/30">
+                <span className="px-2 py-0.5 text-[11px] font-bold rounded-md bg-[#E27396] text-[#1B2A22]">
                   {item.badge}
                 </span>
               )}

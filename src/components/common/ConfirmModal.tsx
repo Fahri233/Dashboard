@@ -34,7 +34,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         return <AlertTriangle className="w-5 h-5 text-[#F5A524]" />;
       case 'primary':
       default:
-        return <HelpCircle className="w-5 h-5 text-matcha-700 dark:text-matcha-400" />;
+        return <HelpCircle className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />;
     }
   };
 
@@ -46,7 +46,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         return 'bg-[#F5A524]/15 border-[#F5A524]/35';
       case 'primary':
       default:
-        return 'bg-matcha-50 dark:bg-theme-surface2 border-matcha-200 dark:border-theme-border';
+        return 'bg-[#337357]/10 dark:bg-theme-surface2 border-[#6D9F71]/40 dark:border-theme-border';
     }
   };
 
