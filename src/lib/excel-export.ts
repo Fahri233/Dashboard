@@ -1,23 +1,82 @@
 import * as XLSX from 'xlsx';
 import { K3Finding, KategoriType, LokasiType, StatusType, TingkatRisikoType } from '../types/k3';
 
-export function exportToExcel(findings: K3Finding[], filename: string = 'K3_Safety_Monitoring_Export.xlsx') {
-  const headers = [
-    'No',
-    'Tanggal',
-    'Lokasi',
-    'Aktivitas',
-    'Potensi Bahaya',
-    'Kategori',
-    'Tingkat Risiko',
-    'Pengendalian',
-    'Status',
-    'Keterangan'
-  ];
+export const EXCEL_EXPORT_HEADERS = [
+  'No',
+  'Tanggal',
+  'Lokasi',
+  'Aktivitas',
+  'Potensi Bahaya',
+  'Kategori',
+  'Tingkat Risiko',
+  'Pengendalian',
+  'Status',
+  'Keterangan'
+] as const;
 
+const EXCEL_EPOCH_DAYS = 25569;
+const MS_PER_DAY = 86400000;
+
+/**
+ * Convert a finding's date into an Excel serial date cell formatted dd/mm/yyyy
+ * so PivotTables and slicers in DASHBOARD.xlsx recognize Tanggal as a real date.
+ */
+function toExcelDateCell(finding: K3Finding): XLSX.CellObject | string {
+  let year: number | undefined;
+  let month: number | undefined;
+  let day: number | undefined;
+
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec((finding.tanggalIso || '').trim());
+  if (isoMatch) {
+    year = Number(isoMatch[1]);
+    month = Number(isoMatch[2]);
+    day = Number(isoMatch[3]);
+  } else {
+    const dmyMatch = /^(\d{2})[\/\-](\d{2})[\/\-](\d{4})$/.exec((finding.tanggal || '').trim());
+    if (dmyMatch) {
+      day = Number(dmyMatch[1]);
+      month = Number(dmyMatch[2]);
+      year = Number(dmyMatch[3]);
+    }
+  }
+
+  if (year && month && day) {
+    const utcMs = Date.UTC(year, month - 1, day);
+    if (!Number.isNaN(utcMs)) {
+      const serial = Math.round(utcMs / MS_PER_DAY) + EXCEL_EPOCH_DAYS;
+      return { t: 'n', v: serial, z: 'dd/mm/yyyy' };
+    }
+  }
+
+  return finding.tanggal || '';
+}
+
+export async function fetchLatestFindingsForExport(): Promise<K3Finding[]> {
+  const res = await fetch('/api/findings', {
+    method: 'GET',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json' }
+  });
+
+  const text = await res.text();
+  let json: any;
+  try {
+    json = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(`Respon server tidak valid (HTTP ${res.status})`);
+  }
+
+  if (!res.ok || json.error || !Array.isArray(json.data)) {
+    throw new Error(json.error || `Gagal mengambil data dari database (HTTP ${res.status})`);
+  }
+
+  return [...(json.data as K3Finding[])].sort((a, b) => a.no - b.no);
+}
+
+export function buildExcelWorkbook(findings: K3Finding[]): XLSX.WorkBook {
   const rows = findings.map(f => [
-    f.no,
-    f.tanggal,
+    Number(f.no),
+    toExcelDateCell(f),
     f.lokasi,
     f.aktivitas,
     f.potensiBahaya,
@@ -25,13 +84,13 @@ export function exportToExcel(findings: K3Finding[], filename: string = 'K3_Safe
     f.tingkatRisiko,
     f.pengendalian,
     f.status,
-    f.keterangan
+    f.keterangan || '-'
   ]);
 
-  const wsData = [headers, ...rows];
+  const wsData = [[...EXCEL_EXPORT_HEADERS], ...rows];
   const ws = XLSX.utils.aoa_to_sheet(wsData);
 
-  // Set column widths
+  // Set column widths matching tblK3 structure
   ws['!cols'] = [
     { wch: 6 },  // No
     { wch: 14 }, // Tanggal
@@ -47,8 +106,13 @@ export function exportToExcel(findings: K3Finding[], filename: string = 'K3_Safe
 
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Database');
+  return wb;
+}
 
-  XLSX.writeFile(wb, filename);
+export function exportToExcel(findings: K3Finding[], filename: string = 'Data_Temuan_K3.xlsx') {
+  const normalizedFilename = filename.toLowerCase().endsWith('.xlsx') ? filename : `${filename}.xlsx`;
+  const wb = buildExcelWorkbook(findings);
+  XLSX.writeFile(wb, normalizedFilename);
 }
 
 export function exportToCSV(findings: K3Finding[], filename: string = 'K3_Safety_Monitoring_Export.csv') {

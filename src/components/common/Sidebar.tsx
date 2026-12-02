@@ -5,11 +5,11 @@ import {
   TableProperties,
   Database,
   ShieldAlert,
-  ShieldCheck,
   X
 } from 'lucide-react';
 import { useK3Data } from '../../context/K3DataContext';
 import { detectDataQualityAnomalies } from '../../lib/data-quality';
+import { K3Logo } from './K3Logo';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -75,16 +75,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       >
         {/* Mobile drawer header */}
         <div className="flex items-center justify-between p-4 lg:hidden border-b border-theme-border bg-theme-surface2/60">
-          <div className="flex items-center gap-2">
-            <div className="p-1.5 bg-matcha-500 rounded-lg text-[#172019]">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
+          <div className="flex items-center gap-2.5">
+            <K3Logo className="w-8 h-8" />
             <div>
-              <span className="font-bold text-sm text-theme-text block leading-tight">
-                K3 MONITORING
+              <span className="font-extrabold text-xs uppercase text-theme-text block leading-tight">
+                K3 SAFETY MONITORING
               </span>
-              <span className="text-[11px] text-theme-textMuted">
-                Menu Navigasi
+              <span className="text-[11px] text-[#5B7A3E] dark:text-[#A3C07A] font-medium">
+                Puskesmas Tegalrejo
               </span>
             </div>
           </div>

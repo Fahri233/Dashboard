@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Printer, Sun, Moon, RotateCcw, Menu } from 'lucide-react';
+import { Printer, Sun, Moon, RotateCcw, Menu } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useK3Data } from '../../context/K3DataContext';
 import { useToast } from '../../context/ToastContext';
 import { ConfirmModal } from './ConfirmModal';
 import { Button } from './Button';
+import { K3Logo } from './K3Logo';
 
 interface HeaderProps {
   onToggleSidebar?: () => void;
@@ -37,29 +38,27 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
 
   return (
     <header className="bg-theme-surface border-b border-theme-border text-theme-text transition-colors sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
         {/* Left: Brand & Title aligned with sidebar width */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           {onToggleSidebar && (
             <button
               onClick={onToggleSidebar}
-              className="lg:hidden p-1.5 -ml-1 text-theme-text hover:bg-pinkAccent-200/25 rounded-lg transition-colors cursor-pointer"
+              className="lg:hidden p-1.5 -ml-1 text-theme-text hover:bg-pinkAccent-200/25 rounded-lg transition-colors cursor-pointer shrink-0"
               aria-label="Buka Menu"
             >
               <Menu className="w-5 h-5" />
             </button>
           )}
 
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 bg-matcha-500 rounded-lg text-[#172019] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <K3Logo className="w-8 h-8 sm:w-10 sm:h-10" />
 
-            <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-theme-text leading-tight">
-                K3 SAFETY MONITORING
+            <div className="min-w-0">
+              <h1 className="text-xs sm:text-base lg:text-lg font-extrabold tracking-tight uppercase text-theme-text leading-snug sm:leading-tight">
+                K3 SAFETY MONITORING PUSKESMAS TEGALREJO
               </h1>
-              <p className="text-[11px] sm:text-xs text-theme-textMuted font-medium">
+              <p className="text-[11px] sm:text-xs text-[#5B7A3E] dark:text-[#A3C07A] font-medium truncate">
                 Occupational Safety Risk Dashboard
               </p>
             </div>
@@ -67,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5 no-print">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 no-print">
           {/* Reset to Excel Button */}
           <Button
             variant="secondary"

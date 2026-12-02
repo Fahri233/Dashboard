@@ -22,7 +22,7 @@ import { Button } from '../common/Button';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { FindingFormModal } from './FindingFormModal';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
-import { exportToExcel, exportToCSV, parseUploadedExcel } from '../../lib/excel-export';
+import { exportToExcel, exportToCSV, parseUploadedExcel, fetchLatestFindingsForExport } from '../../lib/excel-export';
 import { useK3Data } from '../../context/K3DataContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -43,6 +43,7 @@ export const DataTable: React.FC = () => {
   const { showToast } = useToast();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isExportingExcel, setIsExportingExcel] = useState(false);
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
 
@@ -213,12 +214,24 @@ export const DataTable: React.FC = () => {
     }
   };
 
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
+    setIsExportingExcel(true);
     try {
-      exportToExcel(processedData, `Data_Temuan_K3_${new Date().toISOString().split('T')[0]}`);
-      showToast(`Berhasil mengekspor ${processedData.length} baris data ke Excel!`, 'success');
-    } catch (err) {
-      showToast('Gagal mengekspor data ke Excel.', 'error');
+      const latestFindings = await fetchLatestFindingsForExport();
+      if (latestFindings.length === 0) {
+        showToast('Database kosong. Tidak ada data temuan K3 untuk diekspor.', 'warning');
+        return;
+      }
+
+      exportToExcel(latestFindings, 'Data_Temuan_K3.xlsx');
+      showToast(
+        `Berhasil mengekspor ${latestFindings.length} data terbaru dari database ke Data_Temuan_K3.xlsx!`,
+        'success'
+      );
+    } catch (err: any) {
+      showToast(err?.message || 'Gagal mengambil atau mengekspor data terbaru dari database.', 'error');
+    } finally {
+      setIsExportingExcel(false);
     }
   };
 
@@ -300,11 +313,12 @@ export const DataTable: React.FC = () => {
           <Button
             variant="secondary"
             size="sm"
-            icon={<FileSpreadsheet className="w-4 h-4 text-matcha-700 dark:text-matcha-400" />}
+            icon={<FileSpreadsheet className={`w-4 h-4 text-matcha-700 dark:text-matcha-400 ${isExportingExcel ? 'animate-pulse' : ''}`} />}
             onClick={handleExportExcel}
-            title="Export data yang sedang ditampilkan ke Excel"
+            disabled={isExportingExcel}
+            title="Export seluruh data terbaru dari database ke Excel (Data_Temuan_K3.xlsx)"
           >
-            Export Excel
+            {isExportingExcel ? 'Mengekspor...' : 'Export Excel'}
           </Button>
 
           <Button
