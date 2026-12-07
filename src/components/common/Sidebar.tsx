@@ -67,28 +67,30 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         />
       )}
 
-      {/* Sidebar container */}
+      {/* Sidebar container: Full Dark Spring Green #337357 (light) / deep forest (dark) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-theme-surface2/60 dark:bg-theme-surface border-r border-theme-border transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-60 lg:shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] no-print flex flex-col ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-[#337357] dark:bg-[#16221C] text-white border-r border-[#337357] dark:border-[#6D9F71]/25 transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-60 lg:shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] no-print flex flex-col ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Mobile drawer header */}
-        <div className="flex items-center justify-between p-4 lg:hidden border-b border-theme-border bg-theme-surface2/60">
+        <div className="flex items-center justify-between p-4 lg:hidden border-b border-white/15 bg-[#2A6048] dark:bg-[#1B2A22]">
           <div className="flex items-center gap-2.5">
-            <K3Logo className="w-8 h-8" />
+            <div className="p-1 bg-[#FFDBE5] rounded-lg">
+              <K3Logo className="w-7 h-7" />
+            </div>
             <div>
-              <span className="font-extrabold text-xs uppercase text-[#337357] dark:text-white block leading-tight">
+              <span className="font-extrabold text-xs uppercase text-white block leading-tight">
                 K3 SAFETY MONITORING
               </span>
-              <span className="text-[11px] text-[#6D9F71] font-medium">
+              <span className="text-[11px] text-[#FFDBE5] font-medium">
                 Puskesmas Tegalrejo
               </span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-[#EA9AB2]/20 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Tutup menu navigasi"
           >
             <X className="w-4 h-4" />
@@ -96,7 +98,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Navigation list */}
-        <nav className="p-3 space-y-1 flex-1 overflow-y-auto">
+        <nav className="p-3 space-y-1.5 flex-1 overflow-y-auto">
           {navItems.map(item => (
             <NavLink
               key={item.to}
@@ -105,8 +107,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               className={({ isActive }) =>
                 `flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-xs sm:text-sm transition-colors ${
                   isActive
-                    ? 'bg-[#337357] text-white font-semibold'
-                    : 'text-[#1B2A22] dark:text-white hover:bg-[#6D9F71]/15'
+                    ? 'bg-[#FFDBE5] text-[#1B2A22] font-semibold'
+                    : 'text-white/90 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -124,12 +126,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </nav>
 
         {/* Footer info in sidebar */}
-        <div className="p-4 border-t border-theme-borderSubtle text-xs bg-theme-surface/70 dark:bg-theme-surface2/50">
+        <div className="p-4 border-t border-white/15 text-xs bg-[#2A6048] dark:bg-[#1B2A22]/70">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="font-medium text-theme-textMuted">Total Temuan</span>
-            <span className="font-bold text-theme-text">{findings.length}</span>
+            <span className="font-medium text-white/80">Total Temuan</span>
+            <span className="font-bold text-white">{findings.length}</span>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-theme-textSubtle">
+          <div className="flex items-center gap-2 text-[11px] text-white/80">
             <span className="w-2 h-2 rounded-full bg-[#3FB68B] shrink-0" />
             <span>Database Online</span>
           </div>
