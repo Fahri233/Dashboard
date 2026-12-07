@@ -37,8 +37,8 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   };
 
   return (
-    <header className="bg-theme-surface border-b border-theme-border text-theme-text transition-colors sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+    <header className="bg-theme-surface border-b border-theme-borderSubtle text-theme-text transition-colors sticky top-0 z-30 min-h-[64px] flex items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
         {/* Left: Brand & Title aligned with sidebar width */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           {onToggleSidebar && (

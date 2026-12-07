@@ -69,10 +69,7 @@ export const QualityAnomalyTable: React.FC = () => {
             <span className="text-xs font-semibold text-theme-textMuted block">Total Isu Terdeteksi</span>
             <div className="text-2xl font-bold text-theme-text mt-1">{totalAnomalies} Catatan</div>
           </div>
-          <div className="flex items-center gap-1.5 text-theme-textMuted">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E27396]" />
-            <ShieldAlert className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
-          </div>
+          <ShieldAlert className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
         </div>
 
         <div className="bg-theme-surface p-4 sm:p-5 rounded-xl border border-theme-border shadow-subtle flex items-center justify-between">
@@ -80,10 +77,7 @@ export const QualityAnomalyTable: React.FC = () => {
             <span className="text-xs font-semibold text-theme-textMuted block">Peringatan Kritis</span>
             <div className="text-2xl font-bold text-[#E5484D] mt-1">{warningCount} Perlu Ditinjau</div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E5484D]" />
-            <AlertTriangle className="w-5 h-5 text-[#E5484D]" />
-          </div>
+          <AlertTriangle className="w-5 h-5 text-[#E5484D]" />
         </div>
 
         <div className="bg-theme-surface p-4 sm:p-5 rounded-xl border border-theme-border shadow-subtle flex items-center justify-between">
@@ -91,10 +85,7 @@ export const QualityAnomalyTable: React.FC = () => {
             <span className="text-xs font-semibold text-theme-textMuted block">Dinormalisasi Otomatis</span>
             <div className="text-2xl font-bold text-[#337357] dark:text-[#6D9F71] mt-1">{infoCount} Dibenahi</div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6D9F71]" />
-            <Sparkles className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
-          </div>
+          <Sparkles className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
         </div>
       </div>
 
@@ -133,7 +124,7 @@ export const QualityAnomalyTable: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
+            <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-borderSubtle">
               <tr>
                 <th className="py-2.5 px-4">Tingkat</th>
                 <th className="py-2.5 px-4 text-center">No Temuan</th>
@@ -145,7 +136,7 @@ export const QualityAnomalyTable: React.FC = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-theme-border">
+            <tbody className="divide-y divide-theme-borderSubtle">
               {anomalies.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-theme-textMuted">

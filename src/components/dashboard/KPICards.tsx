@@ -16,7 +16,7 @@ export const KPICards: React.FC<KPICardsProps> = ({ findings }) => {
       title: 'Total Temuan',
       value: kpi.totalTemuan,
       subtext: 'Seluruh temuan terfilter',
-      icon: <ClipboardList className="w-4 h-4 text-theme-textMuted" />,
+      icon: <ClipboardList className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />,
       valueColor: 'text-[#337357] dark:text-white',
       highlightLabel: 'Aktif'
     },
@@ -53,16 +53,12 @@ export const KPICards: React.FC<KPICardsProps> = ({ findings }) => {
           key={card.title}
           className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle transition-colors relative"
         >
-          {/* Top row: title & clean icon without heavy box */}
+          {/* Top row: title & clean icon */}
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-theme-textMuted">
               {card.title}
             </span>
-            <div className="flex items-center gap-1.5">
-              {/* Accent highlight element per card */}
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E27396]" title={card.highlightLabel} />
-              {card.icon}
-            </div>
+            {card.icon}
           </div>
 
           {/* Main numeric value */}

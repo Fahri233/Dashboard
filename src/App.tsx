@@ -49,16 +49,27 @@ export const App: React.FC = () => {
                   <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
                   {/* Page Content */}
-                  <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 transition-all">
-                    <Suspense fallback={<PageLoadingFallback />}>
-                      <Routes>
-                        <Route path="/" element={<DashboardPage />} />
-                        <Route path="/pengolahan" element={<PengolahanPage />} />
-                        <Route path="/database" element={<DatabasePage />} />
-                        <Route path="/kualitas-data" element={<KualitasDataPage />} />
-                        <Route path="*" element={<Navigate to="/" replace />} />
-                      </Routes>
-                    </Suspense>
+                  <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col justify-between transition-all">
+                    <div>
+                      <Suspense fallback={<PageLoadingFallback />}>
+                        <Routes>
+                          <Route path="/" element={<DashboardPage />} />
+                          <Route path="/pengolahan" element={<PengolahanPage />} />
+                          <Route path="/database" element={<DatabasePage />} />
+                          <Route path="/kualitas-data" element={<KualitasDataPage />} />
+                          <Route path="*" element={<Navigate to="/" replace />} />
+                        </Routes>
+                      </Suspense>
+                    </div>
+
+                    <footer className="mt-8 pt-4 border-t border-theme-borderSubtle flex flex-wrap items-center justify-between gap-2 text-xs text-theme-textSubtle no-print">
+                      <span className="font-medium text-theme-textMuted">
+                        K3 Safety Monitoring — Puskesmas Tegalrejo
+                      </span>
+                      <span>
+                        Occupational Safety Risk Dashboard
+                      </span>
+                    </footer>
                   </main>
                 </div>
               </div>

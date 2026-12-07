@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import {
   LineChart,
   Line,
@@ -129,15 +130,23 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
         )}
       </div>
 
-      <div className="pt-2 text-[11px] text-theme-textSubtle border-t border-theme-border mt-2 flex items-center justify-between">
-        <span>
-          {isProportional
-            ? '✓ Sumbu X proporsional terhadap jarak waktu kalender nyata.'
-            : '⚠ Sumbu X hanya menampilkan bulan yang memiliki temuan.'}
+      <div className="pt-2.5 text-[11px] text-theme-textSubtle border-t border-theme-borderSubtle mt-2 flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5">
+          {isProportional ? (
+            <>
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71] shrink-0" />
+              <span>Sumbu X proporsional terhadap jarak waktu kalender nyata.</span>
+            </>
+          ) : (
+            <>
+              <AlertTriangle className="w-3.5 h-3.5 text-[#F5A524] shrink-0" />
+              <span>Sumbu X hanya menampilkan bulan yang memiliki temuan.</span>
+            </>
+          )}
         </span>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#E27396]" />
-          <span>Titik: #E27396</span>
+          <span>Titik: Jumlah Temuan</span>
         </div>
       </div>
     </div>

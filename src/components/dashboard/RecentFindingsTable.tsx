@@ -38,17 +38,17 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
 
       <div className="overflow-x-auto rounded-lg border border-theme-border">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
+          <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-borderSubtle">
             <tr>
-              <th className="py-2.5 px-4">Tanggal</th>
-              <th className="py-2.5 px-4">Aktivitas</th>
-              <th className="py-2.5 px-4">Potensi Bahaya</th>
-              <th className="py-2.5 px-4">Kategori</th>
-              <th className="py-2.5 px-4">Tingkat Risiko</th>
-              <th className="py-2.5 px-4">Status</th>
+              <th className="py-2.5 px-3.5">Tanggal</th>
+              <th className="py-2.5 px-3.5">Aktivitas</th>
+              <th className="py-2.5 px-3.5">Potensi Bahaya</th>
+              <th className="py-2.5 px-3.5">Kategori</th>
+              <th className="py-2.5 px-3.5">Tingkat Risiko</th>
+              <th className="py-2.5 px-3.5">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-theme-border">
+          <tbody className="divide-y divide-theme-borderSubtle">
             {recentFindings.length === 0 ? (
               <tr>
                 <td colSpan={6} className="py-8 text-center text-theme-textMuted text-xs sm:text-sm">

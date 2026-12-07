@@ -30,7 +30,7 @@ export const FilterSection: React.FC = () => {
   return (
     <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle transition-colors no-print">
       {/* Header bar of filter */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-theme-border">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-theme-borderSubtle">
         <div className="flex items-center gap-2 text-theme-text">
           <Filter className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
           <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider">

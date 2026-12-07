@@ -441,14 +441,14 @@ export const DataTable: React.FC = () => {
       {/* 10-Column Data Table */}
       <div className="bg-theme-surface rounded-xl shadow-subtle border border-theme-border overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border select-none">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-borderSubtle select-none">
               <tr>
                 <th
                   onClick={() => handleSort('no')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>No</span>
                     {renderSortIcon('no')}
                   </div>
@@ -456,9 +456,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('tanggal')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group whitespace-nowrap"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group whitespace-nowrap"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Tanggal</span>
                     {renderSortIcon('tanggal')}
                   </div>
@@ -466,9 +466,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('lokasi')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Lokasi</span>
                     {renderSortIcon('lokasi')}
                   </div>
@@ -476,9 +476,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('aktivitas')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Aktivitas</span>
                     {renderSortIcon('aktivitas')}
                   </div>
@@ -486,9 +486,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('potensiBahaya')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group min-w-[160px]"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Potensi Bahaya</span>
                     {renderSortIcon('potensiBahaya')}
                   </div>
@@ -496,9 +496,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('kategori')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Kategori</span>
                     {renderSortIcon('kategori')}
                   </div>
@@ -506,9 +506,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('tingkatRisiko')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Risiko</span>
                     {renderSortIcon('tingkatRisiko')}
                   </div>
@@ -516,9 +516,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('pengendalian')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group min-w-[180px]"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Pengendalian</span>
                     {renderSortIcon('pengendalian')}
                   </div>
@@ -526,9 +526,9 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('status')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Status</span>
                     {renderSortIcon('status')}
                   </div>
@@ -536,19 +536,19 @@ export const DataTable: React.FC = () => {
 
                 <th
                   onClick={() => handleSort('keterangan')}
-                  className="py-2.5 px-3.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
+                  className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <span>Keterangan</span>
                     {renderSortIcon('keterangan')}
                   </div>
                 </th>
 
-                <th className="py-2.5 px-3.5 text-center">Aksi</th>
+                <th className="py-2.5 px-2.5 text-center">Aksi</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-theme-border">
+            <tbody className="divide-y divide-theme-borderSubtle">
               {isLoading ? (
                 <tr>
                   <td colSpan={11} className="py-12 text-center text-theme-textMuted">
@@ -570,47 +570,47 @@ export const DataTable: React.FC = () => {
                     key={f.id}
                     className="hover:bg-[#E27396]/[0.06] transition-colors"
                   >
-                    <td className="py-2.5 px-3.5 font-bold text-theme-text">
+                    <td className="py-2.5 px-2.5 font-bold text-theme-text">
                       {f.no}
                     </td>
 
-                    <td className="py-2.5 px-3.5 font-medium text-theme-text whitespace-nowrap">
+                    <td className="py-2.5 px-2.5 font-medium text-theme-text whitespace-nowrap">
                       {f.tanggal}
                     </td>
 
-                    <td className="py-2.5 px-3.5 text-theme-text whitespace-nowrap">
+                    <td className="py-2.5 px-2.5 text-theme-text">
                       {f.lokasi}
                     </td>
 
-                    <td className="py-2.5 px-3.5 text-theme-textMuted">
+                    <td className="py-2.5 px-2.5 text-theme-textMuted">
                       {f.aktivitas}
                     </td>
 
-                    <td className="py-2.5 px-3.5 font-medium text-theme-text">
+                    <td className="py-2.5 px-2.5 font-medium text-theme-text">
                       {f.potensiBahaya}
                     </td>
 
-                    <td className="py-2.5 px-3.5 whitespace-nowrap">
+                    <td className="py-2.5 px-2.5 whitespace-nowrap">
                       <Badge type="kategori" value={f.kategori} size="sm" />
                     </td>
 
-                    <td className="py-2.5 px-3.5 whitespace-nowrap">
+                    <td className="py-2.5 px-2.5 whitespace-nowrap">
                       <Badge type="risiko" value={f.tingkatRisiko} size="sm" />
                     </td>
 
-                    <td className="py-2.5 px-3.5 text-theme-textMuted">
+                    <td className="py-2.5 px-2.5 text-theme-textMuted">
                       {f.pengendalian}
                     </td>
 
-                    <td className="py-2.5 px-3.5 whitespace-nowrap">
+                    <td className="py-2.5 px-2.5 whitespace-nowrap">
                       <Badge type="status" value={f.status} size="sm" />
                     </td>
 
-                    <td className="py-2.5 px-3.5 text-theme-textSubtle text-xs">
+                    <td className="py-2.5 px-2.5 text-theme-textSubtle text-xs">
                       {f.keterangan}
                     </td>
 
-                    <td className="py-2.5 px-3.5 text-center whitespace-nowrap">
+                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => {

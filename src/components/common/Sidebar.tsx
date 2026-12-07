@@ -69,7 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
       {/* Sidebar container */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-theme-surface border-r border-theme-border transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-60 lg:shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] no-print flex flex-col ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-theme-surface2/60 dark:bg-theme-surface border-r border-theme-border transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-60 lg:shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] no-print flex flex-col ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -103,10 +103,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               to={item.to}
               onClick={() => onClose()}
               className={({ isActive }) =>
-                `flex items-center justify-between px-3 py-2 rounded-lg font-medium text-xs sm:text-sm transition-colors ${
+                `flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-xs sm:text-sm transition-colors ${
                   isActive
                     ? 'bg-[#337357] text-white font-semibold'
-                    : 'text-[#337357] dark:text-white hover:bg-[#6D9F71]/15'
+                    : 'text-[#1B2A22] dark:text-white hover:bg-[#6D9F71]/15'
                 }`
               }
             >
@@ -124,13 +124,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </nav>
 
         {/* Footer info in sidebar */}
-        <div className="p-3.5 border-t border-theme-border text-xs text-theme-textMuted bg-theme-surface2/40">
-          <div className="flex items-center justify-between mb-1">
-            <span className="font-medium">Total Temuan:</span>
+        <div className="p-4 border-t border-theme-borderSubtle text-xs bg-theme-surface/70 dark:bg-theme-surface2/50">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="font-medium text-theme-textMuted">Total Temuan</span>
             <span className="font-bold text-theme-text">{findings.length}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-theme-textSubtle">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3FB68B]" />
+          <div className="flex items-center gap-2 text-[11px] text-theme-textSubtle">
+            <span className="w-2 h-2 rounded-full bg-[#3FB68B] shrink-0" />
             <span>Database Online</span>
           </div>
         </div>

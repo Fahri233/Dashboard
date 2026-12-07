@@ -125,7 +125,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                   <th className="py-2.5 px-4 text-right">Persentase</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-theme-border">
+              <tbody className="divide-y divide-theme-borderSubtle">
                 {categories.map(c => (
                   <tr key={c.kategori} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2.5 px-4 font-medium text-theme-text">
@@ -169,7 +169,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                   <th className="py-2.5 px-4 text-right">Persentase</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-theme-border">
+              <tbody className="divide-y divide-theme-borderSubtle">
                 {risks.map(r => (
                   <tr key={r.tingkatRisiko} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2.5 px-4 font-medium text-theme-text flex items-center gap-2">
@@ -284,7 +284,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                   <th className="py-2.5 px-3 bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-theme-border">
+              <tbody className="divide-y divide-theme-borderSubtle">
                 {crossCatRisk.rows.map(r => (
                   <tr key={r} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2 px-3 text-left font-medium text-theme-text">
@@ -344,7 +344,7 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
                   <th className="py-2.5 px-3 bg-[#337357]/15 dark:bg-[#337357]/30 text-theme-text">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-theme-border">
+              <tbody className="divide-y divide-theme-borderSubtle">
                 {crossLocStatus.rows.map(r => (
                   <tr key={r} className="hover:bg-[#E27396]/[0.06] transition-colors">
                     <td className="py-2 px-3 text-left font-medium text-theme-text">
