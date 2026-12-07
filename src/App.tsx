@@ -43,8 +43,8 @@ export const App: React.FC = () => {
                 {/* Header Banner */}
                 <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
 
-                {/* Main Content Area with Sidebar - aligned on the same 7xl grid */}
-                <div className="flex-1 flex w-full max-w-7xl mx-auto">
+                {/* Main Content Area with Sidebar - full desktop width */}
+                <div className="flex-1 flex w-full">
                   {/* Sidebar Navigation */}
                   <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
