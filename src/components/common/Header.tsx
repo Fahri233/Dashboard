@@ -68,11 +68,11 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             <K3Logo className="w-8 h-8 sm:w-10 sm:h-10" />
 
             <div className="min-w-0">
-              <h1 className="text-xs sm:text-base lg:text-lg font-extrabold tracking-tight uppercase text-[#337357] dark:text-white leading-snug sm:leading-tight">
-                K3 SAFETY MONITORING PUSKESMAS TEGALREJO
+              <h1 className="text-base sm:text-lg font-extrabold tracking-tight uppercase text-[#337357] dark:text-white leading-tight">
+                SIGAP K3
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#337357]/85 dark:text-[#EA9AB2] font-medium truncate">
-                Occupational Safety Risk Dashboard
+              <p className="text-[11px] sm:text-xs text-[#337357]/85 dark:text-[#EA9AB2] font-medium uppercase tracking-wide truncate">
+                K3 SAFETY MONITORING PUSKESMAS TEGALREJO
               </p>
             </div>
           </div>
@@ -153,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
       >
         <div className="space-y-3 text-xs sm:text-sm text-theme-text">
           <p className="text-theme-textMuted">
-            Untuk memasang <strong>K3 Tegalrejo</strong> ke layar utama Safari:
+            Untuk memasang <strong>SIGAP K3</strong> ke layar utama Safari:
           </p>
           <ol className="list-decimal list-inside space-y-2">
             <li className="flex items-center gap-1.5">

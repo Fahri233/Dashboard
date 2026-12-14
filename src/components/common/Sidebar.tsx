@@ -81,7 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             </div>
             <div>
               <span className="font-extrabold text-xs uppercase text-white block leading-tight">
-                K3 SAFETY MONITORING
+                SIGAP K3
               </span>
               <span className="text-[11px] text-[#FFDBE5] font-medium">
                 Puskesmas Tegalrejo
