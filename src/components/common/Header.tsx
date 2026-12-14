@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Printer, Sun, Moon, RotateCcw, Menu } from 'lucide-react';
+import { Printer, Sun, Moon, RotateCcw, Menu, Download, Share } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useK3Data } from '../../context/K3DataContext';
 import { useToast } from '../../context/ToastContext';
+import { usePwaInstall } from '../../hooks/usePwaInstall';
 import { ConfirmModal } from './ConfirmModal';
+import { Modal } from './Modal';
 import { Button } from './Button';
 import { K3Logo } from './K3Logo';
 
@@ -15,9 +17,20 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const { theme, toggleTheme } = useTheme();
   const { resetToSeed } = useK3Data();
   const { showToast } = useToast();
+  const { canInstall, promptInstall } = usePwaInstall();
 
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
+  const [isIosInstallModalOpen, setIsIosInstallModalOpen] = useState(false);
+
+  const handleInstallClick = async () => {
+    const result = await promptInstall();
+    if (result === 'accepted') {
+      showToast('Aplikasi K3 Tegalrejo berhasil dipasang!', 'success');
+    } else if (result === 'ios') {
+      setIsIosInstallModalOpen(true);
+    }
+  };
 
   const handlePrint = () => {
     window.print();
@@ -67,6 +80,19 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
 
         {/* Right: Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 no-print">
+          {/* Install PWA Button (only visible when installable and not already standalone) */}
+          {canInstall && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleInstallClick}
+              title="Pasang sebagai Aplikasi (PWA)"
+              icon={<Download className="w-3.5 h-3.5" />}
+            >
+              <span className="hidden lg:inline">Install App</span>
+            </Button>
+          )}
+
           {/* Reset to Excel Button (Accent #E27396) */}
           <Button
             variant="accent"
@@ -117,6 +143,38 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
         onConfirm={handleConfirmReset}
         onClose={() => setIsResetModalOpen(false)}
       />
+
+      {/* iOS Safari Add to Home Screen Guide Modal */}
+      <Modal
+        isOpen={isIosInstallModalOpen}
+        onClose={() => setIsIosInstallModalOpen(false)}
+        title="Pasang Aplikasi di iPhone / iPad"
+        maxWidth="sm"
+      >
+        <div className="space-y-3 text-xs sm:text-sm text-theme-text">
+          <p className="text-theme-textMuted">
+            Untuk memasang <strong>K3 Tegalrejo</strong> ke layar utama Safari:
+          </p>
+          <ol className="list-decimal list-inside space-y-2">
+            <li className="flex items-center gap-1.5">
+              <span>1. Ketuk tombol <strong>Bagikan (Share)</strong></span>
+              <Share className="w-4 h-4 text-[#337357] dark:text-[#6D9F71] inline shrink-0" />
+              <span>di bilah Safari.</span>
+            </li>
+            <li>
+              2. Gulir ke bawah lalu pilih <strong>&ldquo;Tambah ke Layar Utama&rdquo;</strong> (Add to Home Screen).
+            </li>
+            <li>
+              3. Ketuk <strong>Tambah</strong> di pojok kanan atas.
+            </li>
+          </ol>
+          <div className="pt-2 flex justify-end">
+            <Button variant="primary" size="sm" onClick={() => setIsIosInstallModalOpen(false)}>
+              Mengerti
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </header>
   );
 };
