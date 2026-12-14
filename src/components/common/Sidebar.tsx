@@ -69,7 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
       {/* Sidebar container: Full Dark Spring Green #337357 (light) / deep forest (dark) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-[#337357] dark:bg-[#16221C] text-white border-r border-[#337357] dark:border-[#6D9F71]/25 transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-60 lg:shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] no-print flex flex-col ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-[#337357] dark:bg-[#16221C] text-white border-r border-[#337357] dark:border-[#EA9AB2]/30 transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:w-60 lg:shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] no-print flex flex-col ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -108,7 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 `flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-xs sm:text-sm transition-colors ${
                   isActive
                     ? 'bg-[#FFDBE5] text-[#1B2A22] font-semibold'
-                    : 'text-white/90 hover:bg-white/10 hover:text-white'
+                    : 'text-white/90 hover:bg-[#E27396]/15 hover:text-white'
                 }`
               }
             >

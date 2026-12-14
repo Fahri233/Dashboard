@@ -115,8 +115,8 @@ export const FilterSection: React.FC = () => {
                   onClick={() => toggleLokasi(loc)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#337357] text-white border-[#337357] font-semibold'
-                      : 'bg-theme-surface text-[#337357] dark:text-white border-[#6D9F71] hover:bg-[#6D9F71]/15'
+                      ? 'bg-[#337357] text-white border-[#337357] dark:border-[#6D9F71] font-semibold'
+                      : 'bg-theme-surface text-[#337357] dark:text-[#FFDBE5] border-[#6D9F71] dark:border-[#EA9AB2]/50 hover:bg-[#6D9F71]/15 dark:hover:bg-[#E27396]/20'
                   }`}
                 >
                   {loc}
@@ -140,8 +140,8 @@ export const FilterSection: React.FC = () => {
                   onClick={() => toggleKategori(kat)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#337357] text-white border-[#337357] font-semibold'
-                      : 'bg-theme-surface text-[#337357] dark:text-white border-[#6D9F71] hover:bg-[#6D9F71]/15'
+                      ? 'bg-[#337357] text-white border-[#337357] dark:border-[#6D9F71] font-semibold'
+                      : 'bg-theme-surface text-[#337357] dark:text-[#FFDBE5] border-[#6D9F71] dark:border-[#EA9AB2]/50 hover:bg-[#6D9F71]/15 dark:hover:bg-[#E27396]/20'
                   }`}
                 >
                   {kat}

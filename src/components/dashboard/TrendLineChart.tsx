@@ -103,7 +103,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                 type="monotone"
                 dataKey="jumlah"
                 name="Temuan"
-                stroke="#337357"
+                stroke="#6D9F71"
                 strokeWidth={2.5}
                 dot={props => {
                   const { cx, cy, payload } = props;

@@ -37,15 +37,15 @@
 }
 
 .dark {
-  /* DARK THEME: #1B2A22 page base, clean neutral-dark forest surfaces */
+  /* DARK THEME: #1B2A22 green base balanced with Amaranth/Rose Pink surfaces, borders & muted text */
   --color-base: #1B2A22;
   --color-surface: #22342B;
-  --color-surface-2: #2A4035;
-  --color-border: rgba(109, 159, 113, 0.30);
+  --color-surface-2: rgba(226, 115, 150, 0.12);
+  --color-border: rgba(234, 154, 178, 0.38);
   --color-border-subtle: rgba(234, 154, 178, 0.25);
   --color-text: #FFFFFF;
-  --color-text-muted: #6D9F71;
-  --color-text-subtle: rgba(255, 255, 255, 0.72);
+  --color-text-muted: #EA9AB2;
+  --color-text-subtle: rgba(255, 219, 229, 0.78);
 
   /* Action Tokens */
   --color-primary: #337357;

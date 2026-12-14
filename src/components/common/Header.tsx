@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   };
 
   return (
-    <header className="bg-[#FFDBE5] dark:bg-[#22342B] border-b border-[#EA9AB2] dark:border-[#EA9AB2]/30 text-theme-text transition-colors sticky top-0 z-30 min-h-[64px] flex items-center">
+    <header className="bg-[#FFDBE5] dark:bg-[#2B1D24] border-b border-[#EA9AB2] dark:border-[#E27396]/45 text-theme-text transition-colors sticky top-0 z-30 min-h-[64px] flex items-center">
       <div className="w-full px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
         {/* Left: Brand & Title aligned with sidebar width */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
               <h1 className="text-xs sm:text-base lg:text-lg font-extrabold tracking-tight uppercase text-[#337357] dark:text-white leading-snug sm:leading-tight">
                 K3 SAFETY MONITORING PUSKESMAS TEGALREJO
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#337357]/85 dark:text-[#6D9F71] font-medium truncate">
+              <p className="text-[11px] sm:text-xs text-[#337357]/85 dark:text-[#EA9AB2] font-medium truncate">
                 Occupational Safety Risk Dashboard
               </p>
             </div>
