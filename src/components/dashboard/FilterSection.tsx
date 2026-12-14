@@ -134,13 +134,26 @@ export const FilterSection: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             {VALID_KATEGORI.map((kat: KategoriType) => {
               const active = filter.kategori.includes(kat);
+              let activeStyle = 'bg-[#337357] text-white border-[#337357] font-semibold';
+              if (kat === 'Ergonomi') {
+                activeStyle = 'bg-[#E27396] text-[#1B2A22] border-[#E27396] font-semibold';
+              } else if (kat === 'Biologis') {
+                activeStyle = 'bg-[#6D9F71] text-[#1B2A22] border-[#6D9F71] font-semibold';
+              } else if (kat === 'Fisik') {
+                activeStyle = 'bg-[#337357] text-white border-[#337357] dark:border-[#6D9F71] font-semibold';
+              } else if (kat === 'Psikososial') {
+                activeStyle = 'bg-[#EA9AB2] text-[#1B2A22] border-[#EA9AB2] font-semibold';
+              } else if (kat === 'Kimia') {
+                activeStyle = 'bg-[#6B7280] text-white border-[#6B7280] font-semibold';
+              }
+
               return (
                 <button
                   key={kat}
                   onClick={() => toggleKategori(kat)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-[#337357] text-white border-[#337357] dark:border-[#6D9F71] font-semibold'
+                      ? activeStyle
                       : 'bg-theme-surface text-[#337357] dark:text-[#FFDBE5] border-[#6D9F71] dark:border-[#EA9AB2]/50 hover:bg-[#6D9F71]/15 dark:hover:bg-[#E27396]/20'
                   }`}
                 >
