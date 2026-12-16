@@ -11,12 +11,14 @@ import {
 } from 'recharts';
 import { calculateMonthlyTrend } from '../../lib/k3-calculations';
 import { K3Finding } from '../../types/k3';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface TrendLineChartProps {
   findings: K3Finding[];
 }
 
 export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   // Default to proportional time (show all months across timeline so spacing is accurate)
   const [isProportional, setIsProportional] = useState(true);
   const data = calculateMonthlyTrend(findings, isProportional);
@@ -26,10 +28,12 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h3 className="text-sm sm:text-base font-bold text-theme-text">
-            Tren Temuan K3 per Bulan
+            {lang === 'id' ? 'Tren Temuan K3 per Bulan' : 'Monthly OHS Findings Trend'}
           </h3>
           <p className="text-xs text-theme-textMuted">
-            Perkembangan temuan berdasarkan linimasa waktu
+            {lang === 'id'
+              ? 'Perkembangan temuan berdasarkan linimasa waktu'
+              : 'Findings progression over calendar timeline'}
           </p>
         </div>
 
@@ -44,7 +48,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                 : 'text-theme-textMuted hover:text-theme-text'
             }`}
           >
-            Proporsional Waktu
+            {lang === 'id' ? 'Proporsional Waktu' : 'Time-Proportional'}
           </button>
           <button
             type="button"
@@ -55,7 +59,7 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
                 : 'text-theme-textMuted hover:text-theme-text'
             }`}
           >
-            Hanya Bulan Terisi
+            {lang === 'id' ? 'Hanya Bulan Terisi' : 'Active Months Only'}
           </button>
         </div>
       </div>
@@ -135,18 +139,26 @@ export const TrendLineChart: React.FC<TrendLineChartProps> = ({ findings }) => {
           {isProportional ? (
             <>
               <CheckCircle2 className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71] shrink-0" />
-              <span>Sumbu X proporsional terhadap jarak waktu kalender nyata.</span>
+              <span>
+                {lang === 'id'
+                  ? 'Sumbu X proporsional terhadap jarak waktu kalender nyata.'
+                  : 'X-axis is proportional to real calendar time intervals.'}
+              </span>
             </>
           ) : (
             <>
               <AlertTriangle className="w-3.5 h-3.5 text-[#F5A524] shrink-0" />
-              <span>Sumbu X hanya menampilkan bulan yang memiliki temuan.</span>
+              <span>
+                {lang === 'id'
+                  ? 'Sumbu X hanya menampilkan bulan yang memiliki temuan.'
+                  : 'X-axis displays only months with recorded findings.'}
+              </span>
             </>
           )}
         </span>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#E27396]" />
-          <span>Titik: Jumlah Temuan</span>
+          <span>{lang === 'id' ? 'Titik: Jumlah Temuan' : 'Dot: Finding Count'}</span>
         </div>
       </div>
     </div>

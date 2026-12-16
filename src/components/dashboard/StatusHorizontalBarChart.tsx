@@ -13,6 +13,7 @@ import {
 import { calculateStatusSummary } from '../../lib/k3-calculations';
 import { K3Finding, StatusType } from '../../types/k3';
 import { useFilter } from '../../context/FilterContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface StatusHorizontalBarChartProps {
   findings: K3Finding[];
@@ -25,6 +26,7 @@ const STATUS_COLORS: Record<StatusType, string> = {
 };
 
 export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   const summary = calculateStatusSummary(findings);
   const { toggleStatus, filter } = useFilter();
 
@@ -56,9 +58,13 @@ export const StatusHorizontalBarChart: React.FC<StatusHorizontalBarChartProps> =
     <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm sm:text-base font-bold text-theme-text">Status Tindak Lanjut</h3>
+          <h3 className="text-sm sm:text-base font-bold text-theme-text">
+            {lang === 'id' ? 'Status Tindak Lanjut' : 'Follow-up Status'}
+          </h3>
           <p className="text-xs text-theme-textMuted">
-            Progres penyelesaian temuan (Klik batang untuk filter)
+            {lang === 'id'
+              ? 'Progres penyelesaian temuan (Klik batang untuk filter)'
+              : 'Resolution progress of findings (Click bar to filter)'}
           </p>
         </div>
       </div>

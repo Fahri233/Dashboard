@@ -5,9 +5,11 @@ import {
   TableProperties,
   Database,
   ShieldAlert,
+  ClipboardCheck,
   X
 } from 'lucide-react';
 import { useK3Data } from '../../context/K3DataContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { detectDataQualityAnomalies } from '../../lib/data-quality';
 import { K3Logo } from './K3Logo';
 
@@ -18,6 +20,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const { findings } = useK3Data();
+  const { lang } = useLanguage();
   const anomalies = detectDataQualityAnomalies(findings);
   const warningCount = anomalies.length;
 
@@ -35,24 +38,29 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const navItems = [
     {
       to: '/',
-      label: 'Dashboard',
+      label: lang === 'id' ? 'Dashboard' : 'Dashboard',
       icon: <LayoutDashboard className="w-4 h-4" />
     },
     {
       to: '/pengolahan',
-      label: 'Pengolahan Data',
+      label: lang === 'id' ? 'Pengolahan Data' : 'Data Processing',
       icon: <TableProperties className="w-4 h-4" />
     },
     {
       to: '/database',
-      label: 'Database (CRUD)',
+      label: lang === 'id' ? 'Database (CRUD)' : 'Database (CRUD)',
       icon: <Database className="w-4 h-4" />
     },
     {
       to: '/kualitas-data',
-      label: 'Kualitas Data',
+      label: lang === 'id' ? 'Kualitas Data' : 'Data Quality',
       icon: <ShieldAlert className="w-4 h-4" />,
       badge: warningCount > 0 ? warningCount : undefined
+    },
+    {
+      to: '/panduan',
+      label: lang === 'id' ? 'Pelaporan & Panduan' : 'Reporting & Guide',
+      icon: <ClipboardCheck className="w-4 h-4" />
     }
   ];
 
@@ -128,12 +136,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         {/* Footer info in sidebar */}
         <div className="p-4 border-t border-white/15 text-xs bg-[#2A6048] dark:bg-[#1B2A22]/70">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="font-medium text-white/80">Total Temuan</span>
+            <span className="font-medium text-white/80">
+              {lang === 'id' ? 'Total Temuan' : 'Total Findings'}
+            </span>
             <span className="font-bold text-white">{findings.length}</span>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-white/80">
             <span className="w-2 h-2 rounded-full bg-[#3FB68B] shrink-0" />
-            <span>Database Online</span>
+            <span>{lang === 'id' ? 'Database Online' : 'Database Online'}</span>
           </div>
         </div>
       </aside>

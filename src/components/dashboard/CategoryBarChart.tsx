@@ -13,6 +13,7 @@ import {
 import { calculateCategoryBreakdown } from '../../lib/k3-calculations';
 import { K3Finding, KategoriType } from '../../types/k3';
 import { useFilter } from '../../context/FilterContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface CategoryBarChartProps {
   findings: K3Finding[];
@@ -27,6 +28,7 @@ const CATEGORY_COLORS: Record<KategoriType, string> = {
 };
 
 export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   const data = calculateCategoryBreakdown(findings);
   const { toggleKategori, filter } = useFilter();
 
@@ -41,10 +43,12 @@ export const CategoryBarChart: React.FC<CategoryBarChartProps> = ({ findings }) 
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-sm sm:text-base font-bold text-theme-text">
-            Potensi Bahaya Berdasarkan Kategori
+            {lang === 'id' ? 'Potensi Bahaya Berdasarkan Kategori' : 'Hazard Potential by Category'}
           </h3>
           <p className="text-xs text-theme-textMuted">
-            Distribusi 5 kategori bahaya K3 (Klik batang untuk filter)
+            {lang === 'id'
+              ? 'Distribusi 5 kategori bahaya K3 (Klik batang untuk filter)'
+              : 'Distribution across 5 OHS hazard categories (Click bar to filter)'}
           </p>
         </div>
       </div>

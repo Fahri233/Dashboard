@@ -1,6 +1,7 @@
 import React, { useState, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { ToastProvider } from './context/ToastContext';
 import { FilterProvider } from './context/FilterContext';
 import { K3DataProvider } from './context/K3DataContext';
@@ -20,6 +21,9 @@ const DatabasePage = lazy(() =>
 const KualitasDataPage = lazy(() =>
   import('./pages/KualitasDataPage').then(module => ({ default: module.KualitasDataPage }))
 );
+const PanduanPelaporanPage = lazy(() =>
+  import('./pages/PanduanPelaporanPage').then(module => ({ default: module.PanduanPelaporanPage }))
+);
 
 const PageLoadingFallback: React.FC = () => (
   <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 space-y-3">
@@ -35,10 +39,11 @@ export const App: React.FC = () => {
 
   return (
     <ThemeProvider>
-      <ToastProvider>
-        <FilterProvider>
-          <K3DataProvider>
-            <BrowserRouter>
+      <LanguageProvider>
+        <ToastProvider>
+          <FilterProvider>
+            <K3DataProvider>
+              <BrowserRouter>
               <div className="min-h-screen flex flex-col bg-theme-base text-theme-text transition-colors">
                 {/* Header Banner */}
                 <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
@@ -57,6 +62,7 @@ export const App: React.FC = () => {
                           <Route path="/pengolahan" element={<PengolahanPage />} />
                           <Route path="/database" element={<DatabasePage />} />
                           <Route path="/kualitas-data" element={<KualitasDataPage />} />
+                          <Route path="/panduan" element={<PanduanPelaporanPage />} />
                           <Route path="*" element={<Navigate to="/" replace />} />
                         </Routes>
                       </Suspense>
@@ -73,10 +79,11 @@ export const App: React.FC = () => {
                   </main>
                 </div>
               </div>
-            </BrowserRouter>
-          </K3DataProvider>
-        </FilterProvider>
-      </ToastProvider>
+              </BrowserRouter>
+            </K3DataProvider>
+          </FilterProvider>
+        </ToastProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 };

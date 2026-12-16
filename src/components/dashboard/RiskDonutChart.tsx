@@ -10,6 +10,7 @@ import {
 import { calculateRiskBreakdown } from '../../lib/k3-calculations';
 import { K3Finding, TingkatRisikoType } from '../../types/k3';
 import { useFilter } from '../../context/FilterContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface RiskDonutChartProps {
   findings: K3Finding[];
@@ -22,6 +23,7 @@ const RISK_COLORS: Record<TingkatRisikoType, string> = {
 };
 
 export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   const data = calculateRiskBreakdown(findings);
   const { toggleTingkatRisiko, filter } = useFilter();
 
@@ -37,9 +39,13 @@ export const RiskDonutChart: React.FC<RiskDonutChartProps> = ({ findings }) => {
     <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm sm:text-base font-bold text-theme-text">Tingkat Risiko</h3>
+          <h3 className="text-sm sm:text-base font-bold text-theme-text">
+            {lang === 'id' ? 'Tingkat Risiko' : 'Risk Level'}
+          </h3>
           <p className="text-xs text-theme-textMuted">
-            Proporsi risiko Tinggi, Sedang, Rendah (Klik irisan untuk filter)
+            {lang === 'id'
+              ? 'Proporsi risiko Tinggi, Sedang, Rendah (Klik irisan untuk filter)'
+              : 'Proportion of High, Medium, Low risk (Click slice to filter)'}
           </p>
         </div>
       </div>

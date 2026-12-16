@@ -4,12 +4,14 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { K3Finding } from '../../types/k3';
 import { getRecentFindings } from '../../lib/k3-calculations';
 import { Badge } from '../common/Badge';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface RecentFindingsTableProps {
   findings: K3Finding[];
 }
 
 export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   const recentFindings = getRecentFindings(findings, 10);
 
   return (
@@ -19,11 +21,13 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
             <h3 className="text-sm sm:text-base font-bold text-theme-text uppercase tracking-wider">
-              Temuan Terbaru
+              {lang === 'id' ? 'Temuan Terbaru' : 'Recent Findings'}
             </h3>
           </div>
           <p className="text-xs text-theme-textMuted mt-0.5">
-            10 temuan terakhir (diurutkan dari tanggal paling baru, tanpa baris kosong)
+            {lang === 'id'
+              ? '10 temuan terakhir (diurutkan dari tanggal paling baru, tanpa baris kosong)'
+              : 'Latest 10 findings (sorted by newest date, no blank rows)'}
           </p>
         </div>
 
@@ -31,7 +35,7 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
           to="/database"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-theme-surface2 hover:bg-[#EA9AB2]/15 text-theme-text border border-theme-border transition-colors"
         >
-          <span>Lihat semua ({findings.length})</span>
+          <span>{lang === 'id' ? `Lihat semua (${findings.length})` : `View all (${findings.length})`}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>

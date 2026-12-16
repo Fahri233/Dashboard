@@ -4,12 +4,14 @@ import { Link } from 'react-router-dom';
 import { getAttentionFindings } from '../../lib/k3-calculations';
 import { K3Finding } from '../../types/k3';
 import { Badge } from '../common/Badge';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface AttentionPanelProps {
   findings: K3Finding[];
 }
 
 export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   const urgentFindings = getAttentionFindings(findings);
 
   if (urgentFindings.length === 0) {
@@ -22,14 +24,16 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
         <div className="flex items-center gap-2 text-[#A61B20] dark:text-[#FF8A8E]">
           <AlertTriangle className="w-4 h-4 shrink-0 text-[#A61B20] dark:text-[#FF8A8E]" />
           <h3 className="text-xs sm:text-sm font-bold tracking-tight uppercase">
-            Perlu Perhatian ({urgentFindings.length} Temuan Risiko Tinggi Belum Selesai)
+            {lang === 'id'
+              ? `Perlu Perhatian (${urgentFindings.length} Temuan Risiko Tinggi Belum Selesai)`
+              : `Needs Attention (${urgentFindings.length} Unresolved High-Risk Findings)`}
           </h3>
         </div>
         <Link
           to="/database"
           className="text-xs font-semibold text-[#A61B20] dark:text-[#FF8A8E] hover:underline flex items-center gap-1"
         >
-          <span>Kelola di Database</span>
+          <span>{lang === 'id' ? 'Kelola di Database' : 'Manage in Database'}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>

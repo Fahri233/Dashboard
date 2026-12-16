@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Printer, Sun, Moon, RotateCcw, Menu, Download, Share } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useK3Data } from '../../context/K3DataContext';
 import { useToast } from '../../context/ToastContext';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
@@ -15,6 +16,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const { theme, toggleTheme } = useTheme();
+  const { lang, setLang } = useLanguage();
   const { resetToSeed } = useK3Data();
   const { showToast } = useToast();
   const { canInstall, promptInstall } = usePwaInstall();
@@ -80,13 +82,43 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
 
         {/* Right: Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 no-print">
+          {/* Bilingual Toggle (ID / EN) */}
+          <div
+            className="inline-flex items-center rounded-lg border border-[#EA9AB2] dark:border-[#6D9F71] bg-white/80 dark:bg-theme-surface2 p-0.5 text-[11px] font-semibold"
+            role="group"
+            aria-label={lang === 'id' ? 'Pilih Bahasa' : 'Select Language'}
+          >
+            <button
+              type="button"
+              onClick={() => setLang('id')}
+              className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
+                lang === 'id'
+                  ? 'bg-[#337357] text-white'
+                  : 'text-[#337357] dark:text-white/80 hover:bg-[#EA9AB2]/20'
+              }`}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-[#337357] text-white'
+                  : 'text-[#337357] dark:text-white/80 hover:bg-[#EA9AB2]/20'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           {/* Install PWA Button (only visible when installable and not already standalone) */}
           {canInstall && (
             <Button
               variant="secondary"
               size="sm"
               onClick={handleInstallClick}
-              title="Pasang sebagai Aplikasi (PWA)"
+              title={lang === 'id' ? 'Pasang sebagai Aplikasi (PWA)' : 'Install as App (PWA)'}
               icon={<Download className="w-3.5 h-3.5" />}
             >
               <span className="hidden lg:inline">Install App</span>
@@ -98,10 +130,10 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             variant="accent"
             size="sm"
             onClick={() => setIsResetModalOpen(true)}
-            title="Reset ke Data Excel Asli"
+            title={lang === 'id' ? 'Reset ke Data Excel Asli' : 'Reset to Original Excel Data'}
             icon={<RotateCcw className="w-3.5 h-3.5" />}
           >
-            <span className="hidden md:inline">Reset ke Excel</span>
+            <span className="hidden md:inline">{lang === 'id' ? 'Reset ke Excel' : 'Reset Excel'}</span>
           </Button>
 
           {/* Print / PDF Button (Primary #337357) */}
@@ -109,10 +141,10 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             variant="primary"
             size="sm"
             onClick={handlePrint}
-            title="Cetak atau Simpan PDF"
+            title={lang === 'id' ? 'Cetak atau Simpan PDF' : 'Print or Save PDF'}
             icon={<Printer className="w-3.5 h-3.5" />}
           >
-            <span className="hidden sm:inline">Cetak / PDF</span>
+            <span className="hidden sm:inline">{lang === 'id' ? 'Cetak / PDF' : 'Print / PDF'}</span>
           </Button>
 
           {/* Theme Toggle */}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Filter, RotateCcw, Calendar, ChevronDown, ChevronUp } from 'lucide-react';
 import { useFilter } from '../../context/FilterContext';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   VALID_LOKASI,
   VALID_KATEGORI,
@@ -25,6 +26,7 @@ export const FilterSection: React.FC = () => {
     isFilterActive
   } = useFilter();
 
+  const { lang } = useLanguage();
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   return (
@@ -34,11 +36,11 @@ export const FilterSection: React.FC = () => {
         <div className="flex items-center gap-2 text-theme-text">
           <Filter className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
           <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider">
-            Filter Data (Slicer)
+            {lang === 'id' ? 'Filter Data (Slicer)' : 'Data Filter (Slicer)'}
           </h2>
           {isFilterActive && (
             <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-[#E27396] text-[#1B2A22]">
-              Aktif
+              {lang === 'id' ? 'Aktif' : 'Active'}
             </span>
           )}
         </div>
@@ -49,7 +51,7 @@ export const FilterSection: React.FC = () => {
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-theme-surface2 text-theme-text hover:bg-theme-surface2/80 border border-theme-border transition-colors cursor-pointer focus:ring-2 focus:ring-[#E27396]"
           >
             <Calendar className="w-3.5 h-3.5 text-theme-textMuted" />
-            <span>Rentang Tanggal</span>
+            <span>{lang === 'id' ? 'Rentang Tanggal' : 'Date Range'}</span>
             {showDatePicker ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
 
@@ -104,7 +106,7 @@ export const FilterSection: React.FC = () => {
         {/* Grup 1: Lokasi */}
         <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
           <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
-            Lokasi ({filter.lokasi.length}/{VALID_LOKASI.length})
+            {lang === 'id' ? 'Lokasi' : 'Location'} ({filter.lokasi.length}/{VALID_LOKASI.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
             {VALID_LOKASI.map((loc: LokasiType) => {
@@ -129,7 +131,7 @@ export const FilterSection: React.FC = () => {
         {/* Grup 2: Kategori */}
         <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
           <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
-            Kategori ({filter.kategori.length}/{VALID_KATEGORI.length})
+            {lang === 'id' ? 'Kategori' : 'Category'} ({filter.kategori.length}/{VALID_KATEGORI.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
             {VALID_KATEGORI.map((kat: KategoriType) => {
@@ -167,7 +169,7 @@ export const FilterSection: React.FC = () => {
         {/* Grup 3: Tingkat Risiko */}
         <div className="bg-theme-surface2/50 p-3 rounded-lg border border-theme-border">
           <div className="text-[11px] font-semibold text-theme-textMuted mb-2">
-            Tingkat Risiko ({filter.tingkatRisiko.length}/{VALID_TINGKAT_RISIKO.length})
+            {lang === 'id' ? 'Tingkat Risiko' : 'Risk Level'} ({filter.tingkatRisiko.length}/{VALID_TINGKAT_RISIKO.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
             {VALID_TINGKAT_RISIKO.map((risk: TingkatRisikoType) => {
