@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Printer, Sun, Moon, RotateCcw, Menu, Download, Share } from 'lucide-react';
+import { Printer, Sun, Moon, RotateCcw, Menu, Download, Share, Lock, LogOut } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
 import { useK3Data } from '../../context/K3DataContext';
 import { useToast } from '../../context/ToastContext';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
@@ -17,6 +18,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang } = useLanguage();
+  const { isAdmin, openLoginModal, logoutAdmin } = useAuth();
   const { resetToSeed } = useK3Data();
   const { showToast } = useToast();
   const { canInstall, promptInstall } = usePwaInstall();
@@ -125,16 +127,47 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             </Button>
           )}
 
-          {/* Reset to Excel Button (Accent #E27396) */}
-          <Button
-            variant="accent"
-            size="sm"
-            onClick={() => setIsResetModalOpen(true)}
-            title={lang === 'id' ? 'Reset ke Data Excel Asli' : 'Reset to Original Excel Data'}
-            icon={<RotateCcw className="w-3.5 h-3.5" />}
-          >
-            <span className="hidden md:inline">{lang === 'id' ? 'Reset ke Excel' : 'Reset Excel'}</span>
-          </Button>
+          {/* Admin Login / Logout Button */}
+          {isAdmin ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={async () => {
+                await logoutAdmin();
+                showToast(
+                  lang === 'id' ? 'Keluar dari Mode Admin (Hanya Lihat).' : 'Signed out to Viewer mode.',
+                  'info'
+                );
+              }}
+              title={lang === 'id' ? 'Keluar dari Mode Admin' : 'Sign out of Admin mode'}
+              icon={<LogOut className="w-3.5 h-3.5" />}
+            >
+              <span className="hidden md:inline">{lang === 'id' ? 'Keluar Admin' : 'Logout Admin'}</span>
+            </Button>
+          ) : (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={openLoginModal}
+              title={lang === 'id' ? 'Masuk Mode Admin untuk Edit/CRUD' : 'Sign in as Admin for Edit/CRUD'}
+              icon={<Lock className="w-3.5 h-3.5" />}
+            >
+              <span className="hidden md:inline">{lang === 'id' ? 'Masuk Admin' : 'Admin Login'}</span>
+            </Button>
+          )}
+
+          {/* Reset to Excel Button (Admin only) */}
+          {isAdmin && (
+            <Button
+              variant="accent"
+              size="sm"
+              onClick={() => setIsResetModalOpen(true)}
+              title={lang === 'id' ? 'Reset ke Data Excel Asli' : 'Reset to Original Excel Data'}
+              icon={<RotateCcw className="w-3.5 h-3.5" />}
+            >
+              <span className="hidden md:inline">{lang === 'id' ? 'Reset ke Excel' : 'Reset Excel'}</span>
+            </Button>
+          )}
 
           {/* Print / PDF Button (Primary #337357) */}
           <Button

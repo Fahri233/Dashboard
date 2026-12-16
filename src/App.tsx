@@ -2,11 +2,13 @@ import React, { useState, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
+import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { FilterProvider } from './context/FilterContext';
 import { K3DataProvider } from './context/K3DataContext';
 import { Header } from './components/common/Header';
 import { Sidebar } from './components/common/Sidebar';
+import { AdminLoginModal } from './components/common/AdminLoginModal';
 
 // Code Splitting (Lazy Loading) untuk merampingkan ukuran bundle awal
 const DashboardPage = lazy(() =>
@@ -41,12 +43,14 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <LanguageProvider>
         <ToastProvider>
-          <FilterProvider>
-            <K3DataProvider>
-              <BrowserRouter>
-              <div className="min-h-screen flex flex-col bg-theme-base text-theme-text transition-colors">
-                {/* Header Banner */}
-                <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
+          <AuthProvider>
+            <FilterProvider>
+              <K3DataProvider>
+                <BrowserRouter>
+                <div className="min-h-screen flex flex-col bg-theme-base text-theme-text transition-colors">
+                  {/* Header Banner */}
+                  <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
+                  <AdminLoginModal />
 
                 {/* Main Content Area with Sidebar - full desktop width */}
                 <div className="flex-1 flex w-full">
@@ -82,9 +86,10 @@ export const App: React.FC = () => {
               </BrowserRouter>
             </K3DataProvider>
           </FilterProvider>
-        </ToastProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+        </AuthProvider>
+      </ToastProvider>
+    </LanguageProvider>
+  </ThemeProvider>
   );
 };
 

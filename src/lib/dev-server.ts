@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import type { Plugin } from 'vite';
 import { loadEnv } from 'vite';
 import { createClient } from '@libsql/client/web';
@@ -38,6 +39,35 @@ export function tursoApiDevPlugin(): Plugin {
       const env = loadEnv('development', process.cwd(), '');
       const url = env.TURSO_DATABASE_URL || DEFAULT_URL;
       const authToken = env.TURSO_AUTH_TOKEN || DEFAULT_AUTH_TOKEN;
+      const adminPassword = env.ADMIN_PASSWORD || 'sigap-k3-2026';
+      const authSecret = env.AUTH_SECRET || 'sigap-k3-hmac-secret-tegalrejo-2026';
+      const SESSION_COOKIE = 'sigap_k3_session';
+      const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+
+      const verifyDevAdmin = (cookieHeader?: string) => {
+        if (!cookieHeader) return false;
+        let token = '';
+        for (const part of cookieHeader.split(';')) {
+          const idx = part.indexOf('=');
+          if (idx > 0 && part.slice(0, idx).trim() === SESSION_COOKIE) {
+            token = decodeURIComponent(part.slice(idx + 1).trim());
+            break;
+          }
+        }
+        const parts = token.split('.');
+        if (parts.length !== 2) return false;
+        const [data, sig] = parts;
+        const expected = crypto.createHmac('sha256', authSecret).update(data).digest('base64url');
+        const sigBuf = Buffer.from(sig);
+        const expBuf = Buffer.from(expected);
+        if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return false;
+        try {
+          const parsed = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+          return parsed.role === 'admin' && typeof parsed.exp === 'number' && parsed.exp > Date.now();
+        } catch {
+          return false;
+        }
+      };
 
       const db = createClient({
         url,
@@ -75,6 +105,42 @@ export function tursoApiDevPlugin(): Plugin {
           });
 
         try {
+          // Route: /api/auth
+          if (pathname === '/api/auth') {
+            res.setHeader('Cache-Control', 'no-store');
+            if (req.method === 'GET') {
+              return verifyDevAdmin(req.headers.cookie)
+                ? sendJson(200, { authenticated: true, role: 'admin' })
+                : sendJson(200, { authenticated: false, role: 'viewer' });
+            }
+            if (req.method === 'DELETE') {
+              res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+              return sendJson(200, { authenticated: false, role: 'viewer' });
+            }
+            if (req.method === 'POST') {
+              const body = await parseBody();
+              if (body.action === 'logout') {
+                res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+                return sendJson(200, { authenticated: false, role: 'viewer' });
+              }
+              const input = String(body.password || '');
+              const h1 = crypto.createHash('sha256').update(adminPassword).digest();
+              const h2 = crypto.createHash('sha256').update(input).digest();
+              if (!input || !crypto.timingSafeEqual(h1, h2)) {
+                return sendJson(401, { error: 'Sandi Admin tidak sesuai.' });
+              }
+              const data = Buffer.from(
+                JSON.stringify({ role: 'admin', exp: Date.now() + SESSION_MAX_AGE * 1000 })
+              ).toString('base64url');
+              const sig = crypto.createHmac('sha256', authSecret).update(data).digest('base64url');
+              res.setHeader(
+                'Set-Cookie',
+                `${SESSION_COOKIE}=${encodeURIComponent(`${data}.${sig}`)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}`
+              );
+              return sendJson(200, { authenticated: true, role: 'admin' });
+            }
+          }
+
           // Route: /api/init
           if (pathname === '/api/init') {
             const countRes = await db.execute('SELECT COUNT(*) as count FROM findings');
@@ -83,6 +149,9 @@ export function tursoApiDevPlugin(): Plugin {
 
           // Route: /api/reset
           if ((pathname === '/api/findings/reset' || pathname === '/api/reset') && req.method === 'POST') {
+            if (!verifyDevAdmin(req.headers.cookie)) {
+              return sendJson(401, { error: 'Akses ditolak. Masuk sebagai Admin terlebih dahulu.' });
+            }
             await db.execute('DELETE FROM findings');
             const statements = (seedData as K3Finding[]).map(item => ({
               sql: `INSERT INTO findings (
@@ -133,6 +202,9 @@ export function tursoApiDevPlugin(): Plugin {
             }
 
             if (req.method === 'POST') {
+              if (!verifyDevAdmin(req.headers.cookie)) {
+                return sendJson(401, { error: 'Akses ditolak. Masuk sebagai Admin terlebih dahulu.' });
+              }
               const item = await parseBody();
               const maxRes = await db.execute('SELECT MAX(no) as max_no FROM findings');
               const maxNo = Number(maxRes.rows[0]?.max_no || 0);
@@ -172,6 +244,9 @@ export function tursoApiDevPlugin(): Plugin {
             }
 
             if (req.method === 'PUT') {
+              if (!verifyDevAdmin(req.headers.cookie)) {
+                return sendJson(401, { error: 'Akses ditolak. Masuk sebagai Admin terlebih dahulu.' });
+              }
               const item = await parseBody();
               const idToUpdate = targetId || item?.id;
               if (!idToUpdate) return sendJson(400, { error: 'ID diperlukan' });
@@ -211,6 +286,9 @@ export function tursoApiDevPlugin(): Plugin {
             }
 
             if (req.method === 'DELETE') {
+              if (!verifyDevAdmin(req.headers.cookie)) {
+                return sendJson(401, { error: 'Akses ditolak. Masuk sebagai Admin terlebih dahulu.' });
+              }
               const item = await parseBody();
               const idToDelete = targetId || item?.id;
               if (!idToDelete) return sendJson(400, { error: 'ID diperlukan' });

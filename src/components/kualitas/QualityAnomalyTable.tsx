@@ -5,10 +5,12 @@ import {
   Info,
   CheckCircle,
   Wrench,
-  Sparkles
+  Sparkles,
+  Lock
 } from 'lucide-react';
 import { detectDataQualityAnomalies } from '../../lib/data-quality';
 import { useK3Data } from '../../context/K3DataContext';
+import { useAuth } from '../../context/AuthContext';
 import { K3Finding, QualityAnomaly } from '../../types/k3';
 import { FindingFormModal } from '../database/FindingFormModal';
 import { Button } from '../common/Button';
@@ -16,6 +18,7 @@ import { useToast } from '../../context/ToastContext';
 
 export const QualityAnomalyTable: React.FC = () => {
   const { findings, updateFinding } = useK3Data();
+  const { isAdmin, openLoginModal } = useAuth();
   const { showToast } = useToast();
   const anomalies = detectDataQualityAnomalies(findings);
 
@@ -178,14 +181,26 @@ export const QualityAnomalyTable: React.FC = () => {
                     </td>
 
                     <td className="py-3 px-4 text-center whitespace-nowrap">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        icon={<Wrench className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />}
-                        onClick={() => handleFix(anom)}
-                      >
-                        Perbaiki
-                      </Button>
+                      {isAdmin ? (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          icon={<Wrench className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />}
+                          onClick={() => handleFix(anom)}
+                        >
+                          Perbaiki
+                        </Button>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          icon={<Lock className="w-3.5 h-3.5 text-theme-textMuted" />}
+                          onClick={openLoginModal}
+                          title="Masuk sebagai Admin untuk memperbaiki data"
+                        >
+                          Admin
+                        </Button>
+                      )}
                     </td>
                   </tr>
                 ))

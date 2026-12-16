@@ -14,7 +14,8 @@ import {
   Trash2,
   ChevronLeft,
   ChevronRight,
-  Filter
+  Filter,
+  Lock
 } from 'lucide-react';
 import { K3Finding } from '../../types/k3';
 import { Badge } from '../common/Badge';
@@ -24,6 +25,8 @@ import { FindingFormModal } from './FindingFormModal';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
 import { exportToExcel, exportToCSV, parseUploadedExcel, fetchLatestFindingsForExport } from '../../lib/excel-export';
 import { useK3Data } from '../../context/K3DataContext';
+import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 
 type SortField = keyof K3Finding;
@@ -41,6 +44,8 @@ export const DataTable: React.FC = () => {
     isLoading
   } = useK3Data();
   const { showToast } = useToast();
+  const { isAdmin, openLoginModal } = useAuth();
+  const { lang } = useLanguage();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isExportingExcel, setIsExportingExcel] = useState(false);
@@ -269,6 +274,23 @@ export const DataTable: React.FC = () => {
         className="hidden"
       />
 
+      {/* Read-Only Mode Banner for Viewer */}
+      {!isAdmin && (
+        <div className="bg-theme-surface rounded-xl px-4 py-3 border border-theme-border flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 text-theme-textMuted">
+            <Lock className="w-4 h-4 text-[#E27396] shrink-0" />
+            <span>
+              {lang === 'id'
+                ? 'Mode Pengguna (Hanya Lihat). Anda dapat mencari, memfilter, dan mengekspor data. Masuk sebagai Admin untuk menambah, mengedit, atau menghapus data.'
+                : 'Viewer Mode (Read-Only). You can search, filter, and export data. Sign in as Admin to create, edit, or delete records.'}
+            </span>
+          </div>
+          <Button variant="accent" size="sm" icon={<Lock className="w-3.5 h-3.5" />} onClick={openLoginModal}>
+            {lang === 'id' ? 'Masuk Admin' : 'Admin Login'}
+          </Button>
+        </div>
+      )}
+
       {/* Top Action Toolbar */}
       <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle flex flex-wrap items-center justify-between gap-3">
         {/* Search Input */}
@@ -288,27 +310,31 @@ export const DataTable: React.FC = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="accent"
-            size="sm"
-            icon={<Plus className="w-4 h-4" />}
-            onClick={() => {
-              setEditingFinding(null);
-              setIsFormOpen(true);
-            }}
-          >
-            Tambah Temuan
-          </Button>
+          {isAdmin && (
+            <>
+              <Button
+                variant="accent"
+                size="sm"
+                icon={<Plus className="w-4 h-4" />}
+                onClick={() => {
+                  setEditingFinding(null);
+                  setIsFormOpen(true);
+                }}
+              >
+                Tambah Temuan
+              </Button>
 
-          <Button
-            variant="secondary"
-            size="sm"
-            icon={<Upload className="w-4 h-4 text-[#3FB68B]" />}
-            onClick={() => fileInputRef.current?.click()}
-            title="Import data dari file .xlsx"
-          >
-            Import Excel
-          </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={<Upload className="w-4 h-4 text-[#3FB68B]" />}
+                onClick={() => fileInputRef.current?.click()}
+                title="Import data dari file .xlsx"
+              >
+                Import Excel
+              </Button>
+            </>
+          )}
 
           <Button
             variant="secondary"
@@ -342,15 +368,17 @@ export const DataTable: React.FC = () => {
             {isRefreshing ? 'Menyinkronkan...' : 'Segarkan'}
           </Button>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={<RotateCcw className="w-3.5 h-3.5 text-theme-textMuted" />}
-            onClick={() => setIsResetModalOpen(true)}
-            title="Reset ke Data Excel Asli"
-          >
-            Reset
-          </Button>
+          {isAdmin && (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<RotateCcw className="w-3.5 h-3.5 text-theme-textMuted" />}
+              onClick={() => setIsResetModalOpen(true)}
+              title="Reset ke Data Excel Asli"
+            >
+              Reset
+            </Button>
+          )}
         </div>
       </div>
 
@@ -544,14 +572,14 @@ export const DataTable: React.FC = () => {
                   </div>
                 </th>
 
-                <th className="py-2.5 px-2.5 text-center">Aksi</th>
+                {isAdmin && <th className="py-2.5 px-2.5 text-center">Aksi</th>}
               </tr>
             </thead>
 
             <tbody className="divide-y divide-theme-borderSubtle">
               {isLoading ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-theme-textMuted">
+                  <td colSpan={isAdmin ? 11 : 10} className="py-12 text-center text-theme-textMuted">
                     <div className="flex items-center justify-center gap-2">
                       <div className="w-5 h-5 border-2 border-[#337357] dark:border-[#6D9F71] border-t-transparent rounded-full animate-spin" />
                       <span>Memuat data dari database...</span>
@@ -560,7 +588,7 @@ export const DataTable: React.FC = () => {
                 </tr>
               ) : paginatedData.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-theme-textMuted">
+                  <td colSpan={isAdmin ? 11 : 10} className="py-12 text-center text-theme-textMuted">
                     Tidak ada data temuan yang cocok.
                   </td>
                 </tr>
@@ -610,31 +638,33 @@ export const DataTable: React.FC = () => {
                       {f.keterangan}
                     </td>
 
-                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                      <div className="flex items-center justify-center gap-1">
-                        <button
-                          onClick={() => {
-                            setEditingFinding(f);
-                            setIsFormOpen(true);
-                          }}
-                          className="p-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#6D9F71] hover:bg-[#6D9F71]/15 rounded-lg transition-colors cursor-pointer"
-                          title="Edit"
-                        >
-                          <Edit2 className="w-3.5 h-3.5" />
-                        </button>
+                    {isAdmin && (
+                      <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
+                        <div className="flex items-center justify-center gap-1">
+                          <button
+                            onClick={() => {
+                              setEditingFinding(f);
+                              setIsFormOpen(true);
+                            }}
+                            className="p-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#6D9F71] hover:bg-[#6D9F71]/15 rounded-lg transition-colors cursor-pointer"
+                            title="Edit"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                          </button>
 
-                        <button
-                          onClick={() => {
-                            setDeletingFinding(f);
-                            setIsDeleteOpen(true);
-                          }}
-                          className="p-1.5 text-theme-textMuted hover:text-[#E5484D] hover:bg-[#E5484D]/10 rounded-lg transition-colors cursor-pointer"
-                          title="Hapus"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </td>
+                          <button
+                            onClick={() => {
+                              setDeletingFinding(f);
+                              setIsDeleteOpen(true);
+                            }}
+                            className="p-1.5 text-theme-textMuted hover:text-[#E5484D] hover:bg-[#E5484D]/10 rounded-lg transition-colors cursor-pointer"
+                            title="Hapus"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    )}
                   </tr>
                 ))
               )}

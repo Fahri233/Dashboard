@@ -49,7 +49,9 @@ async function apiFetch<T>(url: string, options?: RequestInit): Promise<T> {
   }
 
   if (!res.ok || json.error) {
-    throw new Error(json.error || `HTTP ${res.status}`);
+    const err: any = new Error(json.error || `HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
   }
   return json as T;
 }
@@ -114,6 +116,7 @@ export const K3DataProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setFindings(prev => [...prev.filter(f => f.id !== saved.id), saved]);
         return saved;
       } catch (apiErr: any) {
+        if (apiErr?.status === 401) throw apiErr;
         console.warn('API POST gagal, menerapkan update optimistik lokal:', apiErr);
         setFindings(prev => [...prev, newFinding]);
         return newFinding;
@@ -131,6 +134,7 @@ export const K3DataProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const saved = json.data || updated;
       setFindings(prev => prev.map(f => (f.id === updated.id || f.no === updated.no ? saved : f)));
     } catch (apiErr: any) {
+      if (apiErr?.status === 401) throw apiErr;
       console.warn('API PUT gagal, menerapkan update optimistik lokal:', apiErr);
       setFindings(prev => prev.map(f => (f.id === updated.id || f.no === updated.no ? updated : f)));
     }
@@ -141,6 +145,7 @@ export const K3DataProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       await apiFetch(`${API_BASE}/findings?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
       setFindings(prev => prev.filter(f => f.id !== id && String(f.no) !== id));
     } catch (apiErr: any) {
+      if (apiErr?.status === 401) throw apiErr;
       console.warn('API DELETE gagal, menerapkan update optimistik lokal:', apiErr);
       setFindings(prev => prev.filter(f => f.id !== id && String(f.no) !== id));
     }
@@ -154,9 +159,10 @@ export const K3DataProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       await apiFetch(`${API_BASE}/reset`, { method: 'POST' });
       await refetch();
     } catch (apiErr: any) {
+      setIsLoading(false);
+      if (apiErr?.status === 401) throw apiErr;
       console.warn('API /api/reset gagal, menggunakan seed statis lokal:', apiErr);
       setFindings(seedData as K3Finding[]);
-      setIsLoading(false);
     }
   }, [refetch]);
 
