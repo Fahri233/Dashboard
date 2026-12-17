@@ -85,7 +85,7 @@ export const App: React.FC = () => {
                         className="inline-flex items-center gap-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#EA9AB2] font-medium transition-colors cursor-pointer"
                       >
                         <Info className="w-3.5 h-3.5" />
-                        <span>Info Sistem &amp; Glosarium (ID–EN)</span>
+                        <span>Alur Kerja &amp; Glosarium (ID–EN)</span>
                       </button>
                     </footer>
                     <SystemInfoModal
