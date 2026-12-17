@@ -5,7 +5,7 @@ import {
   TableProperties,
   Database,
   ShieldAlert,
-  ClipboardCheck,
+  BookOpenCheck,
   X
 } from 'lucide-react';
 import { useK3Data } from '../../context/K3DataContext';
@@ -58,9 +58,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       badge: warningCount > 0 ? warningCount : undefined
     },
     {
-      to: '/panduan',
-      label: lang === 'id' ? 'Pelaporan & Panduan' : 'Reporting & Guide',
-      icon: <ClipboardCheck className="w-4 h-4" />
+      to: '/kodifikasi',
+      label: lang === 'id' ? 'Kodifikasi ICD' : 'ICD Coding',
+      icon: <BookOpenCheck className="w-4 h-4" />
     }
   ];
 

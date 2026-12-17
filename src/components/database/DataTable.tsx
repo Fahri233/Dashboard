@@ -15,12 +15,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Filter,
-  Lock
+  Lock,
+  MessageSquareText
 } from 'lucide-react';
 import { K3Finding } from '../../types/k3';
 import { Badge } from '../common/Badge';
 import { Button } from '../common/Button';
 import { ConfirmModal } from '../common/ConfirmModal';
+import { SbarModal } from '../common/SbarModal';
 import { FindingFormModal } from './FindingFormModal';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
 import { exportToExcel, exportToCSV, parseUploadedExcel, fetchLatestFindingsForExport } from '../../lib/excel-export';
@@ -76,6 +78,7 @@ export const DataTable: React.FC = () => {
   const [editingFinding, setEditingFinding] = useState<K3Finding | null>(null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [deletingFinding, setDeletingFinding] = useState<K3Finding | null>(null);
+  const [sbarFinding, setSbarFinding] = useState<K3Finding | null>(null);
 
   // File input ref for Excel import
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -572,14 +575,14 @@ export const DataTable: React.FC = () => {
                   </div>
                 </th>
 
-                {isAdmin && <th className="py-2.5 px-2.5 text-center">Aksi</th>}
+                <th className="py-2.5 px-2.5 text-center">Aksi</th>
               </tr>
             </thead>
 
             <tbody className="divide-y divide-theme-borderSubtle">
               {isLoading ? (
                 <tr>
-                  <td colSpan={isAdmin ? 11 : 10} className="py-12 text-center text-theme-textMuted">
+                  <td colSpan={11} className="py-12 text-center text-theme-textMuted">
                     <div className="flex items-center justify-center gap-2">
                       <div className="w-5 h-5 border-2 border-[#337357] dark:border-[#6D9F71] border-t-transparent rounded-full animate-spin" />
                       <span>Memuat data dari database...</span>
@@ -588,7 +591,7 @@ export const DataTable: React.FC = () => {
                 </tr>
               ) : paginatedData.length === 0 ? (
                 <tr>
-                  <td colSpan={isAdmin ? 11 : 10} className="py-12 text-center text-theme-textMuted">
+                  <td colSpan={11} className="py-12 text-center text-theme-textMuted">
                     Tidak ada data temuan yang cocok.
                   </td>
                 </tr>
@@ -638,33 +641,44 @@ export const DataTable: React.FC = () => {
                       {f.keterangan}
                     </td>
 
-                    {isAdmin && (
-                      <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                        <div className="flex items-center justify-center gap-1">
-                          <button
-                            onClick={() => {
-                              setEditingFinding(f);
-                              setIsFormOpen(true);
-                            }}
-                            className="p-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#6D9F71] hover:bg-[#6D9F71]/15 rounded-lg transition-colors cursor-pointer"
-                            title="Edit"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </button>
+                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
+                      <div className="flex items-center justify-center gap-1">
+                        <button
+                          onClick={() => setSbarFinding(f)}
+                          className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#337357] dark:text-[#EA9AB2] hover:bg-[#337357] hover:text-white rounded-md border border-theme-border transition-colors cursor-pointer"
+                          title={lang === 'id' ? 'Buat Laporan SBAR' : 'Create SBAR Report'}
+                        >
+                          <MessageSquareText className="w-3 h-3" />
+                          <span>SBAR</span>
+                        </button>
 
-                          <button
-                            onClick={() => {
-                              setDeletingFinding(f);
-                              setIsDeleteOpen(true);
-                            }}
-                            className="p-1.5 text-theme-textMuted hover:text-[#E5484D] hover:bg-[#E5484D]/10 rounded-lg transition-colors cursor-pointer"
-                            title="Hapus"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    )}
+                        {isAdmin && (
+                          <>
+                            <button
+                              onClick={() => {
+                                setEditingFinding(f);
+                                setIsFormOpen(true);
+                              }}
+                              className="p-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#6D9F71] hover:bg-[#6D9F71]/15 rounded-lg transition-colors cursor-pointer"
+                              title="Edit"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                            </button>
+
+                            <button
+                              onClick={() => {
+                                setDeletingFinding(f);
+                                setIsDeleteOpen(true);
+                              }}
+                              className="p-1.5 text-theme-textMuted hover:text-[#E5484D] hover:bg-[#E5484D]/10 rounded-lg transition-colors cursor-pointer"
+                              title="Hapus"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </td>
                   </tr>
                 ))
               )}
@@ -793,6 +807,13 @@ export const DataTable: React.FC = () => {
           onClose={() => setImportPending(null)}
         />
       )}
+
+      {/* Contextual SBAR Report Modal */}
+      <SbarModal
+        isOpen={!!sbarFinding}
+        onClose={() => setSbarFinding(null)}
+        finding={sbarFinding}
+      />
     </div>
   );
 };

@@ -9,6 +9,8 @@ import { K3DataProvider } from './context/K3DataContext';
 import { Header } from './components/common/Header';
 import { Sidebar } from './components/common/Sidebar';
 import { AdminLoginModal } from './components/common/AdminLoginModal';
+import { SystemInfoModal } from './components/common/SystemInfoModal';
+import { Info } from 'lucide-react';
 
 // Code Splitting (Lazy Loading) untuk merampingkan ukuran bundle awal
 const DashboardPage = lazy(() =>
@@ -23,8 +25,8 @@ const DatabasePage = lazy(() =>
 const KualitasDataPage = lazy(() =>
   import('./pages/KualitasDataPage').then(module => ({ default: module.KualitasDataPage }))
 );
-const PanduanPelaporanPage = lazy(() =>
-  import('./pages/PanduanPelaporanPage').then(module => ({ default: module.PanduanPelaporanPage }))
+const KodifikasiIcdPage = lazy(() =>
+  import('./pages/KodifikasiIcdPage').then(module => ({ default: module.KodifikasiIcdPage }))
 );
 
 const PageLoadingFallback: React.FC = () => (
@@ -38,6 +40,7 @@ const PageLoadingFallback: React.FC = () => (
 
 export const App: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSystemInfoOpen, setIsSystemInfoOpen] = useState(false);
 
   return (
     <ThemeProvider>
@@ -66,7 +69,7 @@ export const App: React.FC = () => {
                           <Route path="/pengolahan" element={<PengolahanPage />} />
                           <Route path="/database" element={<DatabasePage />} />
                           <Route path="/kualitas-data" element={<KualitasDataPage />} />
-                          <Route path="/panduan" element={<PanduanPelaporanPage />} />
+                          <Route path="/kodifikasi" element={<KodifikasiIcdPage />} />
                           <Route path="*" element={<Navigate to="/" replace />} />
                         </Routes>
                       </Suspense>
@@ -74,12 +77,21 @@ export const App: React.FC = () => {
 
                     <footer className="mt-8 pt-4 border-t border-theme-borderSubtle flex flex-wrap items-center justify-between gap-2 text-xs text-theme-textSubtle no-print">
                       <span className="font-medium text-theme-textMuted">
-                        K3 Safety Monitoring — Puskesmas Tegalrejo
+                        SIGAP K3 — Puskesmas Tegalrejo
                       </span>
-                      <span>
-                        Occupational Safety Risk Dashboard
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setIsSystemInfoOpen(true)}
+                        className="inline-flex items-center gap-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#EA9AB2] font-medium transition-colors cursor-pointer"
+                      >
+                        <Info className="w-3.5 h-3.5" />
+                        <span>Info Sistem &amp; Glosarium (ID–EN)</span>
+                      </button>
                     </footer>
+                    <SystemInfoModal
+                      isOpen={isSystemInfoOpen}
+                      onClose={() => setIsSystemInfoOpen(false)}
+                    />
                   </main>
                 </div>
               </div>

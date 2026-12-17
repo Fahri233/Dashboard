@@ -1,9 +1,10 @@
-import React from 'react';
-import { AlertTriangle, Clock, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { AlertTriangle, Clock, ArrowRight, MessageSquareText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getAttentionFindings } from '../../lib/k3-calculations';
 import { K3Finding } from '../../types/k3';
 import { Badge } from '../common/Badge';
+import { SbarModal } from '../common/SbarModal';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface AttentionPanelProps {
@@ -12,6 +13,7 @@ interface AttentionPanelProps {
 
 export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
   const { lang } = useLanguage();
+  const [sbarFinding, setSbarFinding] = useState<K3Finding | null>(null);
   const urgentFindings = getAttentionFindings(findings);
 
   if (urgentFindings.length === 0) {
@@ -59,13 +61,27 @@ export const AttentionPanel: React.FC<AttentionPanelProps> = ({ findings }) => {
               {f.potensiBahaya}
             </div>
 
-            <div className="text-[11px] text-theme-textMuted flex items-center justify-between">
-              <span>{f.lokasi}</span>
-              <span className="text-theme-textSubtle">({f.aktivitas})</span>
+            <div className="text-[11px] text-theme-textMuted flex items-center justify-between gap-2">
+              <span className="truncate">{f.lokasi} ({f.aktivitas})</span>
+              <button
+                type="button"
+                onClick={() => setSbarFinding(f)}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-theme-surface2 hover:bg-[#337357] hover:text-white text-[#337357] dark:text-[#EA9AB2] border border-theme-border font-semibold transition-colors cursor-pointer shrink-0"
+                title={lang === 'id' ? 'Buat Laporan SBAR' : 'Create SBAR Report'}
+              >
+                <MessageSquareText className="w-3 h-3" />
+                <span>SBAR</span>
+              </button>
             </div>
           </div>
         ))}
       </div>
+
+      <SbarModal
+        isOpen={!!sbarFinding}
+        onClose={() => setSbarFinding(null)}
+        finding={sbarFinding}
+      />
     </div>
   );
 };
