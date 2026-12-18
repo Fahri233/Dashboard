@@ -9,12 +9,14 @@ import {
 } from '../../lib/k3-calculations';
 import { K3Finding } from '../../types/k3';
 import { Activity, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface PengolahanSectionsProps {
   findings: K3Finding[];
 }
 
 export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings }) => {
+  const { lang } = useLanguage();
   const status = calculateStatusSummary(findings);
   const categories = calculateCategoryBreakdown(findings);
   const risks = calculateRiskBreakdown(findings);
@@ -52,10 +54,11 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h3 className="text-xs sm:text-sm font-bold text-theme-text uppercase tracking-wider flex items-center gap-2">
             <Activity className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
-            <span>Status Efektivitas Tindak Lanjut</span>
+            <span>{lang === 'id' ? 'Status Efektivitas Tindak Lanjut' : 'Follow-up Effectiveness Status'}</span>
           </h3>
           <span className="text-xs text-theme-textMuted font-medium">
-            Tingkat Penyelesaian: <strong className="text-[#337357] dark:text-[#6D9F71] font-bold">{completionRate}%</strong>
+            {lang === 'id' ? 'Tingkat Penyelesaian:' : 'Completion Rate:'}{' '}
+            <strong className="text-[#337357] dark:text-[#6D9F71] font-bold">{completionRate}%</strong>
           </span>
         </div>
 
@@ -80,27 +83,29 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3 bg-theme-surface2/60 rounded-lg border border-theme-border text-center">
-            <span className="text-[11px] font-medium text-theme-textMuted block">Total Terdata</span>
+            <span className="text-[11px] font-medium text-theme-textMuted block">
+              {lang === 'id' ? 'Total Terdata' : 'Total Recorded'}
+            </span>
             <span className="text-xl sm:text-2xl font-bold text-theme-text mt-0.5 block">{status.total}</span>
           </div>
 
           <div className="p-3 bg-[#3FB68B]/10 rounded-lg border border-[#3FB68B]/25 text-center">
             <span className="text-[11px] font-medium text-[#1B664B] dark:text-[#6FE6BB] flex items-center justify-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-[#3FB68B]" /> Selesai
+              <CheckCircle2 className="w-3 h-3 text-[#3FB68B]" /> {lang === 'id' ? 'Selesai' : 'Completed'}
             </span>
             <span className="text-xl sm:text-2xl font-bold text-[#1B664B] dark:text-[#6FE6BB] mt-0.5 block">{status.selesai}</span>
           </div>
 
           <div className="p-3 bg-[#6C8CF5]/10 rounded-lg border border-[#6C8CF5]/25 text-center">
             <span className="text-[11px] font-medium text-[#2A4EB8] dark:text-[#9BB7FF] flex items-center justify-center gap-1">
-              <Clock className="w-3 h-3 text-[#6C8CF5]" /> Dalam Proses
+              <Clock className="w-3 h-3 text-[#6C8CF5]" /> {lang === 'id' ? 'Dalam Proses' : 'In Progress'}
             </span>
             <span className="text-xl sm:text-2xl font-bold text-[#2A4EB8] dark:text-[#9BB7FF] mt-0.5 block">{status.proses}</span>
           </div>
 
           <div className="p-3 bg-[#E5484D]/10 rounded-lg border border-[#E5484D]/25 text-center">
             <span className="text-[11px] font-medium text-[#C5282D] dark:text-[#FF8A8E] flex items-center justify-center gap-1">
-              <AlertCircle className="w-3 h-3 text-[#E5484D]" /> Belum Ditangani
+              <AlertCircle className="w-3 h-3 text-[#E5484D]" /> {lang === 'id' ? 'Belum Ditangani' : 'Pending'}
             </span>
             <span className="text-xl sm:text-2xl font-bold text-[#C5282D] dark:text-[#FF8A8E] mt-0.5 block">{status.belum}</span>
           </div>
@@ -112,17 +117,19 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         {/* Rekap Berdasarkan Kategori */}
         <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
           <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3 flex items-center justify-between">
-            <span>Rekap Berdasarkan Kategori</span>
-            <span className="text-xs text-theme-textMuted font-normal">Normalisasi Ergonomi</span>
+            <span>{lang === 'id' ? 'Rekap Berdasarkan Kategori' : 'Summary by Category'}</span>
+            <span className="text-xs text-theme-textMuted font-normal">
+              {lang === 'id' ? 'Normalisasi Ergonomi' : 'Normalized Ergonomics'}
+            </span>
           </h3>
 
           <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
-                  <th className="py-2.5 px-4">Kategori</th>
-                  <th className="py-2.5 px-4 text-center">Jumlah</th>
-                  <th className="py-2.5 px-4 text-right">Persentase</th>
+                  <th className="py-2.5 px-4">{lang === 'id' ? 'Kategori' : 'Category'}</th>
+                  <th className="py-2.5 px-4 text-center">{lang === 'id' ? 'Jumlah' : 'Count'}</th>
+                  <th className="py-2.5 px-4 text-right">{lang === 'id' ? 'Persentase' : 'Percentage'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-theme-borderSubtle">
@@ -156,17 +163,19 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         {/* Rekap Tingkat Risiko */}
         <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
           <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3 flex items-center justify-between">
-            <span>Rekap Tingkat Risiko</span>
-            <span className="text-xs text-theme-textMuted font-normal">Tinggi, Sedang, Rendah</span>
+            <span>{lang === 'id' ? 'Rekap Tingkat Risiko' : 'Risk Level Summary'}</span>
+            <span className="text-xs text-theme-textMuted font-normal">
+              {lang === 'id' ? 'Tinggi, Sedang, Rendah' : 'High, Medium, Low'}
+            </span>
           </h3>
 
           <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
-                  <th className="py-2.5 px-4">Tingkat Risiko</th>
-                  <th className="py-2.5 px-4 text-center">Jumlah</th>
-                  <th className="py-2.5 px-4 text-right">Persentase</th>
+                  <th className="py-2.5 px-4">{lang === 'id' ? 'Tingkat Risiko' : 'Risk Level'}</th>
+                  <th className="py-2.5 px-4 text-center">{lang === 'id' ? 'Jumlah' : 'Count'}</th>
+                  <th className="py-2.5 px-4 text-right">{lang === 'id' ? 'Persentase' : 'Percentage'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-theme-borderSubtle">
@@ -210,55 +219,63 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
       {/* 3. ANALISIS KOMBINASI */}
       <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
         <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-4">
-          Analisis Kombinasi Temuan
+          {lang === 'id' ? 'Analisis Kombinasi Temuan' : 'Combined Findings Analysis'}
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div className="p-3.5 bg-[#E5484D]/[0.06] rounded-lg border border-[#E5484D]/25">
             <span className="text-xs font-semibold text-[#C5282D] dark:text-[#FF8A8E] block">
-              Biologis + Risiko Tinggi
+              {lang === 'id' ? 'Biologis + Risiko Tinggi' : 'Biological + High Risk'}
             </span>
             <div className="flex items-baseline justify-between mt-2">
               <span className="text-2xl font-bold text-[#C5282D] dark:text-[#FF8A8E]">
                 {comb.biologisTinggi}
               </span>
-              <span className="text-[11px] text-theme-textMuted font-medium">Prioritas K3</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">
+                {lang === 'id' ? 'Prioritas K3' : 'OHS Priority'}
+              </span>
             </div>
           </div>
 
           <div className="p-3.5 bg-[#F5A524]/[0.08] rounded-lg border border-[#F5A524]/30">
             <span className="text-xs font-semibold text-[#9E6200] dark:text-[#FFC875] block">
-              Ergonomi + Risiko Sedang
+              {lang === 'id' ? 'Ergonomi + Risiko Sedang' : 'Ergonomic + Medium Risk'}
             </span>
             <div className="flex items-baseline justify-between mt-2">
               <span className="text-2xl font-bold text-[#9E6200] dark:text-[#FFC875]">
                 {comb.ergonomiSedang}
               </span>
-              <span className="text-[11px] text-theme-textMuted font-medium">Ergonomi Kerja</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">
+                {lang === 'id' ? 'Ergonomi Kerja' : 'Work Ergonomics'}
+              </span>
             </div>
           </div>
 
           <div className="p-3.5 bg-[#6C8CF5]/[0.08] rounded-lg border border-[#6C8CF5]/30">
             <span className="text-xs font-semibold text-[#2A4EB8] dark:text-[#9BB7FF] block">
-              Ruang Pelayanan + Proses
+              {lang === 'id' ? 'Ruang Pelayanan + Proses' : 'Service Room + In Progress'}
             </span>
             <div className="flex items-baseline justify-between mt-2">
               <span className="text-2xl font-bold text-[#2A4EB8] dark:text-[#9BB7FF]">
                 {comb.ruangPelayananProses}
               </span>
-              <span className="text-[11px] text-theme-textMuted font-medium">Pengerjaan</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">
+                {lang === 'id' ? 'Pengerjaan' : 'Ongoing'}
+              </span>
             </div>
           </div>
 
           <div className="p-3.5 bg-[#E27396]/15 rounded-lg border border-[#E27396]/50">
             <span className="text-xs font-semibold text-[#1B2A22] dark:text-[#EA9AB2] block">
-              Area Tunggu + Risiko Tinggi
+              {lang === 'id' ? 'Area Tunggu + Risiko Tinggi' : 'Waiting Area + High Risk'}
             </span>
             <div className="flex items-baseline justify-between mt-2">
               <span className="text-2xl font-bold text-[#1B2A22] dark:text-[#EA9AB2]">
                 {comb.areaTungguTinggi}
               </span>
-              <span className="text-[11px] text-theme-textMuted font-medium">Area Publik</span>
+              <span className="text-[11px] text-theme-textMuted font-medium">
+                {lang === 'id' ? 'Area Publik' : 'Public Area'}
+              </span>
             </div>
           </div>
         </div>
@@ -269,14 +286,14 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         {/* Crosstab 1: Kategori x Risiko */}
         <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
           <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3">
-            Tabel Silang: Kategori × Tingkat Risiko
+            {lang === 'id' ? 'Tabel Silang: Kategori × Tingkat Risiko' : 'Crosstab: Category × Risk Level'}
           </h3>
 
           <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-xs sm:text-sm text-center">
               <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
-                  <th className="py-2.5 px-3 text-left">Kategori</th>
+                  <th className="py-2.5 px-3 text-left">{lang === 'id' ? 'Kategori' : 'Category'}</th>
                   {crossCatRisk.cols.map(c => (
                     <th key={c} className="py-2.5 px-3">{c}</th>
                   ))}
@@ -329,14 +346,14 @@ export const PengolahanSections: React.FC<PengolahanSectionsProps> = ({ findings
         {/* Crosstab 2: Lokasi x Status */}
         <div className="bg-theme-surface rounded-xl p-4 sm:p-5 border border-theme-border shadow-subtle">
           <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-text mb-3">
-            Tabel Silang: Lokasi × Status Tindak Lanjut
+            {lang === 'id' ? 'Tabel Silang: Lokasi × Status Tindak Lanjut' : 'Crosstab: Location × Follow-up Status'}
           </h3>
 
           <div className="overflow-x-auto rounded-lg border border-theme-border">
             <table className="w-full text-xs sm:text-sm text-center">
               <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-border">
                 <tr>
-                  <th className="py-2.5 px-3 text-left">Lokasi</th>
+                  <th className="py-2.5 px-3 text-left">{lang === 'id' ? 'Lokasi' : 'Location'}</th>
                   {crossLocStatus.cols.map(c => (
                     <th key={c} className="py-2.5 px-3">{c}</th>
                   ))}

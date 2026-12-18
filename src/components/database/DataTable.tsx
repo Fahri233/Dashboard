@@ -301,7 +301,7 @@ export const DataTable: React.FC = () => {
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-theme-textMuted" />
           <input
             type="text"
-            placeholder="Cari temuan (aktivitas, bahaya, dll.)..."
+            placeholder={lang === 'id' ? 'Cari temuan (aktivitas, bahaya, dll.)...' : 'Search findings (activity, hazard, etc.)...'}
             value={searchTerm}
             onChange={e => {
               setSearchTerm(e.target.value);
@@ -324,7 +324,7 @@ export const DataTable: React.FC = () => {
                   setIsFormOpen(true);
                 }}
               >
-                Tambah Temuan
+                {lang === 'id' ? 'Tambah Temuan' : 'Add Finding'}
               </Button>
 
               <Button
@@ -332,9 +332,9 @@ export const DataTable: React.FC = () => {
                 size="sm"
                 icon={<Upload className="w-4 h-4 text-[#3FB68B]" />}
                 onClick={() => fileInputRef.current?.click()}
-                title="Import data dari file .xlsx"
+                title={lang === 'id' ? 'Import data dari file .xlsx' : 'Import data from .xlsx file'}
               >
-                Import Excel
+                {lang === 'id' ? 'Import Excel' : 'Import Excel'}
               </Button>
             </>
           )}
@@ -345,9 +345,17 @@ export const DataTable: React.FC = () => {
             icon={<FileSpreadsheet className={`w-4 h-4 text-[#337357] dark:text-[#6D9F71] ${isExportingExcel ? 'animate-pulse' : ''}`} />}
             onClick={handleExportExcel}
             disabled={isExportingExcel}
-            title="Export seluruh data terbaru dari database ke Excel (Data_Temuan_K3.xlsx)"
+            title={
+              lang === 'id'
+                ? 'Export seluruh data terbaru dari database ke Excel (Data_Temuan_K3.xlsx)'
+                : 'Export all latest database records to Excel (Data_Temuan_K3.xlsx)'
+            }
           >
-            {isExportingExcel ? 'Mengekspor...' : 'Export Excel'}
+            {isExportingExcel
+              ? lang === 'id'
+                ? 'Mengekspor...'
+                : 'Exporting...'
+              : 'Export Excel'}
           </Button>
 
           <Button
@@ -355,7 +363,7 @@ export const DataTable: React.FC = () => {
             size="sm"
             icon={<FileText className="w-4 h-4 text-[#6C8CF5]" />}
             onClick={handleExportCSV}
-            title="Export data yang sedang ditampilkan ke CSV"
+            title={lang === 'id' ? 'Export data yang sedang ditampilkan ke CSV' : 'Export displayed data to CSV'}
           >
             Export CSV
           </Button>
@@ -366,9 +374,15 @@ export const DataTable: React.FC = () => {
             icon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />}
             onClick={handleRefresh}
             disabled={isRefreshing}
-            title="Sinkronkan / Segarkan data dari database"
+            title={lang === 'id' ? 'Sinkronkan / Segarkan data dari database' : 'Sync / Refresh data from database'}
           >
-            {isRefreshing ? 'Menyinkronkan...' : 'Segarkan'}
+            {isRefreshing
+              ? lang === 'id'
+                ? 'Menyinkronkan...'
+                : 'Syncing...'
+              : lang === 'id'
+              ? 'Segarkan'
+              : 'Refresh'}
           </Button>
 
           {isAdmin && (
@@ -389,7 +403,7 @@ export const DataTable: React.FC = () => {
       <div className="bg-theme-surface2/60 p-3 rounded-lg border border-theme-border flex flex-wrap items-center gap-3 text-xs">
         <div className="flex items-center gap-1.5 text-theme-text font-semibold">
           <Filter className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />
-          <span>Filter Kolom:</span>
+          <span>{lang === 'id' ? 'Filter Kolom:' : 'Column Filter:'}</span>
         </div>
 
         {/* Lokasi Filter */}
@@ -401,7 +415,7 @@ export const DataTable: React.FC = () => {
           }}
           className={selectFilterClass}
         >
-          <option value="ALL">Semua Lokasi</option>
+          <option value="ALL">{lang === 'id' ? 'Semua Lokasi' : 'All Locations'}</option>
           <option value="Area Tunggu">Area Tunggu</option>
           <option value="Meja Pendaftaran">Meja Pendaftaran</option>
           <option value="Ruang Pelayanan">Ruang Pelayanan</option>
@@ -416,7 +430,7 @@ export const DataTable: React.FC = () => {
           }}
           className={selectFilterClass}
         >
-          <option value="ALL">Semua Kategori</option>
+          <option value="ALL">{lang === 'id' ? 'Semua Kategori' : 'All Categories'}</option>
           <option value="Ergonomi">Ergonomi</option>
           <option value="Biologis">Biologis</option>
           <option value="Fisik">Fisik</option>
@@ -433,7 +447,7 @@ export const DataTable: React.FC = () => {
           }}
           className={selectFilterClass}
         >
-          <option value="ALL">Semua Tingkat Risiko</option>
+          <option value="ALL">{lang === 'id' ? 'Semua Tingkat Risiko' : 'All Risk Levels'}</option>
           <option value="Tinggi">Tinggi</option>
           <option value="Sedang">Sedang</option>
           <option value="Rendah">Rendah</option>
@@ -448,7 +462,7 @@ export const DataTable: React.FC = () => {
           }}
           className={selectFilterClass}
         >
-          <option value="ALL">Semua Status</option>
+          <option value="ALL">{lang === 'id' ? 'Semua Status' : 'All Statuses'}</option>
           <option value="Belum">Belum</option>
           <option value="Proses">Proses</option>
           <option value="Selesai">Selesai</option>
@@ -464,7 +478,7 @@ export const DataTable: React.FC = () => {
             }}
             className="text-xs text-[#E5484D] hover:underline font-medium cursor-pointer"
           >
-            Hapus Filter
+            {lang === 'id' ? 'Hapus Filter' : 'Clear Filters'}
           </button>
         )}
       </div>
@@ -490,7 +504,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Tanggal</span>
+                    <span>{lang === 'id' ? 'Tanggal' : 'Date'}</span>
                     {renderSortIcon('tanggal')}
                   </div>
                 </th>
@@ -500,7 +514,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Lokasi</span>
+                    <span>{lang === 'id' ? 'Lokasi' : 'Location'}</span>
                     {renderSortIcon('lokasi')}
                   </div>
                 </th>
@@ -510,7 +524,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Aktivitas</span>
+                    <span>{lang === 'id' ? 'Aktivitas' : 'Activity'}</span>
                     {renderSortIcon('aktivitas')}
                   </div>
                 </th>
@@ -520,7 +534,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Potensi Bahaya</span>
+                    <span>{lang === 'id' ? 'Potensi Bahaya' : 'Hazard Potential'}</span>
                     {renderSortIcon('potensiBahaya')}
                   </div>
                 </th>
@@ -530,7 +544,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Kategori</span>
+                    <span>{lang === 'id' ? 'Kategori' : 'Category'}</span>
                     {renderSortIcon('kategori')}
                   </div>
                 </th>
@@ -540,7 +554,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Risiko</span>
+                    <span>{lang === 'id' ? 'Risiko' : 'Risk'}</span>
                     {renderSortIcon('tingkatRisiko')}
                   </div>
                 </th>
@@ -550,7 +564,7 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Pengendalian</span>
+                    <span>{lang === 'id' ? 'Pengendalian' : 'Control'}</span>
                     {renderSortIcon('pengendalian')}
                   </div>
                 </th>
@@ -570,12 +584,12 @@ export const DataTable: React.FC = () => {
                   className="py-2.5 px-2.5 cursor-pointer hover:bg-[#E27396]/[0.08] group"
                 >
                   <div className="flex items-center gap-1">
-                    <span>Keterangan</span>
+                    <span>{lang === 'id' ? 'Keterangan' : 'Notes'}</span>
                     {renderSortIcon('keterangan')}
                   </div>
                 </th>
 
-                <th className="py-2.5 px-2.5 text-center">Aksi</th>
+                <th className="py-2.5 px-2.5 text-center">{lang === 'id' ? 'Aksi' : 'Actions'}</th>
               </tr>
             </thead>
 
@@ -585,14 +599,14 @@ export const DataTable: React.FC = () => {
                   <td colSpan={11} className="py-12 text-center text-theme-textMuted">
                     <div className="flex items-center justify-center gap-2">
                       <div className="w-5 h-5 border-2 border-[#337357] dark:border-[#6D9F71] border-t-transparent rounded-full animate-spin" />
-                      <span>Memuat data dari database...</span>
+                      <span>{lang === 'id' ? 'Memuat data dari database...' : 'Loading data from database...'}</span>
                     </div>
                   </td>
                 </tr>
               ) : paginatedData.length === 0 ? (
                 <tr>
                   <td colSpan={11} className="py-12 text-center text-theme-textMuted">
-                    Tidak ada data temuan yang cocok.
+                    {lang === 'id' ? 'Tidak ada data temuan yang cocok.' : 'No matching findings found.'}
                   </td>
                 </tr>
               ) : (
@@ -689,7 +703,7 @@ export const DataTable: React.FC = () => {
         {/* Pagination Bar */}
         <div className="p-3.5 bg-theme-surface2/50 border-t border-theme-border flex flex-wrap items-center justify-between gap-3 text-xs text-theme-textMuted">
           <div className="flex items-center gap-2">
-            <span>Baris per halaman:</span>
+            <span>{lang === 'id' ? 'Baris per halaman:' : 'Rows per page:'}</span>
             <select
               value={pageSize}
               onChange={e => {
@@ -705,8 +719,10 @@ export const DataTable: React.FC = () => {
             </select>
             <span className="text-theme-textSubtle">|</span>
             <span>
-              Menampilkan {totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0}–
-              {Math.min(currentPage * pageSize, totalItems)} dari {totalItems} temuan
+              {lang === 'id' ? 'Menampilkan' : 'Showing'}{' '}
+              {totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0}–
+              {Math.min(currentPage * pageSize, totalItems)} {lang === 'id' ? 'dari' : 'of'} {totalItems}{' '}
+              {lang === 'id' ? 'temuan' : 'findings'}
             </span>
           </div>
 
@@ -715,13 +731,13 @@ export const DataTable: React.FC = () => {
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
               className="p-1.5 rounded-lg border border-theme-border bg-theme-surface text-theme-text disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#EA9AB2]/20 transition-colors cursor-pointer"
-              aria-label="Halaman Sebelumnya"
+              aria-label={lang === 'id' ? 'Halaman Sebelumnya' : 'Previous Page'}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
             <span className="px-2 font-medium text-theme-text">
-              Hal {currentPage} dari {totalPages}
+              {lang === 'id' ? 'Hal' : 'Page'} {currentPage} {lang === 'id' ? 'dari' : 'of'} {totalPages}
             </span>
 
             <button

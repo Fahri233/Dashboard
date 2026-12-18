@@ -1,7 +1,7 @@
 import React, { useState, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { FilterProvider } from './context/FilterContext';
@@ -37,6 +37,25 @@ const PageLoadingFallback: React.FC = () => (
     </p>
   </div>
 );
+
+const AppFooter: React.FC<{ onOpenInfo: () => void }> = ({ onOpenInfo }) => {
+  const { lang } = useLanguage();
+  return (
+    <footer className="mt-8 pt-4 border-t border-theme-borderSubtle flex flex-wrap items-center justify-between gap-2 text-xs text-theme-textSubtle no-print">
+      <span className="font-medium text-theme-textMuted">
+        SIGAP K3 — Puskesmas Tegalrejo
+      </span>
+      <button
+        type="button"
+        onClick={onOpenInfo}
+        className="inline-flex items-center gap-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#EA9AB2] font-medium transition-colors cursor-pointer"
+      >
+        <Info className="w-3.5 h-3.5" />
+        <span>{lang === 'id' ? 'Alur Kerja & Glosarium (ID–EN)' : 'Workflow & Glossary (ID–EN)'}</span>
+      </button>
+    </footer>
+  );
+};
 
 export const App: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -75,19 +94,7 @@ export const App: React.FC = () => {
                       </Suspense>
                     </div>
 
-                    <footer className="mt-8 pt-4 border-t border-theme-borderSubtle flex flex-wrap items-center justify-between gap-2 text-xs text-theme-textSubtle no-print">
-                      <span className="font-medium text-theme-textMuted">
-                        SIGAP K3 — Puskesmas Tegalrejo
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setIsSystemInfoOpen(true)}
-                        className="inline-flex items-center gap-1.5 text-theme-textMuted hover:text-[#337357] dark:hover:text-[#EA9AB2] font-medium transition-colors cursor-pointer"
-                      >
-                        <Info className="w-3.5 h-3.5" />
-                        <span>Alur Kerja &amp; Glosarium (ID–EN)</span>
-                      </button>
-                    </footer>
+                    <AppFooter onOpenInfo={() => setIsSystemInfoOpen(true)} />
                     <SystemInfoModal
                       isOpen={isSystemInfoOpen}
                       onClose={() => setIsSystemInfoOpen(false)}

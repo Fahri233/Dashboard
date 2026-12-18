@@ -11,6 +11,7 @@ import {
 import { detectDataQualityAnomalies } from '../../lib/data-quality';
 import { useK3Data } from '../../context/K3DataContext';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { K3Finding, QualityAnomaly } from '../../types/k3';
 import { FindingFormModal } from '../database/FindingFormModal';
 import { Button } from '../common/Button';
@@ -19,6 +20,7 @@ import { useToast } from '../../context/ToastContext';
 export const QualityAnomalyTable: React.FC = () => {
   const { findings, updateFinding } = useK3Data();
   const { isAdmin, openLoginModal } = useAuth();
+  const { lang } = useLanguage();
   const { showToast } = useToast();
   const anomalies = detectDataQualityAnomalies(findings);
 
@@ -46,14 +48,14 @@ export const QualityAnomalyTable: React.FC = () => {
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[#F5A524]/15 text-[#9E6200] dark:text-[#FFC875] border border-[#F5A524]/30">
             <AlertTriangle className="w-3.5 h-3.5 text-[#F5A524]" />
-            Peringatan
+            {lang === 'id' ? 'Peringatan' : 'Warning'}
           </span>
         );
       case 'info':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[#6C8CF5]/15 text-[#2A4EB8] dark:bg-[#6C8CF5]/20 dark:text-[#9BB7FF] border border-[#6C8CF5]/35">
             <Info className="w-3.5 h-3.5 text-[#6C8CF5]" />
-            Normalisasi / Info
+            {lang === 'id' ? 'Normalisasi / Info' : 'Normalized / Info'}
           </span>
         );
     }
@@ -69,24 +71,36 @@ export const QualityAnomalyTable: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-theme-surface p-4 sm:p-5 rounded-xl border border-theme-border shadow-subtle flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-theme-textMuted block">Total Isu Terdeteksi</span>
-            <div className="text-2xl font-bold text-theme-text mt-1">{totalAnomalies} Catatan</div>
+            <span className="text-xs font-semibold text-theme-textMuted block">
+              {lang === 'id' ? 'Total Isu Terdeteksi' : 'Total Detected Issues'}
+            </span>
+            <div className="text-2xl font-bold text-theme-text mt-1">
+              {totalAnomalies} {lang === 'id' ? 'Catatan' : 'Records'}
+            </div>
           </div>
           <ShieldAlert className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
         </div>
 
         <div className="bg-theme-surface p-4 sm:p-5 rounded-xl border border-theme-border shadow-subtle flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-theme-textMuted block">Peringatan Kritis</span>
-            <div className="text-2xl font-bold text-[#E5484D] mt-1">{warningCount} Perlu Ditinjau</div>
+            <span className="text-xs font-semibold text-theme-textMuted block">
+              {lang === 'id' ? 'Peringatan Kritis' : 'Critical Warnings'}
+            </span>
+            <div className="text-2xl font-bold text-[#E5484D] mt-1">
+              {warningCount} {lang === 'id' ? 'Perlu Ditinjau' : 'Need Review'}
+            </div>
           </div>
           <AlertTriangle className="w-5 h-5 text-[#E5484D]" />
         </div>
 
         <div className="bg-theme-surface p-4 sm:p-5 rounded-xl border border-theme-border shadow-subtle flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-theme-textMuted block">Dinormalisasi Otomatis</span>
-            <div className="text-2xl font-bold text-[#337357] dark:text-[#6D9F71] mt-1">{infoCount} Dibenahi</div>
+            <span className="text-xs font-semibold text-theme-textMuted block">
+              {lang === 'id' ? 'Dinormalisasi Otomatis' : 'Auto-Normalized'}
+            </span>
+            <div className="text-2xl font-bold text-[#337357] dark:text-[#6D9F71] mt-1">
+              {infoCount} {lang === 'id' ? 'Dibenahi' : 'Fixed'}
+            </div>
           </div>
           <Sparkles className="w-5 h-5 text-[#337357] dark:text-[#6D9F71]" />
         </div>
@@ -96,21 +110,42 @@ export const QualityAnomalyTable: React.FC = () => {
       <div className="bg-theme-surface2/60 p-4 sm:p-5 rounded-xl border border-theme-border text-xs sm:text-sm text-theme-text">
         <h4 className="font-bold text-theme-text uppercase tracking-wider mb-2 flex items-center gap-2">
           <Info className="w-4 h-4 text-[#337357] dark:text-[#6D9F71]" />
-          <span>Aturan Audit & Integritas Kualitas Data</span>
+          <span>
+            {lang === 'id' ? 'Aturan Audit & Integritas Kualitas Data' : 'Data Quality & Integrity Audit Rules'}
+          </span>
         </h4>
         <ul className="list-disc list-inside space-y-1 text-theme-textMuted">
-          <li>
-            <strong>Normalisasi Kategori:</strong> Typo <code>"Egronomi"</code> otomatis dinormalisasi menjadi <code>"Ergonomi"</code> agar perhitungan pivot & rekap kategori akurat.
-          </li>
-          <li>
-            <strong>Pembersihan Spasi:</strong> Whitespace di akhir/awal teks (seperti <code>"pengaturan "</code>) dibersihkan dengan aman di lapisan data.
-          </li>
-          <li>
-            <strong>Pendeteksian Masa Depan:</strong> Menandai tanggal temuan di masa mendatang (seperti No 22 tahun 2027) untuk diverifikasi ulang oleh pengguna.
-          </li>
-          <li>
-            <strong>Heuristik Bahaya vs Kategori:</strong> Bahaya fisik terpeleset (Kepleset) terdeteksi berada di kategori Biologis.
-          </li>
+          {lang === 'id' ? (
+            <>
+              <li>
+                <strong>Normalisasi Kategori:</strong> Typo <code>"Egronomi"</code> otomatis dinormalisasi menjadi <code>"Ergonomi"</code> agar perhitungan pivot &amp; rekap kategori akurat.
+              </li>
+              <li>
+                <strong>Pembersihan Spasi:</strong> Whitespace di akhir/awal teks (seperti <code>"pengaturan "</code>) dibersihkan dengan aman di lapisan data.
+              </li>
+              <li>
+                <strong>Pendeteksian Masa Depan:</strong> Menandai tanggal temuan di masa mendatang (seperti No 22 tahun 2027) untuk diverifikasi ulang oleh pengguna.
+              </li>
+              <li>
+                <strong>Heuristik Bahaya vs Kategori:</strong> Bahaya fisik terpeleset (Kepleset) terdeteksi berada di kategori Biologis.
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <strong>Category Normalization:</strong> Typo <code>"Egronomi"</code> is automatically normalized to <code>"Ergonomi"</code> for accurate pivot &amp; category summaries.
+              </li>
+              <li>
+                <strong>Whitespace Trimming:</strong> Trailing/leading whitespace (e.g., <code>"pengaturan "</code>) is safely cleaned at the data layer.
+              </li>
+              <li>
+                <strong>Future Date Detection:</strong> Flags future finding dates (such as No. 22 in 2027) for user re-verification.
+              </li>
+              <li>
+                <strong>Hazard vs Category Heuristic:</strong> Physical slip hazard (Kepleset) detected under Biological category.
+              </li>
+            </>
+          )}
         </ul>
       </div>
 
@@ -118,10 +153,12 @@ export const QualityAnomalyTable: React.FC = () => {
       <div className="bg-theme-surface rounded-xl shadow-subtle border border-theme-border overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-theme-border">
           <h3 className="text-sm sm:text-base font-bold text-theme-text">
-            Daftar Temuan dan Audit Kualitas Data
+            {lang === 'id' ? 'Daftar Temuan dan Audit Kualitas Data' : 'Findings & Data Quality Audit List'}
           </h3>
           <p className="text-xs text-theme-textMuted mt-0.5">
-            Setiap catatan memuat nomor temuan, pesan anomali, perbandingan nilai asli vs nilai setelah normalisasi, serta tombol tindakan.
+            {lang === 'id'
+              ? 'Setiap catatan memuat nomor temuan, pesan anomali, perbandingan nilai asli vs nilai setelah normalisasi, serta tombol tindakan.'
+              : 'Each record lists finding number, anomaly message, raw vs normalized value comparison, and action button.'}
           </p>
         </div>
 
@@ -129,13 +166,13 @@ export const QualityAnomalyTable: React.FC = () => {
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-borderSubtle">
               <tr>
-                <th className="py-2.5 px-4">Tingkat</th>
-                <th className="py-2.5 px-4 text-center">No Temuan</th>
-                <th className="py-2.5 px-4">Kolom / Field</th>
-                <th className="py-2.5 px-4">Deskripsi Audit</th>
-                <th className="py-2.5 px-4">Nilai Asli (Raw)</th>
-                <th className="py-2.5 px-4">Nilai Saat Ini</th>
-                <th className="py-2.5 px-4 text-center">Aksi</th>
+                <th className="py-2.5 px-4">{lang === 'id' ? 'Tingkat' : 'Severity'}</th>
+                <th className="py-2.5 px-4 text-center">{lang === 'id' ? 'No Temuan' : 'Finding No.'}</th>
+                <th className="py-2.5 px-4">{lang === 'id' ? 'Kolom / Field' : 'Field'}</th>
+                <th className="py-2.5 px-4">{lang === 'id' ? 'Deskripsi Audit' : 'Audit Description'}</th>
+                <th className="py-2.5 px-4">{lang === 'id' ? 'Nilai Asli (Raw)' : 'Raw Value'}</th>
+                <th className="py-2.5 px-4">{lang === 'id' ? 'Nilai Saat Ini' : 'Current Value'}</th>
+                <th className="py-2.5 px-4 text-center">{lang === 'id' ? 'Aksi' : 'Action'}</th>
               </tr>
             </thead>
 
@@ -188,7 +225,7 @@ export const QualityAnomalyTable: React.FC = () => {
                           icon={<Wrench className="w-3.5 h-3.5 text-[#337357] dark:text-[#6D9F71]" />}
                           onClick={() => handleFix(anom)}
                         >
-                          Perbaiki
+                          {lang === 'id' ? 'Perbaiki' : 'Fix'}
                         </Button>
                       ) : (
                         <Button

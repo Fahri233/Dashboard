@@ -44,11 +44,11 @@ export const RecentFindingsTable: React.FC<RecentFindingsTableProps> = ({ findin
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="bg-theme-surface2/80 text-theme-textMuted font-semibold uppercase text-[11px] tracking-wider border-b border-theme-borderSubtle">
             <tr>
-              <th className="py-2.5 px-3.5">Tanggal</th>
-              <th className="py-2.5 px-3.5">Aktivitas</th>
-              <th className="py-2.5 px-3.5">Potensi Bahaya</th>
-              <th className="py-2.5 px-3.5">Kategori</th>
-              <th className="py-2.5 px-3.5">Tingkat Risiko</th>
+              <th className="py-2.5 px-3.5">{lang === 'id' ? 'Tanggal' : 'Date'}</th>
+              <th className="py-2.5 px-3.5">{lang === 'id' ? 'Aktivitas' : 'Activity'}</th>
+              <th className="py-2.5 px-3.5">{lang === 'id' ? 'Potensi Bahaya' : 'Hazard Potential'}</th>
+              <th className="py-2.5 px-3.5">{lang === 'id' ? 'Kategori' : 'Category'}</th>
+              <th className="py-2.5 px-3.5">{lang === 'id' ? 'Tingkat Risiko' : 'Risk Level'}</th>
               <th className="py-2.5 px-3.5">Status</th>
             </tr>
           </thead>
