@@ -185,7 +185,8 @@ export function calculateLocationBreakdown(findings: K3Finding[]): LocationBreak
   const counts: Record<LokasiType, number> = {
     'Meja Pendaftaran': 0,
     'Ruang Pelayanan': 0,
-    'Area Tunggu': 0
+    'Area Tunggu': 0,
+    'Ruang Rekam Medis': 0
   };
 
   for (const f of findings) {
@@ -196,8 +197,8 @@ export function calculateLocationBreakdown(findings: K3Finding[]): LocationBreak
 
   const total = findings.length;
 
-  // Ordered as in Excel / prompt: Meja Pendaftaran, Ruang Pelayanan, Area Tunggu
-  const order: LokasiType[] = ['Meja Pendaftaran', 'Ruang Pelayanan', 'Area Tunggu'];
+  // Ordered as in Excel / prompt: Meja Pendaftaran, Ruang Pelayanan, Area Tunggu, Ruang Rekam Medis
+  const order: LokasiType[] = ['Meja Pendaftaran', 'Ruang Pelayanan', 'Area Tunggu', 'Ruang Rekam Medis'];
   return order.map(loc => {
     const jumlah = counts[loc];
     const persentase = total > 0 ? Number(((jumlah / total) * 100).toFixed(1)) : 0;
@@ -368,13 +369,15 @@ export function calculateCrosstabLocationStatus(findings: K3Finding[]): Crosstab
   const data: Record<LokasiType, Record<StatusType, number>> = {
     'Area Tunggu': { Belum: 0, Proses: 0, Selesai: 0 },
     'Meja Pendaftaran': { Belum: 0, Proses: 0, Selesai: 0 },
-    'Ruang Pelayanan': { Belum: 0, Proses: 0, Selesai: 0 }
+    'Ruang Pelayanan': { Belum: 0, Proses: 0, Selesai: 0 },
+    'Ruang Rekam Medis': { Belum: 0, Proses: 0, Selesai: 0 }
   };
 
   const rowTotals: Record<LokasiType, number> = {
     'Area Tunggu': 0,
     'Meja Pendaftaran': 0,
-    'Ruang Pelayanan': 0
+    'Ruang Pelayanan': 0,
+    'Ruang Rekam Medis': 0
   };
 
   const colTotals: Record<StatusType, number> = {

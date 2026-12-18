@@ -419,6 +419,7 @@ export const DataTable: React.FC = () => {
           <option value="Area Tunggu">Area Tunggu</option>
           <option value="Meja Pendaftaran">Meja Pendaftaran</option>
           <option value="Ruang Pelayanan">Ruang Pelayanan</option>
+          <option value="Ruang Rekam Medis">Ruang Rekam Medis</option>
         </select>
 
         {/* Kategori Filter */}

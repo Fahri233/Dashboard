@@ -1,4 +1,4 @@
-export type LokasiType = 'Area Tunggu' | 'Meja Pendaftaran' | 'Ruang Pelayanan';
+export type LokasiType = 'Area Tunggu' | 'Meja Pendaftaran' | 'Ruang Pelayanan' | 'Ruang Rekam Medis';
 
 export type KategoriType = 'Ergonomi' | 'Biologis' | 'Fisik' | 'Psikososial' | 'Kimia';
 
@@ -6,7 +6,7 @@ export type TingkatRisikoType = 'Tinggi' | 'Sedang' | 'Rendah';
 
 export type StatusType = 'Belum' | 'Proses' | 'Selesai';
 
-export const VALID_LOKASI: LokasiType[] = ['Area Tunggu', 'Meja Pendaftaran', 'Ruang Pelayanan'];
+export const VALID_LOKASI: LokasiType[] = ['Area Tunggu', 'Meja Pendaftaran', 'Ruang Pelayanan', 'Ruang Rekam Medis'];
 export const VALID_KATEGORI: KategoriType[] = ['Ergonomi', 'Biologis', 'Fisik', 'Psikososial', 'Kimia'];
 export const VALID_TINGKAT_RISIKO: TingkatRisikoType[] = ['Tinggi', 'Sedang', 'Rendah'];
 export const VALID_STATUS: StatusType[] = ['Belum', 'Proses', 'Selesai'];
